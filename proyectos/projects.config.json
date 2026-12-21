@@ -88,5 +88,9 @@
       "de": "Echtzeit-Computer-Vision: FCI/FCM-Agility-Trainer, LSM, Übungsanalyse und ein handgesteuerter Whimsy-Garten."
     },
     "type": "Experimental lab"
+  },
+  "tu-cuerpo-es-una-casa": {
+    "title": "Tu cuerpo es una casa",
+    "hidden": true
   }
 }
