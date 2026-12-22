@@ -44,6 +44,7 @@ console.log('▶ Copiando sub-proyectos estáticos (lsm, KYN Design System, libr
 copy(path.join(root, 'proyectos/mediapipe-lab/libro-agility.html'), path.join(dist, 'proyectos/mediapipe-lab/libro-agility.html'));
 
 copy(path.join(root, 'proyectos/medicina-funcional/index.html'), path.join(dist, 'proyectos/medicina-funcional/index.html'));
+copy(path.join(root, 'proyectos/medicina-funcional/miniatura.jpg'), path.join(dist, 'proyectos/medicina-funcional/miniatura.jpg'));
 
 // CENEVAL: solo los HTML (hub + mini libros por área). NUNCA copiar material/
 // (guía, libros con derechos y exámenes) — es local y gitignored.
