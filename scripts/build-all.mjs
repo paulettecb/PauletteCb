@@ -46,6 +46,9 @@ copy(path.join(root, 'proyectos/mediapipe-lab/libro-agility.html'), path.join(di
 copy(path.join(root, 'proyectos/medicina-funcional/index.html'), path.join(dist, 'proyectos/medicina-funcional/index.html'));
 copy(path.join(root, 'proyectos/medicina-funcional/miniatura.jpg'), path.join(dist, 'proyectos/medicina-funcional/miniatura.jpg'));
 
+// Sospechosos (MVP para que Bro lo pruebe): carpeta completa, con sus img/.
+copy(path.join(root, 'proyectos/sospechosos'), path.join(dist, 'proyectos/sospechosos'));
+
 // CENEVAL: solo los HTML (hub + mini libros por área). NUNCA copiar material/
 // (guía, libros con derechos y exámenes) — es local y gitignored.
 copy(path.join(root, 'proyectos/ceneval/index.html'), path.join(dist, 'proyectos/ceneval/index.html'));
