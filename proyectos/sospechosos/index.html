@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Sospechosos</title>
+<meta name="claude:search" content="Tablero de apoyo para que un médico sepa qué preguntar. Las causas posibles viven en las ventanas de una casa de noche y cada respuesta apaga algunas. Primero se apuesta, luego se pregunta, y al final salen los estudios que cambian una decisión y una hoja para copiar. Parecido al juego de adivinar personajes o a una guía de diagnóstico diferencial.">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="fuente.css">
+<style>
+:root{color-scheme:light;--cielo:#1A2A70;--p900:#2F3658;--p800:#434D80;--p700:#5562A4;--p500:#8795D2;--p200:#C9D0ED;--p100:#E2E6F5;--p50:#F0F2FB;--ink:#2A2933;--ink7:#4A4955;--butter:#FFE08A;--mag:#E85DA0;--magi:#A92F6C;--rojo:#B12D4C;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:14px}[hidden]{display:none!important}
+body{margin:0;background:var(--cielo);color:var(--ink);font:500 17px/1.5 'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Friendship,'Hanken Grotesk',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.01em;line-height:1.12;margin:0;text-wrap:balance;color:var(--p900)}
+p{margin:0;text-wrap:pretty}a{color:var(--p800);text-underline-offset:3px}ul{list-style:none;margin:0;padding:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(14px,3.6vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:99px;background:var(--p800);color:#fff;font-weight:800;text-decoration:none}.btn:hover{background:var(--p900)}.btn.c{background:var(--p100);color:var(--p800)}.btn.c:hover{background:var(--p200)}.btn[aria-disabled]{background:var(--p200);color:var(--p800)}
+.lig{min-height:44px;font-weight:700;color:var(--p800);text-decoration:underline;text-underline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+select,textarea,input[type=text]{font:inherit;font-weight:600;width:100%;min-height:48px;border:2px solid var(--p200);border-radius:14px;background:#fff;color:var(--ink);padding:9px 14px}textarea{resize:vertical;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="todo">
+
+<style>
+.noche{background:url(img/estrellas.svg) 0 0/520px,var(--cielo);color:#fff;padding-bottom:44px}
+.cab{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding-block:14px 12px}
+.cab>img{height:78px}.cab h1{color:#fff;font-size:clamp(33px,4.4vw,52px);line-height:1}.cab p{color:#DCE1F8;font-size:16.5px;margin-top:5px;max-width:39em}
+.bot{display:flex;gap:9px;flex-wrap:wrap}.bot button{min-height:44px;padding:0 17px;border-radius:99px;background:#ffffff1f;font-weight:700;font-size:15.5px}.bot button[aria-pressed=true]{background:#fff;color:var(--p900)}
+#tabs{display:flex;gap:8px}#tabs button{min-height:48px;padding:0 24px;border-radius:99px;background:#ffffff1f;font-weight:800;font-size:18px}#tabs button[aria-pressed=true]{background:var(--butter);color:var(--p900)}
+.mesa{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px clamp(18px,2.6vw,34px);align-items:start}.edif{grid-area:1/1}.mesa>.bot{grid-area:2/1}.lado{grid-area:1/2/3/3}
+.techo{display:block;width:100%;height:clamp(34px,5vw,62px);margin-bottom:-1px}
+.muro{background:repeating-linear-gradient(#BDB0F2 0 25px,#B4A6EC 25px 27px);padding:14px clamp(8px,1.8vw,20px) 10px;border-inline:clamp(5px,1vw,10px) solid #9384E0}
+#fach{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px clamp(6px,1.2vw,14px)}
+.ven{display:block;align-self:start;width:100%;text-align:center;color:var(--p900);line-height:1.18}
+.hue{display:block;position:relative;aspect-ratio:1/.86;border-radius:44% 44% 7px 7px/38% 38% 7px 7px;border:clamp(3px,.55vw,6px) solid #FFF8EC;background:var(--l,#FFE9A6);overflow:hidden;box-shadow:0 5px 0 -1px #9384E0,0 0 var(--b,0) #FFE07A;transition:background .5s,box-shadow .5s}
+.cara{position:absolute;inset:14% 12% 3%;display:flex;align-items:flex-end;justify-content:center;transition:transform .5s var(--e)}.cara :is(img,svg){max-width:100%;max-height:100%;object-fit:contain;display:block}.cara svg{height:92%}
+.hoja{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(#7482CB 0 8px,#5F6DB8 8px 11px);transform:scaleX(0);transition:transform .5s var(--e)}.h1{left:0;transform-origin:0 0;border-right:1.5px solid #4C599F}.h2{right:0;transform-origin:100% 0;border-left:1.5px solid #4C599F}
+.off .hoja{transform:none}.n0{--l:#E3CF97}.n0 .cara{transform:scale(.88)}.n2{--l:#FFDC6B;--b:16px}.n3{--l:#FFCB3A;--b:30px}.n3 .cara{transform:scale(1.07)}
+.ven b{display:block;font-size:14.5px;font-weight:800;margin-top:9px}.ven em{display:block;font-style:normal;font-size:13px;font-weight:600;color:#3C3570;min-height:16px;margin-top:2px}.off b{font-weight:600;color:#3F3878}
+.sen{position:absolute;right:6%;bottom:5%;width:24%;max-width:24px}.sen svg{display:block;width:100%}.off .sen{opacity:0}
+.ap .hue{border-color:var(--mag)}.ap em{color:#7A1849;font-weight:800}.ven:hover .cara{transform:translateY(-3px)}
+.pasto{height:20px;background:linear-gradient(#A9C358 0 60%,#8FAA48);border-radius:0 0 16px 16px}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-top:14px;font-size:16.5px}.pie b{font-size:20px}.pie .ley{display:flex;gap:16px;flex-wrap:wrap;font-size:14.5px;color:#DCE1F8}.ley span{display:flex;gap:6px;align-items:center}.ley svg{width:19px}
+#top{display:none;gap:7px;width:100%;height:44px;align-items:center;font-size:15px;color:#DCE1F8}#top button{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#ffffff24;color:#fff;border-radius:99px;padding:0 14px;font-weight:700;height:44px}#top button:nth-child(3){display:none}
+@media(max-width:980px){.mesa{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.mesa>:is(.edif,.bot,.lado){grid-area:auto}.cab{grid-template-columns:auto minmax(0,1fr)}#tabs{grid-column:1/-1;margin-top:6px}}
+@media(max-width:620px){.cab{padding-block:14px 10px;gap:8px 12px}.cab>img{height:56px}.cab p{font-size:15px;line-height:1.35;margin-top:3px}.bot button{padding:0 14px;font-size:15px}#tabs button{padding:0 9px;font-size:15.5px;flex:1 1 auto;text-align:center;white-space:nowrap}.muro{padding-block:9px 11px}#fach{gap:8px 6px}.ven b,.ven em{display:none}.pie .ley{display:none}.pie{margin-top:10px;gap:2px}#top{display:flex}.pasto{height:12px}}
+.disc :is(.edif,.ban,.fin,.por,.mue,.ya,#lem,#alerta p,[data-nota]){display:none!important}.disc .mesa{grid-template:none/minmax(0,640px);justify-content:center}.disc .mesa>*{grid-area:auto}.disc .noche{min-height:100vh}
+</style>
+<div class="noche"><div class="w">
+ <header class="cab"><img src="img/detective.webp" alt=""><div><h1>Sospechosos</h1><p>Cada respuesta apaga ventanas. Investiga las que se queden prendidas.</p></div>
+  <div id="tabs" role="group" aria-label="Motivo de consulta"></div></header>
+ <main class="mesa" id="mesa">
+  <section class="edif" aria-label="El tablero">
+   <svg class="techo" viewBox="0 0 640 92" preserveAspectRatio="none" height="62" aria-hidden="true"><rect x="474" y="8" width="46" height="62" fill="#F0A9B8"/><rect x="466" y="4" width="62" height="13" rx="3" fill="#D98A9D"/><path d="M0 92 52 26Q58 18 70 18H570Q582 18 588 26L640 92Z" fill="#8071D6"/><path d="M0 92 9 80H631L640 92Z" fill="#6A5BC2"/><path d="M40 60H600M54 42H586" stroke="#7364CB" stroke-width="3"/></svg>
+   <div class="muro"><div id="fach"></div></div><div class="pasto"></div>
+   <div class="pie"><span id="cu" aria-live="polite"></span><div id="top" aria-label="Las más prendidas"></div><div class="ley"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 23 21.500H1Z" fill="#D6455F"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>no se apaga con un solo no</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v14a4 4 0 0 1-8 0Z" fill="#fff" stroke="#8795D2" stroke-width="2"/><path d="M9 11h6v6a3 3 0 0 1-6 0Z" fill="#D6455F"/></svg>solo la apaga un análisis</span></div></div>
+  </section>
+
+<style>
+.lado{color:var(--ink);position:sticky;top:14px}@media(max-width:980px){.lado{position:static}}
+#lem{font:500 22px/1.15 Friendship,sans-serif;text-transform:uppercase;color:var(--butter);margin-bottom:11px}
+#alerta{background:var(--rojo);color:#fff;border-radius:20px;padding:15px 20px;margin-bottom:12px;font-size:16.5px}#alerta b{font-weight:800}#alerta>b{font-size:19px;display:block}#alerta p{margin-top:5px}
+#carta{background:#fff;border-radius:26px;padding:clamp(18px,2.2vw,26px);box-shadow:0 20px 44px #0b143d66}
+.mini{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--magi);font-size:15.5px}.mini svg{width:20px}
+#carta h2:focus{outline:none}#carta h2{font:800 clamp(22px,2vw,26px)/1.22 'Hanken Grotesk',system-ui,sans-serif;text-transform:none;letter-spacing:0;margin-top:7px}
+.por{color:var(--ink7);font-size:16px;margin-top:8px}
+.ops{display:grid;gap:8px;margin:16px 0 0}.op{min-height:50px;padding:11px 18px;border-radius:16px;background:var(--p50);font-weight:700;line-height:1.3;box-shadow:inset 0 0 0 2px var(--p200);transition:background .15s}.op:hover{background:var(--p100)}
+.ch{display:flex;gap:12px;align-items:center}.ch i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 2.5px var(--p500);background:#fff;flex:none}.ch[aria-pressed=true]{background:#FBE1E7;box-shadow:inset 0 0 0 2px var(--rojo)}.ch[aria-pressed=true] i{background:var(--rojo);box-shadow:inset 0 0 0 4px #FBE1E7,inset 0 0 0 9px var(--rojo)}
+#carta>.btn{margin-top:16px}#carta select{margin-top:14px}.mue{font-size:14.5px;font-weight:600;color:var(--ink7);margin-top:13px}
+.ya{background:#DDF3E5;border-radius:14px;padding:11px 16px;font-size:15.5px;font-weight:600;margin-top:14px}.fila{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.seg{display:flex;justify-content:space-between;align-items:end;font-weight:700;margin-top:16px}.seg output{font-size:32px;font-weight:800;line-height:1;color:var(--p800)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:var(--p200)}input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:var(--p200)}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-10px;border-radius:50%;background:#fff;border:6px solid var(--p700)}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--p700)}
+#hechas{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;color:#fff}#hechas p{width:100%;font-size:15px;color:#DCE1F8}#hechas button{background:#ffffff24;border-radius:14px;padding:7px 13px;font-size:15px;font-weight:600;min-height:40px;line-height:1.3}#hechas span{margin-left:9px;font-weight:800}
+#todas details{margin-top:12px;color:#fff}#todas summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}#todas button{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:9px 0;border-top:1.5px solid #ffffff26;font-size:16px;line-height:1.35}#todas svg{width:18px;flex:none;color:var(--butter)}
+</style>
+  <section class="lado" id="lado" aria-label="Qué preguntar"><p id="lem"></p><div id="alerta" role="alert" hidden></div><div id="carta"></div><div id="hechas"></div><div id="todas"></div></section>
+  <div class="bot"><button id="nuevo">Caso nuevo</button><button id="volver" hidden>Regresar al anterior</button><button id="ejem"></button><button id="disc">Con paciente enfrente</button></div>
+ </main></div></div>
+
+<style>
+.ban{padding:clamp(40px,5.4vw,68px) 0}.ban h2{font-size:clamp(29px,3.6vw,42px)}.ban>.w>p{margin-top:10px;max-width:42em}
+.col3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;align-items:start}@media(max-width:900px){.col3{grid-template-columns:minmax(0,1fr)}}
+.pan{background:#fff;border-radius:24px;padding:22px 24px}.pan h3{font-size:24px;margin-bottom:8px}.pan li{padding:11px 0;border-top:1.5px solid var(--p100);line-height:1.38}.pan li:first-child{border:0}.pan :is(li>b,li>div>b,li button){display:block;font-weight:800;width:100%}.pan li button{text-decoration:underline;text-decoration-color:var(--p200);text-underline-offset:4px;text-decoration-thickness:2px;min-height:44px;margin:-6px 0 -4px}.pan span{display:block;font-size:16px;color:var(--ink7)}.pan .vac{color:var(--ink7);font-weight:500}.fav{color:#1F6B46!important}.con{color:#8A2B45!important}
+.dos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}@media(max-width:900px){.dos{grid-template-columns:minmax(0,1fr)}}
+#hoja{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15.5px/1.5 'Hanken Grotesk',system-ui,sans-serif;background:#FFFDF5;border-radius:14px;padding:16px 18px;margin:0 0 14px;max-height:none}
+.gu{display:grid;gap:12px}.gu label{font-weight:700;font-size:16px}.gu small{display:block;font-weight:500;font-size:15px;color:var(--ink7)}.err{color:var(--rojo);font-weight:700;min-height:1px}
+.donde{font-size:14.500px;color:var(--ink7)}
+</style>
+<section class="ban" id="cierre" style="background:#D9E4FD"><div class="w"><h2>El cierre</h2><p>Se va llenando mientras preguntas. Te enseña el orden y las razones, el diagnóstico lo pones tú.</p>
+ <div class="col3"><div class="pan"><h3>Siguen prendidas</h3><ul id="lista"></ul></div><div class="pan"><h3>Qué pedir y para qué</h3><ul id="pedir"></ul></div><div class="pan"><h3>Faltó preguntar</h3><ul id="falta"></ul></div></div>
+ <div class="dos"><div class="pan"><h3>La hoja para el expediente</h3><pre id="hoja"></pre><button class="btn" id="chh">Copiar la hoja</button></div>
+ <div><div class="pan gu"><h3>Guarda el caso</h3><p id="apu"></p><label for="clave">Tu clave para acordarte<small>Algo como “la de la gorra verde”. Nada de nombres ni teléfonos.</small></label><input type="text" id="clave" maxlength="40" autocomplete="off"><label for="fin">¿Ya sabes qué era?<small>Si es un paciente que ya resolviste, dilo de una vez.</small></label><select id="fin"></select><p class="err" id="gerr" role="alert"></p><button class="btn" id="gua">Guardar</button><p class="donde"></p></div>
+ <div class="pan" style="margin-top:18px"><h3>Mejor no pedir</h3><ul id="nope"></ul></div></div></div></div></section>
+
+<style>
+.vacio{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-top:24px;background:#ffffffb8;border-radius:24px;padding:22px 28px}.vacio img{height:118px}.vacio p+p{margin-top:8px}@media(max-width:560px){.vacio{grid-template-columns:minmax(0,1fr)}}
+.lleno{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;margin-top:24px;align-items:start}@media(max-width:900px){.lleno{grid-template-columns:minmax(0,1fr)}}
+.bar p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;font-weight:700;font-size:16px;line-height:1.3;align-items:end}.bar p b{font-size:21px;white-space:nowrap;color:var(--p800)}.bar i{display:block;height:14px;border-radius:99px;background:var(--p100);margin:7px 0 17px;overflow:hidden}.bar u{display:block;height:100%;background:var(--p700);border-radius:99px;transition:width .5s}.bar:last-of-type u{background:#4FA97C}.nota{font-size:15.5px;color:var(--ink7)}
+#guard li{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:8px 16px;align-items:center}#guard li b{text-decoration:none}@media(max-width:620px){#guard li{grid-template-columns:minmax(0,1fr) auto}#guard li>div{grid-column:1/-1}}#guard .acc{display:flex;gap:16px;grid-column:-2/-1}#guard .lig{width:auto;margin:0;text-decoration:underline;font-weight:700}
+</style>
+<section class="ban" style="background:#FFF0CF" id="punteria"><div class="w"><h2>¿Le atiné?</h2><p>Tu seguimiento. Aquí se quedan tus casos con lo que falta por ver. Cuando sepas qué era lo dices, y la página te enseña cuándo confiar en tu seguridad.</p>
+ <div class="vacio" id="vacio"><img src="img/detective.webp" alt=""><div><p><b>Empieza con cinco pacientes que ya resolviste.</b> Contesta como contestó cada uno, apuesta, y di qué era.</p><p>Si la respuesta correcta se apaga, el tablero está mal y hay que corregirlo. Esa es la primera prueba, y no necesita pacientes nuevos.</p></div></div>
+ <div class="lleno" id="lleno" hidden><div class="pan"><div id="stats"></div></div><div class="pan"><ul id="guard"></ul><div class="fila"><button class="lig" id="copl">Copiar mi lista</button></div><p class="donde"></p></div></div></div></section>
+
+<style>
+.cuat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}@media(max-width:900px){.cuat{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cuat{grid-template-columns:minmax(0,1fr)}}.cuat div{background:#ffffffb8;border-radius:22px;padding:20px 22px}.cuat h3{font-size:22px;margin-bottom:8px}.cuat p{font-size:16.5px}
+#notas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;background:#ffffffb8;border-radius:16px;padding:12px 18px;margin-top:10px;font-size:16px}#notas b{grid-column:1}#notas span{grid-column:1;overflow-wrap:anywhere}#notas button{grid-row:1/3;grid-column:2}
+.fin{background:var(--p900);color:#fff;padding:46px 0 60px}.fin h2{color:#fff;font-size:29px}.fin a{color:#D8DEFA}.fin ul{columns:2;column-gap:40px;margin-top:16px;font-size:16px}.fin li{break-inside:avoid;margin-bottom:8px}@media(max-width:760px){.fin ul{columns:1}}.fin p{margin-top:18px;font-size:15.5px;color:#D5DBF6;max-width:48em}
+</style>
+<section class="ban" style="background:#E3D7FA"><div class="w"><h2>Cómo piensa</h2>
+ <div class="cuat"><div><h3>Suma y resta luz</h3><p>Cada respuesta le da o le quita luz a cada causa. Toca una ventana y ves todas sus reglas.</p></div><div><h3>Lo serio aguanta</h3><p>Las causas con triángulo piden más de un no, o una mirada directa, para apagarse.</p></div><div><h3>Escoge la que más mueve</h3><p>La siguiente pregunta es la que más cambia a quienes siguen en pie. Tú puedes escoger otra.</p></div><div><h3>Puede haber cómplices</h3><p>Dos ventanas prendidas pueden ser dos causas a la vez. El hierro bajo casi siempre tiene otra detrás.</p></div></div>
+ <p style="margin-top:22px"><b>Qué tanto confiar.</b> Poquito, todavía. Cada ventana dice de qué estudios salió, o avisa que aún no tiene. Cuánto pesa cada respuesta lo decidió Claude y nadie lo ha probado con pacientes. Le toca a Bro corregirlo.</p>
+ <h3 style="margin-top:30px;font-size:26px" id="cuantas"></h3><p>Cada ventana y cada pregunta traen su botón de corregir. Aquí se juntan para mandárselas a Paulette.</p><ul id="notas"></ul><button class="btn" id="copian" style="margin-top:14px" hidden>Copiar correcciones</button></div></section>
+
+<footer class="fin"><div class="w"><h2>De dónde salió</h2><ul id="fue"></ul><p>Estudios buscados en PubMed. De casi todos se leyó el resumen, y del algoritmo de Katoulis el texto completo. Es un borrador para pensar en voz alta, no un dispositivo médico ni una indicación. Los casos de ejemplo son inventados.</p></div></footer>
+
+<style>
+dialog{border:0;border-radius:28px;padding:clamp(20px,3vw,32px);width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;color:var(--ink);box-shadow:0 30px 80px #0b143d99}dialog::backdrop{background:#121C4Fb3}dialog h2{font-size:clamp(25px,6.4vw,32px)}dialog>p{margin-top:11px}
+.dcab{display:flex;gap:18px;align-items:center}.eq{margin:0 0 auto auto;width:44px;height:44px;border-radius:50%;background:var(--p100);font-size:26px;line-height:1;text-align:center;color:var(--p800);flex:none}.dcara{width:92px;height:92px;border-radius:24px;background:#FFE9A6;flex:none;display:flex;align-items:center;justify-content:center;padding:9px}.dcara :is(img,svg){max-width:100%;max-height:100%}.dcab p{color:var(--ink7);font-weight:700}.base{background:var(--butter);border-radius:12px;padding:8px 14px;font-weight:700;width:max-content;max-width:100%}
+.nt{display:flex;gap:9px;align-items:center;font-weight:700}.nt svg{width:22px}.reg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px;background:var(--p50);border-radius:18px;padding:15px 18px;font-size:15.5px}.reg li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:3px 0;line-height:1.35}.reg i{font-style:normal;font-size:11px;letter-spacing:1px;color:#2E8A5C;line-height:1.9}.reg div+div i{color:#C2476A}.fu{font-size:15px}dialog label{display:block;font-weight:700;margin:14px 0 8px}
+@media(max-width:480px){.reg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg" aria-label="Detalle"></dialog>
+</div>
+<script src="tableros.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -99,5 +99,9 @@
       "de": "Funktionelle Medizin, Lektionen 1 und 2, als Haus, das man Raum für Raum erkundet."
     },
     "type": "Learning lab"
+  },
+  "sospechosos": {
+    "title": "Sospechosos",
+    "hidden": true
   }
 }
