@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#C9D0ED"><meta name="robots" content="noindex, nofollow">
 <title>Tu cuerpo es una casa</title><meta name="description" content="Las clases 1 y 2 de medicina funcional, cuarto por cuarto.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -111,6 +111,20 @@ ol.cad{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:
 .brinca{animation:bri .7s ease-in-out infinite alternate}@keyframes bri{to{transform:translate(9px,-7px)}}
 .agua2{animation:gl .35s ease-in-out infinite alternate}
 .balanza2{animation:ba2 3s ease-in-out infinite alternate;transform-origin:240px 240px}@keyframes ba2{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+/* fondo de color + portada tipo tablero (compu) */
+html{background:#C9D0ED}
+body{background:linear-gradient(165deg,#DEE3F6 0%,#C9D0ED 55%,#B9C2E8 100%) fixed;min-height:100vh;min-height:100dvh}
+.cab p,footer{color:var(--ink7)}.pun i{background:rgba(255,255,255,.7)}.pun i.on{background:var(--p700)}
+.home .inicio{padding-bottom:10px}
+@media(min-width:900px){
+ .w.home{max-width:1280px;padding:0 32px;display:grid;grid-template-columns:minmax(380px,min(520px,calc((100vh - 170px)/1.62))) minmax(0,1fr);column-gap:36px;align-items:start}
+ .home .inicio{grid-column:1/-1;padding:26px 0 14px}
+ .home .noche{margin:0;max-width:none;grid-column:1;position:sticky;top:16px}
+ .home section{grid-column:2;margin-top:0}
+ .home section h2{margin-bottom:4px}
+ .home footer{grid-column:2;margin:28px 0 40px}
+ .home .jue{margin-top:14px}
+}
 </style></head><body><main id="app"></main><script>
 // Dibujos: cada elemento con v="a-b" se ve solo en esos bocados; t="0:tx,ty|2:tx,ty" lo mueve.
 const K={p1:'#E2E6F5',p2:'#C9D0ED',p3:'#AEB8E2',p5:'#8795D2',p6:'#6B7AC1',p7:'#5562A4',p8:'#434D80',p9:'#2F3658',w:'#fff',ink:'#2A2933',blush:'#F6D2DD',peach:'#F8DCC9',butter:'#F6EBC4',mint:'#CFE8DA',sky:'#CFE0F2',lilac:'#E2D6F0',mag:'#E85DA0',amb:'#E9B44C',red:'#D9534F',grn:'#4FA47A',sand:'#E9E3D7',skin:'#EBC2A4',fire:'#F08A4B'};
@@ -1095,7 +1109,7 @@ function casa(){
  const TODO=[...ORD,...PISOS.flatMap(p=>p[1])].filter(k=>CU[k]&&D[k]),n=TODO.filter(k=>E.luz[k]).length,sig=TODO.find(k=>!E.luz[k]),due=toca().length;
  const cu=z=>{const[nm,[x,y,w,h],rs]=ZON[z],ks=rs.filter(k=>CU[k]&&D[k]),on=ks.filter(k=>E.luz[k]).length;return `<button class="cu ${z} ${on===ks.length?'luz':''} ${ks.includes(sig)?'toca':''}" data-ir="#/zona/${z}" style="left:${x/11.22}%;top:${y/16.83}%;width:${w/11.22}%;height:${h/16.83}%;background-size:${112200/w}% ${168300/h}%;background-position:${x/(1122-w)*100}% ${y/(1683-h)*100}%" aria-label="${nm}, ${on} de ${ks.length} cuartos con luz"><span>${nm} · ${on}/${ks.length}</span></button>`};
  const ju=(r,k,t,d)=>`<button class="ju" data-ir="#/${r}">${recorte(k)}<div><b>${t}</b><span>${d}</span></div></button>`;
- M.innerHTML=`<div class="w"><header class="inicio"><h1>Tu cuerpo es una casa</h1></header>
+ M.innerHTML=`<div class="w home"><header class="inicio"><h1>Tu cuerpo es una casa</h1></header>
  <div class="noche"><div class="casa">${Object.keys(ZON).map(cu).join('')}</div>
  <div class="prog"><p><b>${n} de ${TODO.length}</b> cuartos con luz</p>${sig?`<a class="btn m" href="#/cuarto/${sig}">${n?'Seguir':'Empezar'} con ${CU[sig].n.toLowerCase()}</a>`:`<a class="btn m" href="#/tarjetas">Repasar con tarjetas</a>`}</div></div>
  <section><h2>Para jugar con lo que ya sabes</h2><div class="jue">${ju('puerta','alarma','La puerta','Cuatro personas quieren hacer keto. Tú preguntas y decides.')}${ju('pistas','humo','¿En qué cuarto está?','El caso de don Beto, pista por pista.')}${ju('filtro','ratones','El filtro','Frases de clase. ¿Se sostienen o no?')}${ju('cadenas','interruptores','Arma la cadena','Pon en orden qué causa qué.')}${ju('tarjetas','lampara','Tarjetas',due?`Tienes ${due} por repasar, en rondas de 10 o menos.`:'Te dan la definición y tú eliges la palabra. Salen de los cuartos con luz.')}</div></section>
