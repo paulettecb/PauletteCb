@@ -5,3 +5,6 @@
 
 # Registro de visitas: POST desde public/visitas.js y GET (con token) desde /visitas.html.
 /api/visitas  /.netlify/functions/visitas  200
+
+# Primera dirección de la casa (ya publicada): la mandamos a la definitiva.
+/proyectos/tu-cuerpo-es-una-casa/*  /proyectos/medicina-funcional/:splat  301
