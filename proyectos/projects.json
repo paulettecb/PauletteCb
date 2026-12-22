@@ -92,7 +92,7 @@
       "url": "proyectos/mediapipe-lab/index.html"
     },
     {
-      "slug": "tu-cuerpo-es-una-casa",
+      "slug": "medicina-funcional",
       "title": "Tu cuerpo es una casa",
       "description": {
         "en": "Functional medicine classes 1 and 2 as a house you explore room by room.",
@@ -102,7 +102,7 @@
         "de": "Funktionelle Medizin, Lektionen 1 und 2, als Haus, das man Raum für Raum erkundet."
       },
       "type": "Learning lab",
-      "url": "proyectos/tu-cuerpo-es-una-casa/index.html"
+      "url": "proyectos/medicina-funcional/index.html"
     }
   ]
 }
