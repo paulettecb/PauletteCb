@@ -341,12 +341,12 @@ const CHISPA={G:'#ffc14d',H:'#fff',R:'#fff',S:'#a6ffce'};
 const chispas=h=>Array.from({length:34},(_,i)=>{const z=3+i*7%5;return `<i style="left:${(i*61.8)%100}%;top:${(i*37+9)%98}%;width:${z}px;height:${z}px;background:${CHISPA[h]};animation-delay:-${(i*.83%3.4).toFixed(2)}s"></i>`}).join('');
 // Texto para el retrato con IA: solo viaja la parte de la casa que le tocó. [apodo, pose, ropa y lugar]
 const LUGAR={
-G:['El héroe','Pecho orgullosamente levantado, cabeza un poco elevada, enorme sonrisa, lengua de lado y mirada aventurera. El viento mueve su pelaje y su capa dramáticamente.','Capa de terciopelo escarlata con bordados dorados. Torre de un castillo antiguo al atardecer, antorchas y cielo espectacular.'],
-H:['El corazón','Ojos completamente cerrados de felicidad, sonrisa encantadora, carita un poco elevada y expresión de absoluta satisfacción. Una pelota de tenis junto a su pata.','Capa de terciopelo mostaza con bordados dorados. Jardín encantado de un castillo, flores silvestres, faroles y luz dorada.'],
-R:['El pequeño genio','Ambas patas delanteras apoyadas, cabeza ligeramente inclinada, una ceja exageradamente levantada, un ojo un poco entrecerrado y sonrisa traviesa de superioridad intelectual. Un lápiz detrás de la oreja y un manojo de llaves antiguas sostenido con delicadeza en el hocico.','Capa de terciopelo azul marino con bordados dorados. Biblioteca monumental de un castillo, ventanales azules, libros antiguos y velas.'],
-S:['El estratega','Postura elegante, barbilla un poco elevada, mirada de reojo, párpados entrecerrados y una sonrisa descaradamente cómplice. Una rebanada de jamón robada, mal escondida detrás de su cuerpo.','Capa de terciopelo verde esmeralda con bordados dorados. Comedor de piedra de un castillo después de un banquete, candelabros y reflejos verdes.']};
+G:['El héroe','Pecho orgullosamente levantado, cabeza un poco elevada, enorme sonrisa, lengua de lado y mirada aventurera. El viento mueve su pelaje y su capa dramáticamente.','Capa de terciopelo escarlata con bordados dorados, bufanda roja y dorada y escudo del león. Torre de un castillo antiguo al atardecer, antorchas y cielo espectacular.'],
+H:['El corazón','Ojos completamente cerrados de felicidad, sonrisa encantadora, carita un poco elevada y expresión de absoluta satisfacción. Una pelota de tenis junto a su pata.','Capa de terciopelo mostaza, enorme bufanda tejida amarilla y negra y escudo del tejón. Jardín encantado de un castillo, flores silvestres, faroles y luz dorada.'],
+R:['El pequeño genio','Ambas patas delanteras apoyadas, cabeza ligeramente inclinada, una ceja exageradamente levantada, un ojo un poco entrecerrado y sonrisa traviesa de superioridad intelectual. Un lápiz detrás de la oreja y un manojo de llaves antiguas sostenido con delicadeza en el hocico.','Capa de terciopelo azul marino con bordados de bronce, bufanda azul y bronce y escudo del águila. Biblioteca monumental de un castillo, vitrales azules, libros antiguos y velas.'],
+S:['El estratega','Postura elegante, barbilla un poco elevada, mirada de reojo, párpados entrecerrados y una sonrisa descaradamente cómplice. Una rebanada de jamón robada, mal escondida detrás de su cuerpo.','Capa de terciopelo verde esmeralda con bordados plateados, bufanda verde y plata y escudo de la serpiente. Comedor de piedra de un castillo después de un banquete, candelabros y reflejos verdes.']};
 function prompt(){const h=cuenta().orden[0],[a,b,c]=LUGAR[h],n=S.p=='rodolfo'||!S.p&&S.ear=='gato'?'gato':'perro';
- return `¡Mi ${n} ya tiene casa!
+ return `¡Mi ${n} ha sido seleccionado para Hogwarts!
 
 Nombre: ${N()}
 Casa: ${CASAS[h].n}
@@ -371,7 +371,7 @@ COMPOSICIÓN
 Vertical 9:16 para historias de Instagram. Cuerpo completo, sentado, centrado, cámara a la altura de sus ojos. Todas sus patas visibles y espacio alrededor de orejas, patas y cola. Fondo un poco desenfocado, iluminación volumétrica, atmósfera cálida y mágica.
 La expresión debe contar una pequeña historia y provocar ternura y diversión.
 
-Sin texto, nombres escritos, marcas de agua, escudos, logos, bufandas, sombreros, humanos, extremidades adicionales ni otros personajes.
+Sin texto, nombres escritos, marcas de agua, sombreros, humanos, extremidades adicionales ni otros personajes.
 
 Genera UNA SOLA IMAGEN. No hagas collage.`}
 // ---------- estado y pantallas ----------
