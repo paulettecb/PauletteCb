@@ -137,7 +137,7 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 .exp{margin:34px 0 0;display:grid;gap:0 44px}
 @media(min-width:680px){.exp{grid-template-columns:1fr 1fr}}
 .exp div{border-top:2px solid currentColor;padding:12px 0 16px}
-.exp dt{font-size:15px;opacity:.9}.exp dd{margin:2px 0 0;font-weight:600;font-size:18px}
+.exp div:last-child:nth-child(odd){grid-column:1/-1}.exp dt{font-size:15px;opacity:.9}.exp dd{margin:2px 0 0;font-weight:600;font-size:18px}
 .barras{margin-top:26px;display:grid;gap:10px}
 .barras div{display:grid;grid-template-columns:104px minmax(0,1fr) 48px;gap:12px;align-items:center}
 .barras b{display:block;height:18px;background:currentColor;border-radius:9px;min-width:4px}
@@ -151,16 +151,54 @@ h3{font-size:20px;margin:36px 0 0}
 .manada svg,.manada img{width:100%;height:auto;border-radius:16px;display:block;margin-bottom:5px}
 </style>
 <section id="fin" hidden>
+  <div class="chispas" id="chispas" aria-hidden="true"></div>
+  <div class="repisa" id="rep1" aria-hidden="true"></div>
   <div class="duo">
     <div class="escena" id="esc3"></div>
     <div><p class="quien" id="quien"></p><h1 class="casa" id="casa" tabindex="-1"></h1><p class="fallo" id="fallo"></p></div>
   </div>
   <dl class="exp" id="exp"></dl>
-  <h3>Lo que olió el Plato</h3>
+  <div class="repisa" id="rep2" aria-hidden="true"></div>
+  <h3 style="margin-top:22px">Lo que olió el Plato</h3>
   <div class="barras" id="barras"></div>
-  <div class="acc"><button class="go" id="foto">Guardar imagen</button><button class="go" id="copia">Copiar resultado</button><button class="alt" id="otro">Probar con otro perro</button></div>
-  <div id="cajaM"><h3>La manada en este teléfono</h3><div class="manada" id="manada"></div></div>
+  <div class="acc"><button class="go" id="foto">Compartir mi resultado</button><button class="go" id="ia">Crea su retrato con IA</button><button class="alt" id="otro">Probar con otro perro</button></div>
+  <div id="cajaM"><h3>La manada</h3><div class="manada" id="manada"></div></div>
 </section>
+
+<style>
+#fin{position:relative;isolation:isolate}
+.repisa{margin:-24px calc(50% - 50vw) 26px;height:112px;overflow:hidden}
+#rep2{margin-top:26px;margin-bottom:0}
+.repisa svg{display:block;height:112px;width:1600px;position:relative;left:50%;margin-left:-800px}
+.lum{transform-box:fill-box;transform-origin:50% 100%;animation:lu 1.3s ease-in-out infinite}
+@keyframes lu{20%{transform:scale(.92,1.08) skewX(3deg)}45%{transform:scale(1.05,.9) skewX(-4deg)}70%{transform:scale(.96,1.12) skewX(2deg)}}
+.halo{animation:ha 1.9s ease-in-out infinite}@keyframes ha{50%{opacity:.35}}
+.chispas{position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;overflow:hidden}
+.chispas i{position:absolute;border-radius:50%;animation:ch 3.4s ease-in-out infinite}
+@keyframes ch{0%,100%{opacity:.12;transform:none}50%{opacity:.95;transform:translateY(-12px)}}
+dialog{border:0;border-radius:22px;padding:22px;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#f3f8f7;color:#0a2324}
+dialog::backdrop{background:rgba(3,14,15,.78)}
+dialog h2{font-size:34px}
+dialog img{display:block;max-width:100%;max-height:52dvh;margin:14px auto;border-radius:14px}
+dialog .fila{display:grid;gap:9px;margin-top:14px}
+dialog .go,dialog .alt{width:100%;text-align:center}
+dialog .pista{font-size:15px;margin-top:4px}
+dialog ol{margin:14px 0;padding:0;list-style:none;display:grid;gap:12px}
+dialog li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
+dialog li svg{width:44px;height:44px}
+dialog textarea{width:100%;height:132px;border:2px solid #b9cfcd;border-radius:12px;padding:11px;font:14px/1.45 Figtree,system-ui,sans-serif;color:inherit;background:#fff;resize:vertical}
+dialog a.alt{display:grid;place-items:center;color:inherit;text-decoration:none}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+</style>
+<dialog id="dfoto" aria-labelledby="tfoto"><h2 id="tfoto">Para presumir</h2><p class="pista" id="pista"></p><img id="tarjeta" alt="Tarjeta con el resultado"><div class="fila"><button class="go" id="manda">Compartir</button><button class="go" id="cimg">Copiar imagen</button><button class="alt" id="baja">Descargar</button><div class="dos"><button class="alt" id="copia">Copiar texto</button><button class="alt" data-cierra>Cerrar</button></div></div></dialog>
+<dialog id="dia" aria-labelledby="tia"><h2 id="tia">Su retrato con IA</h2>
+<ol>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="13" width="22" height="26" rx="4" fill="#ff8db4"/><rect x="6" y="6" width="22" height="26" rx="4" fill="#fff" stroke="#0a2324" stroke-width="2.500"/><path d="M11 14h12M11 20h12M11 26h7" stroke="#0a2324" stroke-width="2.500" stroke-linecap="round"/></svg><span>Copia el texto de abajo.</span></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="28" rx="5" fill="#0c3537"/><circle cx="31" cy="17" r="3.500" fill="#ffd23e"/><path d="M8 33q3-13 10-13t10 13z" fill="#fff"/><path d="M11 23l-1-7 6 4M25 23l1-7-6 4" fill="#fff"/><circle cx="15" cy="26" r="1.500" fill="#0c3537"/><circle cx="21" cy="26" r="1.500" fill="#0c3537"/></svg><span>Abre ChatGPT o Gemini y sube una foto donde se le vea bien la cara.</span></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 6v30l8-7 5 11 6-3-5-10h11z" fill="#ff8db4" stroke="#0a2324" stroke-width="2.500" stroke-linejoin="round"/></svg><span>Pega el texto y mándalo.</span></li>
+</ol>
+<label class="pista" for="prompt" id="lprompt">El texto ya trae su casa</label><textarea id="prompt" readonly></textarea>
+<div class="fila"><button class="go" id="cprompt">Copiar texto</button><div class="dos"><a class="alt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a></div><button class="alt" data-cierra>Cerrar</button></div></dialog>
 </main>
 <footer>Hecho por una fan, por pura diversión. No es oficial, no vende nada y no tiene relación con Warner Bros. ni con J. K. Rowling.</footer>
 
@@ -279,6 +317,45 @@ const emote=mo=>`<g class="pop"><path d="M232 74L222 92 246 78Z" fill="#fff"/><c
  normal:'<path d="M-4 12V-14L13-18V7" fill="none" stroke="#2f74c9" stroke-width="4"/><ellipse cx="-9" cy="12" rx="6.500" ry="5" fill="#2f74c9"/><ellipse cx="8" cy="7" rx="6.500" ry="5" fill="#2f74c9"/>'}[mo]}</g></g>`;
 // Moño rosa o azul, centrado en x,y.
 const mono=(x,y,z,g=S.g)=>{const[a,b]=g=='a'?['#ff7fae','#d94f86']:['#5fa8f5','#2f74c9'];return `<g transform="translate(${x} ${y}) scale(${z})"><path d="M-3 4Q-16 14-15 27L-6 22 1 28 2 5Z" fill="${b}"/><path d="M3 4Q16 14 15 27L6 22-1 28-2 5Z" fill="${b}"/><path d="M0 0Q-12-19-27-15Q-33 0-27 15Q-12 17 0 0Z" fill="${a}"/><path d="M0 0Q12-19 27-15Q33 0 27 15Q12 17 0 0Z" fill="${a}"/><path d="M-5 0Q-16-4-25-7M-5 1Q-15 5-24 8M5 0Q16-4 25-7M5 1Q15 5 24 8" stroke="${b}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-25-12Q-14-14-6-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/><rect x="-7" y="-7.500" width="14" height="15" rx="6" fill="${b}"/><rect x="-5" y="-6" width="6" height="5" rx="2.500" fill="#fff" opacity=".45"/></g>`};
+// ---------- repisas del resultado: velas y cosas de cada casa
+const vela=(x,a,k)=>`<g transform="translate(${x} 96)"><circle class="halo" style="animation-delay:-${k*.37}s" cy="${-a-14}" r="26" fill="#ffd57a" opacity=".28"/><rect x="-13" y="-4" width="26" height="5" rx="2" fill="#b98532"/><path d="M-8 0V${-a}Q0 ${-a-4} 8 ${-a}V0Z" fill="#fbf6ea"/><path d="M2 0V${-a-2}Q6 ${-a-2} 8 ${-a}V0Z" fill="#d9cdb6"/><path d="M-8 ${-a+1}Q-7 ${-a+16}-4 ${-a+11}V${-a}Z" fill="#fff"/><g class="lum" style="animation-delay:-${k*.29}s"><path d="M0 ${-a-32}Q10 ${-a-15} 0 ${-a-4}Q-10 ${-a-15} 0 ${-a-32}Z" fill="#ff9a2e"/><path d="M0 ${-a-21}Q5 ${-a-11} 0 ${-a-5}Q-5 ${-a-11} 0 ${-a-21}Z" fill="#fff3b8"/></g></g>`;
+const cosa=(x,d)=>`<g transform="translate(${x} 96)">${d}</g>`;
+const COSAS={
+G:['<path d="M-2 0V-78" stroke="#6b3a17" stroke-width="5"/><path d="M0-78Q22-86 40-70Q24-66 34-52Q16-60 0-50Z" fill="#ffcf4a"/><path d="M0-62Q16-70 34-52Q16-60 0-50Z" fill="#e0a325"/><rect x="-12" y="-6" width="21" height="6" rx="2" fill="#6b3a17"/>',
+ '<path d="M-17-52H17V-36Q17-18 0-18T-17-36Z" fill="#ffcf4a"/><path d="M6-52H17V-36Q17-20 4-18Q8-28 6-52Z" fill="#dc9e22"/><path d="M-17-46Q-32-46-27-33Q-24-26-15-27M17-46Q32-46 27-33Q24-26 15-27" fill="none" stroke="#ffcf4a" stroke-width="4"/><path d="M-4-18H4V-8H-4ZM-14-8H14V0H-14Z" fill="#c98a1c"/><path d="M-6-36a4 4 0 1 1 3-4h6a4 4 0 1 1 3 4a4 4 0 1 1-3 4h-6a4 4 0 1 1-3-4z" fill="#fff"/>',
+ '<path d="M-24 0V-26H-16V-34H-8V-26H0V-34H8V-26H16V-34H24V0Z" fill="#c9b8b0"/><path d="M8 0V-34H8V-26H16V-34H24V0Z" fill="#9c8a84"/><path d="M-7 0V-10Q0-19 7-10V0Z" fill="#4a2320"/>'],
+H:['<path d="M-15-24H15L11 0H-11Z" fill="#c8602f"/><path d="M4-24H15L11 0H3Z" fill="#9c4520"/><path d="M0-24V-48M0-30Q-12-34-15-44M0-32Q12-34 15-42" stroke="#3f7a36" stroke-width="4" fill="none"/><g fill="#fff"><circle cy="-60" r="6"/><circle cx="-7" cy="-54" r="6"/><circle cx="7" cy="-54" r="6"/><circle cx="-4" cy="-47" r="6"/><circle cx="4" cy="-47" r="6"/></g><circle cy="-53" r="5" fill="#ef7d23"/><circle cx="-16" cy="-47" r="7" fill="#ff7fae"/><circle cx="16" cy="-45" r="7" fill="#ff7fae"/>',
+ '<circle cy="-18" r="18" fill="#9fd32f"/><path d="M6-35a18 18 0 0 1-4 35q12-14 4-35z" fill="#7bab1d"/><path d="M-14-29Q0-18-12-5M14-29Q2-18 13-6" fill="none" stroke="#fff" stroke-width="3.500"/>',
+ '<path d="M-20-32H14V-9Q14 0 5 0H-11Q-20 0-20-9Z" fill="#fff"/><path d="M14-26Q28-27 26-15Q24-7 13-9" fill="none" stroke="#fff" stroke-width="5"/><path d="M5-32H14V-9Q14 0 5 0H2Q8-12 5-32Z" fill="#dccf9a"/><path d="M-10-40q-6-7 0-13t0-12M3-40q-6-7 0-13t0-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>'],
+R:['<rect x="-26" y="-12" width="52" height="12" rx="2" fill="#e06a4e"/><rect x="-22" y="-24" width="46" height="12" rx="2" fill="#7fc4d8"/><rect x="-25" y="-36" width="44" height="12" rx="2" fill="#f0c14b"/><path d="M18-10H26M16-22H24M11-34H19" stroke="#fff" stroke-width="6"/>',
+ '<path d="M-24 0V-54H-12V0ZM10 0V-46H22V0Z" fill="#8f6ad6"/><path d="M-12 0V-62H0V0Z" fill="#7fc4d8"/><path d="M0 0V-50H10V0Z" fill="#f3efe2"/><path d="M-24-44H-12M-12-52H0M10-36H22M0-12H10" stroke="#f0c14b" stroke-width="4"/>',
+ '<path d="M0-24L-16 0M0-24L16 0M0-24V0" stroke="#b98532" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-28 0 -30)"><rect x="-28" y="-38" width="30" height="14" rx="2" fill="#d9a441"/><rect x="0" y="-41" width="28" height="20" rx="3" fill="#f0c14b"/><rect x="26" y="-43" width="6" height="24" rx="2" fill="#fff"/></g>'],
+S:['<path d="M-13-54H13Q14-30 3-27V-8H12V0H-12V-8H-3V-27Q-14-30-13-54Z" fill="#e7c25a"/><path d="M4-54H13Q14-30 3-27V-8H12V0H3Q6-30 4-54Z" fill="#b98c2c"/><path d="M-11-48H11Q10-40 0-40T-11-48Z" fill="#7a1f33"/>',
+ '<path d="M-6-58H6V-42Q21-34 19-16Q17 0 0 0T-19-16Q-21-34-6-42Z" fill="#dff5ea" opacity=".85"/><path d="M-18-22H18Q18 0 0 0T-18-22Z" fill="#58e39a"/><circle cx="-6" cy="-12" r="3" fill="#dfffee"/><circle cx="6" cy="-16" r="2" fill="#dfffee"/><rect x="-8" y="-66" width="16" height="10" rx="3" fill="#a5623a"/>',
+ '<ellipse cy="-3" rx="32" ry="4" fill="#cfd8d6"/><path d="M-24-6Q-26-34 0-34Q24-34 25-6Z" fill="#c9793f"/><ellipse cx="4" cy="-18" rx="17" ry="13" fill="#f7a6b2"/><circle cx="4" cy="-18" r="4" fill="#fff"/>']};
+const MADERA={G:['#6b1a11','#8a2a1c'],H:['#8a5a14','#ad7620'],R:['#142f6b','#2a55a8'],S:['#0b3d28','#1d7a53']};
+// sal cambia el acomodo para que las dos repisas no sean iguales
+function repisa(h,sal=0,extra=''){let o='';for(let i=0;i<26;i++){const x=800+(i-13)*62+31;o+=(i+sal)%2?cosa(x,COSAS[h][((i+sal)>>1)%3]):vela(x,[34,52,26,44,60][(i*2+sal)%5],i+sal)}
+ return `<svg xmlns="http://www.w3.org/2000/svg" ${extra||'viewBox="0 0 1600 112"'}>${o}<rect y="96" width="1600" height="16" fill="${MADERA[h][0]}"/><rect y="96" width="1600" height="5" fill="${MADERA[h][1]}"/></svg>`}
+const CHISPA={G:'#ffc14d',H:'#fff',R:'#fff',S:'#a6ffce'};
+const chispas=h=>Array.from({length:34},(_,i)=>{const z=3+i*7%5;return `<i style="left:${(i*61.8)%100}%;top:${(i*37+9)%98}%;width:${z}px;height:${z}px;background:${CHISPA[h]};animation-delay:-${(i*.83%3.4).toFixed(2)}s"></i>`}).join('');
+const LUGAR={
+G:['capa larga de terciopelo rojo, volando con el viento','la muralla de un castillo antiguo al atardecer, con antorchas','hocico abierto, orgullo total'],
+H:['capa larga de terciopelo amarillo mostaza','el jardín de un castillo antiguo, con faroles, flores y una fuente','ojos cerrados de felicidad, con una pelota de tenis junto a la pata'],
+R:['capa larga de terciopelo azul marino','la biblioteca altísima de un castillo antiguo, con velas y libros viejos','ceja levantada, un lápiz detrás de la oreja y un manojo de llaves antiguas en el hocico'],
+S:['capa larga de terciopelo verde esmeralda','el comedor de un castillo antiguo después de un banquete, con velas y copas doradas','sonrisa de lado, con una rebanada de jamón robada y mal escondida detrás']};
+function prompt(){const[a,b,c]=LUGAR[cuenta().orden[0]],n=!S.p&&S.ear=='gato'||S.p=='rodolfo'?'gato':'perro';
+ return `Usa la foto que adjunto. Haz un retrato de ese mismo ${n}, que se llama ${N()}, y respeta su cara, orejas, colores, manchas y proporciones.
+
+Estilo: personaje 3D cinematográfico, pelaje muy detallado, luz cálida y mágica en el contorno, divertido y expresivo.
+
+Ropa: ${a}, de un solo color.
+Lugar: ${b}, un poco desenfocado.
+Gesto: ${c}.
+
+Encuadre: cuadrado, cuerpo completo, sentado, de frente y centrado, sin cortar orejas, patas ni cola.
+
+Sin texto, letras, escudos, logos ni otros personajes.`}
 // ---------- estado y pantallas ----------
 const MOOD={G:'bravo',H:'feliz',R:'lado',S:'maldad'};
 function ver(id){for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id}
@@ -321,26 +398,43 @@ function final(foco){const{p,orden,tot}=cuenta(),h=orden[0],H=CASAS[h];ver('fin'
  document.body.style.setProperty('--bg',H.bg);document.body.style.setProperty('--fg',H.fg);document.body.style.colorScheme=h=='H'?'light':'dark';
  $('esc3').innerHTML=S.p?`<img src="${img(S.p,h)}" alt="${esc(N())} con la ropa de ${H.n}">`:retrato({...S,nombre:N()},MOOD[h],h);
  $('quien').textContent=t('N queda en');$('casa').textContent=H.n+'';$('fallo').textContent=t(H.f)+(p[h]==tot?' Fue unánime. El Plato está asustado.':p[h]==p[orden[1]]?` Estuvo a una croqueta de quedar en ${CASAS[orden[1]].n}.`:'');
+ $('rep1').innerHTML=repisa(h);$('rep2').innerHTML=repisa(h,3);$('chispas').innerHTML=chispas(h);
  $('exp').innerHTML=ficha().map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
  $('barras').innerHTML=orden.map(k=>`<div><span>${CASAS[k].n}</span><b style="width:${p[k]/tot*100}%"></b><span>${Math.round(p[k]/tot*100)}%</span></div>`).join('');
  $('cajaM').hidden=manada.length<2;$('manada').innerHTML=manada.map(o=>`<div>${PERROS[o.p]?`<img src="${img(o.p,o.casa)}" alt="">`:retrato(o,MOOD[o.casa],o.casa,CASAS[o.casa].bg)}<strong>${esc(o.nombre)}</strong><br>${CASAS[o.casa].n}</div>`).join('');
- $('copia').textContent='Copiar resultado';$('foto').hidden=self!==top;
  if(foco){scrollTo(0,0);$('casa').focus({preventScroll:true})}}
 $('otro').onclick=()=>{S={...S,nombre:'',i:-1,r:[],fin:0};$('nombre').value='';document.body.style.cssText='';ver('ini');pinta();scrollTo(0,0);$('nombre').focus({preventScroll:true})};
 $('copia').onclick=async()=>{const{orden}=cuenta(),f=ficha();const s=t(`N quedó en ${CASAS[orden[0]].n}.\n${CASAS[orden[0]].f}\n${f[0][0]}: ${f[0][1]}\n¿Y tu perro?`)+(self===top?' '+location.href.split('#')[0]:'');
- try{await navigator.clipboard.writeText(s);$('copia').textContent='Copiado'}catch{$('copia').textContent='No se pudo copiar'}};
+ try{await navigator.clipboard.writeText(s);avisa($('copia'),'Copiado')}catch{avisa($('copia'),'No se pudo')}};
 function parte(x,s,ancho){const o=[];let l='';for(const w of s.split(' ')){if(l&&x.measureText(l+' '+w).width>ancho){o.push(l);l=w}else l=l?l+' '+w:w}o.push(l);return o}
-async function imagen(){const{orden}=cuenta(),h=orden[0],H=CASAS[h],c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
- await Promise.all([document.fonts.load('800 150px "Grenze Gotisch"'),document.fonts.load('600 40px Figtree')]);
- const im=new Image();im.src=S.p?img(S.p,h):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(retrato({...S,nombre:N()},MOOD[h],h));await im.decode();
- x.fillStyle=H.bg;x.fillRect(0,0,1080,1350);if(S.p){x.save();x.beginPath();x.roundRect(170,262,740,740,48);x.clip();x.drawImage(im,170,262,740,740);x.restore()}else{x.fillStyle='rgba(0,0,0,.16)';x.beginPath();x.arc(540,560,390,0,7);x.fill();x.drawImage(im,210,215,660,770)}
- x.fillStyle=H.fg;x.textAlign='center';x.font='600 46px Figtree,sans-serif';x.fillText(t('N queda en'),540,84);x.font='800 168px "Grenze Gotisch",serif';x.fillText(H.n,540,222);
- x.font='600 42px Figtree,sans-serif';parte(x,t(H.f),900).forEach((l,i)=>x.fillText(l,540,1070+i*56));
- x.font='400 28px Figtree,sans-serif';x.fillText('Test de fan, no oficial',540,1310);return new Promise(r=>c.toBlob(r,'image/png'))}
-$('foto').onclick=async()=>{const b=$('foto');b.disabled=true;try{const f=new File([await imagen()],'casa-de-mi-perro.png',{type:'image/png'});
- if(/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)&&navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});
- else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}}
- catch(e){if(e.name!='AbortError')b.textContent='No se pudo, toma captura'}b.disabled=false};
+const avisa=(b,x)=>{b.dataset.t??=b.textContent;b.textContent=x;clearTimeout(b.r);b.r=setTimeout(()=>b.textContent=b.dataset.t,2200)};
+const carga=async u=>{const i=new Image();i.src=u;await i.decode();return i},deSvg=t=>carga('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t));
+// Tarjeta vertical de 1080 x 1920, tamaño historia.
+async function imagen(){const{orden}=cuenta(),h=orden[0],H=CASAS[h],c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
+ await Promise.all(['800 150px "Grenze Gotisch"','600 40px Figtree','400 28px Figtree','800 34px Figtree'].map(f=>document.fonts.load(f)));
+ const marco='width="1080" height="196" viewBox="492 0 617 112"',[im,r1,r2]=await Promise.all([S.p?carga(img(S.p,h)):deSvg(retrato({...S,nombre:N()},MOOD[h],h)),deSvg(repisa(h,0,marco)),deSvg(repisa(h,3,marco))]);
+ x.fillStyle=H.bg;x.fillRect(0,0,1080,1920);x.fillStyle=CHISPA[h];
+ for(let i=0;i<90;i++){const X=i*661.8%1080,Y=(i*397+60)%1920;if(X>58&&X<1022&&!(Y>450&&Y<1070&&(X<205||X>875)))continue;x.globalAlpha=.25+i%4*.17;x.beginPath();x.arc(X,Y,2.5+i%4,0,7);x.fill()}x.globalAlpha=1;
+ x.drawImage(r1,0,0);x.drawImage(r2,0,1724);
+ x.fillStyle=H.fg;x.textAlign='center';x.font='600 46px Figtree,sans-serif';x.fillText(t('N queda en'),540,272);x.font='800 150px "Grenze Gotisch",serif';x.fillText(H.n,540,398);
+ x.save();x.beginPath();x.roundRect(220,440,640,640,48);x.clip();if(S.p)x.drawImage(im,220,440,640,640);else{x.fillStyle='rgba(0,0,0,.16)';x.fillRect(220,440,640,640);x.drawImage(im,266,440,548,640)}x.restore();
+ x.fillStyle=H.fg;x.font='600 38px Figtree,sans-serif';parte(x,t(H.f),920).forEach((l,i)=>x.fillText(l,540,1142+i*48));
+ const quiero=['Mejor materia','Reprueba en','Su poción de amor huele a','Archienemigo','Domicilio nocturno','Su mayor deseo'],f=quiero.map(q=>ficha().find(y=>y[0]==q)).filter(Boolean);
+ x.textAlign='left';f.forEach(([a,b],i)=>{const X=70+i%2*490,Y=1298+(i>>1)*138;x.globalAlpha=.55;x.fillRect(X,Y-38,450,2);x.globalAlpha=1;x.font='400 26px Figtree,sans-serif';x.fillText(a,X,Y);x.font='800 31px Figtree,sans-serif';parte(x,b,450).slice(0,2).forEach((l,k)=>x.fillText(l,X,Y+38+k*36))});
+ x.textAlign='center';x.font='400 25px Figtree,sans-serif';x.fillText('¿Y tu perro?  Test de fan, no oficial',540,1712);return new Promise(r=>c.toBlob(r,'image/png'))}
+let archivo=null;
+for(const b of document.querySelectorAll('[data-cierra]'))b.onclick=()=>b.closest('dialog').close();
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target==d)d.close()});
+$('foto').onclick=async()=>{const b=$('foto');b.disabled=true;b.dataset.t??=b.textContent;b.textContent='Armando la tarjeta';
+ try{archivo=new File([await imagen()],'casa-de-mi-perro.png',{type:'image/png'});if($('tarjeta').src)URL.revokeObjectURL($('tarjeta').src);$('tarjeta').src=URL.createObjectURL(archivo);
+  const libre=self===top,toca=matchMedia('(pointer:coarse)').matches;$('manda').hidden=!(libre&&navigator.canShare?.({files:[archivo]}));$('baja').hidden=!libre;$('cimg').hidden=!window.ClipboardItem;$('cimg').className=$('manda').hidden?'go':'alt';
+  $('pista').textContent=toca?'También puedes dejarla presionada para guardarla.':'También puedes guardarla con clic derecho.';$('dfoto').showModal()}
+ catch{avisa(b,'No se pudo, intenta otra vez')}finally{b.disabled=false;if(b.textContent=='Armando la tarjeta')b.textContent=b.dataset.t}};
+$('manda').onclick=async()=>{try{await navigator.share({files:[archivo]})}catch(e){if(e.name!='AbortError')avisa($('manda'),'No se pudo')}};
+$('cimg').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':archivo})]);avisa($('cimg'),'Copiada, ya la puedes pegar')}catch{avisa($('cimg'),'No se pudo, guárdala')}};
+$('baja').onclick=()=>{const a=document.createElement('a');a.href=$('tarjeta').src;a.download=archivo.name;a.click()};
+$('ia').onclick=()=>{$('prompt').value=prompt();$('lprompt').textContent=`El texto ya trae el nombre y la casa de ${N()}`;$('dia').showModal();$('prompt').scrollTop=0};
+$('cprompt').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);avisa($('cprompt'),'Copiado, ya puedes pegarlo')}catch{$('prompt').select();avisa($('cprompt'),'Selecciónalo y cópialo')}};
 const start=d=>{if(d&&d.c)S={...S,...d};if(S.o.length)reparte();else S.i=-1;$('nombre').value=S.nombre;pinta();if(S.fin)final();else if(S.i>=0)pregunta();else ver('ini')};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
