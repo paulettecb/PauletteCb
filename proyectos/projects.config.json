@@ -103,5 +103,9 @@
   "sospechosos": {
     "title": "Sospechosos",
     "hidden": true
+  },
+  "casas-perrunas": {
+    "title": "Casas perrunas",
+    "hidden": true
   }
 }
