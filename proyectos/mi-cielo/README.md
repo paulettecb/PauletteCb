@@ -19,4 +19,4 @@ Astrología y tarot con Kenna, en KYN. Lectura diaria, paseo mes a mes, tarot de
 
 ## Diferencia con la versión de Claude
 
-Aquí Kenna contesta con la lectura del día. Platicar con ella solo funciona en la versión que vive en Claude.
+Aquí Kenna contesta con la lectura del día. Para platicar, `puente.js` copia el mensaje y abre Claude; ella lo pega. No hay llaves ni llamadas a ninguna API.

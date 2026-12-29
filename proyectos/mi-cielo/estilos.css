@@ -92,3 +92,5 @@ label b{display:block;margin:12px 0 6px}
 /* Títulos internos: Hanken Black en mayúsculas (regla de la casa) */
 h3{font-weight:900;text-transform:uppercase;letter-spacing:.005em}
 #puerta{text-align:center}#puerta .caja{max-width:520px;margin:20px auto 0;text-align:left}#pf{position:absolute;width:1px;height:1px;opacity:0}.arch{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:99px;background:var(--p700);color:#fff;font-weight:600;cursor:pointer;margin-top:14px}#pf:focus-visible+.arch{outline:3px solid var(--p500);outline-offset:3px}
+a.cl{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--p700);color:#fff;font-weight:600;text-decoration:none}
+#aviso{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:.25s;max-width:90vw}#aviso.on{opacity:1;transform:translate(-50%,0)}

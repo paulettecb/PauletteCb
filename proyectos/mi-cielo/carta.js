@@ -16,5 +16,5 @@ window.Carta=(()=>{
       const{datos:d,...c}=o;localStorage.setItem(K,JSON.stringify(c));
       if(d&&typeof d=='object')for(const k in d)if(localStorage.getItem(PRE+k)==null)localStorage.setItem(PRE+k,JSON.stringify(d[k]))},
     exporta(){const u=URL.createObjectURL(new Blob([JSON.stringify({...MI,datos:datos()})],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='mi-cielo-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)},
-    quita(){Object.keys(localStorage).filter(k=>k==K||k=='mc-bor'||k.startsWith(PRE)).forEach(k=>localStorage.removeItem(k));location.reload()}}
+    quita(){Object.keys(localStorage).filter(k=>k==K||k=='mc-bor'||k=='mi-cielo-proyecto'||k.startsWith(PRE)).forEach(k=>localStorage.removeItem(k));location.reload()}}
 })();

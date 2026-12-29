@@ -26,7 +26,7 @@
 
 <div class="v" id="v-mas" hidden>
 <section class="cab"><div><h1>Tu cajita de tesoros</h1><p style="margin:auto">Toca uno para abrirlo.</p></div></section>
-<section style="background:var(--p100);padding-top:20px"><div><div id="men"></div><div id="cosa" class="caja" style="margin-top:18px" aria-live="polite" hidden></div><p class="chico" id="donde" style="margin-top:18px"></p><div class="row"><button id="copia">Bajar una copia</button><button id="quita">Borrar todo de aquí</button><button id="quita2" hidden style="background:var(--popi);color:#fff">Sí, borrar carta y notas</button></div></div></section></div>
+<section style="background:var(--p100);padding-top:20px"><div><div id="men"></div><div id="cosa" class="caja" style="margin-top:18px" aria-live="polite" hidden></div><p class="chico" id="donde" style="margin-top:18px"></p><div class="caja" style="margin:18px 0"><h3>Tu proyecto de Claude</h3><p>Pega aquí la liga del proyecto donde quieres platicar con Kenna.</p><input type="text" id="pu" inputmode="url" aria-label="Liga de tu proyecto de Claude" placeholder="https://claude.ai/project/..."><div class="row" style="margin-top:12px"><button id="pg" class="go">Guardar</button><button id="pi">Copiar instrucciones de Kenna</button></div></div><div class="row"><button id="copia">Bajar una copia</button><button id="quita">Borrar todo de aquí</button><button id="quita2" hidden style="background:var(--popi);color:#fff">Sí, borrar carta y notas</button></div></div></section></div>
 
 <div id="noche" role="dialog" aria-modal="true" aria-label="Modo noche"><h2 id="nn">Buenas noches</h2><p>Inhala cuando crece. Exhala cuando baja.</p><div id="aire"><img src="cara.webp" alt=""></div><p id="nmsj"></p><button id="nx">Cerrar</button></div>
 <nav id="nav" aria-label="Secciones"></nav>
@@ -74,7 +74,7 @@
 
 <section style="background:var(--p200)"><div style="text-align:center"><h2 id="cie0"></h2><p id="cie1" style="margin:0 auto 18px"></p><div style="font:46px/1.2 Farmhouse,cursive;color:var(--p900)">paulette</div></div></section>
 </div>
-<script src="carta.js"></script><script src="cielo.js"></script><script src="tarot.js"></script>
+<script src="carta.js"></script><script src="puente.js"></script><script src="cielo.js"></script><script src="tarot.js"></script>
 <script src="ano.js"></script>
 <script src="app.js"></script>
 <script>document.getElementById('pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await Carta.importa(f);location.reload()}catch(x){document.getElementById('pm').textContent=x.message;e.target.value=''}};
