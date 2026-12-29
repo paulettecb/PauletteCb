@@ -46,10 +46,12 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 .ops .c{border-radius:50%;padding:0;width:44px}
 .ops .c[aria-pressed=true]{background:var(--c);outline:3px solid var(--rosa);outline-offset:2px}
 .ops .c{background:var(--c)}
-.ops[data-k=p]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ops[data-k=p] button{padding:0;border-radius:50%;aspect-ratio:1;overflow:hidden;border:3px solid #4b7776;background:var(--hondo)}
-.ops[data-k=p] img{width:100%;height:100%;display:block}
-.ops[data-k=p] button[aria-pressed=true]{border-color:var(--rosa);color:var(--luna);outline:3px solid var(--rosa);outline-offset:2px}
+.ops[data-k=p]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ops[data-k=p] button{padding:0;border-radius:14px;aspect-ratio:2/3;overflow:hidden;border:3px solid #2f5f5f;background:var(--hondo);transition:transform .2s}
+.ops[data-k=p] img{width:100%;height:100%;object-fit:cover;display:block}
+.ops[data-k=p] button[aria-pressed=true]{border-color:var(--rosa);color:var(--luna);outline:3px solid var(--rosa);outline-offset:1px;transform:scale(1.04)}
+.zas{transform-box:fill-box;transform-origin:32% 90%;animation:z .45s ease-out}@keyframes z{35%{transform:scale(1.07)}65%{transform:scale(.995)}}
+.pop{transform-box:fill-box;transform-origin:0 100%;animation:o .4s cubic-bezier(.3,1.6,.5,1)}@keyframes o{0%{transform:scale(0)}}
 .ops[data-k=p] button:last-child{grid-column:1/-1;aspect-ratio:auto;border-radius:14px;min-height:60px;display:flex;justify-content:center;align-items:center;gap:12px}.ops[data-k=p] svg{width:44px;height:50px}
 .ops[data-k=g],.ops[data-k=ear],.ops[data-k=m]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ops[data-k=g]{grid-template-columns:1fr 1fr}.ops[data-k=m]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ops[data-k=g] button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;min-height:62px;font-weight:600}.ops[data-k=g] svg{width:52px;height:42px;flex:none}
@@ -166,23 +168,22 @@ h3{font-size:20px;margin:36px 0 0}
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL={negro:['#25262e','#3d3f4b','Negro'],cafe:['#7a4526','#97592f','Café'],miel:['#d9953f','#ebb063','Miel'],blanco:['#eef2f2','#ffffff','Blanco'],gris:['#7d8a94','#9aa7b0','Gris'],canela:['#b5562f','#cd6e43','Canela']};
-// Para sumar un personaje: img/<clave>-3..6.webp (una por casa), img/<clave>-cara.webp y una línea aquí.
-// escena:1 si además tiene img/<clave>-1-escena.webp, de cuerpo entero. d: descripción para lector de pantalla. h: saludo del Plato.
+// Para sumar un personaje: img/<clave>-3..6.webp (una por casa), img/<clave>-cuerpo.webp (selector) y una línea aquí.
+// También img/<clave>-1-escena.webp, de cuerpo entero para las preguntas. d: descripción para lector de pantalla. h: saludo del Plato.
 const PERROS={
- kenna:{d:'Border collie negra con blanco, orejas paradas',escena:1,cx:.53,h:'N, ya te vi. Deja de pastorear a los demás.'},
- cali:{d:'Border collie merle con un ojo azul',escena:1,cx:.53,h:'N. Un ojo de cada color. ¿Con cuál me estás juzgando?'},
- nina:{d:'Border collie negra con blanco, orejas caídas',escena:1,h:'N, esa cola ya barrió media sala. Gracias.'},
- peque:{d:'Schnauzer gris',escena:1,h:'N. Con esa barba deberías estar dando clases.'},
- kiara:{d:'Bóxer',escena:1,h:'El Plato acepta el beso, N. Uno.'},
- malinois:{d:'Pastor belga malinois',escena:1,h:'N no ha parpadeado desde que llegó. El Plato tampoco. Van empatados.'},
- corazon:{d:'Perro negro con un corazón blanco en el pecho',escena:1,cx:.5,h:'N trae un corazón en el pecho. Qué presumid{o|a}.'},
- barbas:{d:'Perro negro de barba y cejas claras',escena:1,h:'N, esas cejas opinan más que yo.'},
- dorada:{d:'Perro dorado de pelo largo',escena:1,cx:.575,h:'N, qué pestañas. No van a influir en la decisión. Tal vez tantito.'},
- pomerania:{d:'Pomerania',escena:1,cx:.52,h:'¿Dónde acaba el pelo y dónde empieza N?'},
- salchicha:{d:'Salchicha',escena:1,h:'N va llegando. Ya casi. Todavía falta la parte de atrás.'},
- rodolfo:{d:'Gato naranja con blanco',escena:1,h:'N, esto es para perros. No, no te sientes. Bueno. Ya se sentó.'}};
-const CUADRO={normal:1,feliz:1,lado:2,maldad:2,bravo:2,G:3,H:4,R:5,S:6};
-const CARA={normal:3,bravo:3,feliz:4,lado:5,maldad:6};
+ kenna:{d:'Border collie negra con blanco, orejas paradas',h:'N, ya te vi. Deja de pastorear a los demás.'},
+ cali:{d:'Border collie merle con un ojo azul',h:'N. Un ojo de cada color. ¿Con cuál me estás juzgando?'},
+ nina:{d:'Border collie negra con blanco, orejas caídas',h:'N, esa cola ya barrió media sala. Gracias.'},
+ peque:{d:'Schnauzer gris',h:'N. Con esa barba deberías estar dando clases.'},
+ kiara:{d:'Bóxer',h:'El Plato acepta el beso, N. Uno.'},
+ malinois:{d:'Pastor belga malinois',h:'N no ha parpadeado desde que llegó. El Plato tampoco. Van empatados.'},
+ corazon:{d:'Perro negro con un corazón blanco en el pecho',h:'N trae un corazón en el pecho. Qué presumid{o|a}.'},
+ barbas:{d:'Perro negro de barba y cejas claras',h:'N, esas cejas opinan más que yo.'},
+ dorada:{d:'Perro dorado de pelo largo',h:'N, qué pestañas. No van a influir en la decisión. Tal vez tantito.'},
+ pomerania:{d:'Pomerania',h:'¿Dónde acaba el pelo y dónde empieza N?'},
+ salchicha:{d:'Salchicha',h:'N va llegando. Ya casi. Todavía falta la parte de atrás.'},
+ rodolfo:{d:'Gato naranja con blanco',h:'N, esto es para perros. No, no te sientes. Bueno. Ya se sentó.'}};
+const CUADRO={G:3,H:4,R:5,S:6};
 const img=(p,x)=>`img/${p}-${CUADRO[x]}.webp`;
 const OP={p:[...Object.keys(PERROS).map(k=>[k,PERROS[k].d]),['','¿No está? Ármalo']],g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
 // Casas: G H R S
@@ -264,17 +265,24 @@ function perro(o,mo='normal',casa=''){const [c,cl]=COL[o.c],osc=o.c=='blanco'?'#
 function plato(mo){return `<image class="${mo=='habla'?'habla':''}" href="img/plato.webp" width="200" height="100"/>`}
 const estrellas=[[30,40],[86,22],[392,44],[438,92],[20,150],[446,190],[262,18],[340,26]].map(([x,y],i)=>`<path d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${i%3?'#f3f8f7':'#ff8db4'}"/>`).join('');
 const castillo=`<g fill="#17494b"><path d="M196 262V150h10v-12h9v12h9v-12h9v12h10v52h18v-84l17-34 17 34v84h22v-32l12-24 12 24v32h20v-70h8v-10h8v10h8v-10h8v10h8v132Z"/><path d="M269 84V62l16 6-16 6"/></g><g fill="#ffd98a"><path d="M212 172q5-8 10 0v14h-10zM263 142q6-9 12 0v18h-12zM263 184q6-9 12 0v18h-12zM313 190q4-7 8 0v12h-8zM356 168q5-8 10 0v14h-10z"/></g>`;
-function escena(id,mo,pm){const f=!!S.p;$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato, con el castillo al fondo">${f&&!(PERROS[S.p].escena&&mo=='normal')?`<defs><clipPath id="c${id}"><circle cx="138" cy="160" r="112"/></clipPath></defs><image href="img/puerta-fondo.webp" width="460" height="360"/><rect width="460" height="360" fill="#060a18" opacity=".38"/><circle cx="138" cy="164" r="128" fill="#03060f" opacity=".5"/><g clip-path="url(#c${id})"><image href="img/${S.p}-${CARA[mo]}.webp" x="${138-(PERROS[S.p].cx||.556)*606}" y="26" width="606" height="606"/></g><circle cx="138" cy="160" r="116" fill="none" stroke="#7d5320" stroke-width="16"/><circle cx="138" cy="160" r="116" fill="none" stroke="#dba64b" stroke-width="10"/><circle cx="138" cy="160" r="110" fill="none" stroke="#ffe2a0" stroke-width="2"/><rect x="58" y="270" width="160" height="42" rx="8" fill="#7d5320"/><rect x="58" y="268" width="160" height="40" rx="8" fill="#dba64b"/><text x="138" y="295" text-anchor="middle" font-family="Grenze Gotisch,Georgia,serif" font-weight="800" font-size="${placa().length>11?18:25}" fill="#2b1a05">${esc(placa())}</text><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:f?`<image href="${img(S.p,mo).replace('.webp','-escena.webp')}" width="460" height="360"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:`<circle cx="404" cy="62" r="34" fill="#f3f8f7"/><circle cx="393" cy="54" r="6" fill="#d3e1e0"/><circle cx="414" cy="73" r="9" fill="#d3e1e0"/>${estrellas}<g transform="translate(34 8)">${castillo}</g><path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#114a4b"/><path d="M0 322 H460 V360 H0Z" fill="#1a6162"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#072628" opacity=".5"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#04191a" opacity=".6"/><g transform="translate(8 2)">${perro(S,mo)}</g>`}
- ${f&&!(PERROS[S.p].escena&&mo=='normal')?mono(138,42,1.15):`<g><path d="M322 0V${f?74:104}M418 0V${f?74:104}" stroke="#2b1a0c" stroke-width="4"/><g transform="translate(0 ${f?0:30})"><rect x="292" y="72" width="156" height="50" rx="9" fill="#4a2a12"/><rect x="292" y="69" width="156" height="48" rx="9" fill="#8a5426"/><path d="M302 82H438M300 104H436" stroke="#6f411b" stroke-width="2"/><text x="376" y="101" text-anchor="middle" font-family="Grenze Gotisch,Georgia,serif" font-weight="800" font-size="${placa().length>11?17:25}" fill="#fff1d0">${esc(placa())}</text>${mono(300,74,.9)}</g></g>`}
+function escena(id,mo,pm){const f=!!S.p;$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato, con el castillo al fondo">${f?`<image class="${pm?'zas':''}" href="img/${S.p}-1-escena.webp" width="460" height="360"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:`<circle cx="404" cy="62" r="34" fill="#f3f8f7"/><circle cx="393" cy="54" r="6" fill="#d3e1e0"/><circle cx="414" cy="73" r="9" fill="#d3e1e0"/>${estrellas}<g transform="translate(34 8)">${castillo}</g><path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#114a4b"/><path d="M0 322 H460 V360 H0Z" fill="#1a6162"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#072628" opacity=".5"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#04191a" opacity=".6"/><g transform="translate(8 2)">${perro(S,mo)}</g>`}
+ ${pm?emote(mo):''}${`<g><path d="M322 0V${f?74:104}M418 0V${f?74:104}" stroke="#2b1a0c" stroke-width="4"/><g transform="translate(0 ${f?0:30})"><rect x="292" y="72" width="156" height="50" rx="9" fill="#4a2a12"/><rect x="292" y="69" width="156" height="48" rx="9" fill="#8a5426"/><path d="M302 82H438M300 104H436" stroke="#6f411b" stroke-width="2"/><text x="376" y="101" text-anchor="middle" font-family="Grenze Gotisch,Georgia,serif" font-weight="800" font-size="${placa().length>9?17:25}" fill="#fff1d0">${esc(placa())}</text>${mono(300,74,.9)}</g></g>`}
  <g transform="translate(254 244)">${plato(pm)}</g></svg>`}
 const retrato=(o,mo,casa,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1050" viewBox="0 0 300 350" role="img" aria-label="${esc(o.nombre||'Perro')}">${bg?`<rect width="300" height="350" fill="${bg}"/>`:''}${perro(o,mo,casa)}</svg>`;
 
+// Globito con lo que siente al contestar.
+const emote=mo=>`<g class="pop"><path d="M232 74L222 92 246 78Z" fill="#fff"/><circle cx="246" cy="50" r="30" fill="#fff"/><g transform="translate(246 50)">${{
+ bravo:'<path d="M-5-18H5L3 5H-3Z" fill="#e23d2b"/><circle cy="13" r="5" fill="#e23d2b"/>',
+ feliz:'<path d="M0 16C-26-2-16-19-7-16Q-2-15 0-9Q2-15 7-16C16-19 26-2 0 16Z" fill="#ff5b93"/>',
+ lado:'<path d="M0-19C-17-19-18 0-8 6V11H8V6C18 0 17-19 0-19Z" fill="#ffc933"/><path d="M-7 14H7M-4 19H4" stroke="#8a6a12" stroke-width="3.500" stroke-linecap="round"/><path d="M-6-8Q-4-13 1-13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ maldad:'<circle cx="-13" r="5" fill="#1f7a52"/><circle r="5" fill="#1f7a52"/><circle cx="13" r="5" fill="#1f7a52"/>',
+ normal:'<path d="M-4 12V-14L13-18V7" fill="none" stroke="#2f74c9" stroke-width="4"/><ellipse cx="-9" cy="12" rx="6.500" ry="5" fill="#2f74c9"/><ellipse cx="8" cy="7" rx="6.500" ry="5" fill="#2f74c9"/>'}[mo]}</g></g>`;
 // Moño rosa o azul, centrado en x,y.
 const mono=(x,y,z,g=S.g)=>{const[a,b]=g=='a'?['#ff7fae','#d94f86']:['#5fa8f5','#2f74c9'];return `<g transform="translate(${x} ${y}) scale(${z})"><path d="M-3 4Q-16 14-15 27L-6 22 1 28 2 5Z" fill="${b}"/><path d="M3 4Q16 14 15 27L6 22-1 28-2 5Z" fill="${b}"/><path d="M0 0Q-12-19-27-15Q-33 0-27 15Q-12 17 0 0Z" fill="${a}"/><path d="M0 0Q12-19 27-15Q33 0 27 15Q12 17 0 0Z" fill="${a}"/><path d="M-5 0Q-16-4-25-7M-5 1Q-15 5-24 8M5 0Q16-4 25-7M5 1Q15 5 24 8" stroke="${b}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-25-12Q-14-14-6-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/><rect x="-7" y="-7.500" width="14" height="15" rx="6" fill="${b}"/><rect x="-5" y="-6" width="6" height="5" rx="2.500" fill="#fff" opacity=".45"/></g>`};
 // ---------- estado y pantallas ----------
 const MOOD={G:'bravo',H:'feliz',R:'lado',S:'maldad'};
 function ver(id){for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id}
-function pinta(){for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':k=='p'&&v?`<img src="img/${v}-cara.webp" alt="${n}">`:k=='p'?`<svg viewBox="62 20 176 200" aria-hidden="true">${perro(S)}</svg>${n}`:k=='g'?`<svg viewBox="-34 -22 68 54" aria-hidden="true">${mono(0,0,1,v)}</svg>${n}`:k=='ear'||k=='m'?`<svg viewBox="42 18 216 176" aria-hidden="true">${perro({...S,[k]:v})}</svg>${n}`:n}</button>`).join('')}escena('esc0','normal','')}
+function pinta(){for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':k=='p'&&v?`<img src="img/${v}-cuerpo.webp" alt="${n}">`:k=='p'?`<svg viewBox="62 20 176 200" aria-hidden="true">${perro(S)}</svg>${n}`:k=='g'?`<svg viewBox="-34 -22 68 54" aria-hidden="true">${mono(0,0,1,v)}</svg>${n}`:k=='ear'||k=='m'?`<svg viewBox="42 18 216 176" aria-hidden="true">${perro({...S,[k]:v})}</svg>${n}`:n}</button>`).join('')}escena('esc0','normal','')}
 for(const d of document.querySelectorAll('[data-k]'))d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;S[k]=v;pinta();d.querySelector(`[data-v="${v}"]`).focus()});
 $('nombre').addEventListener('input',e=>{S.nombre=e.target.value;escena('esc0','normal','')});
 $('nombre').addEventListener('keydown',e=>{if(e.key=='Enter')$('empieza').click()});
