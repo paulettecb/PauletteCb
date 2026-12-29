@@ -339,23 +339,41 @@ function repisa(h,sal=0,extra=''){let o='';for(let i=0;i<26;i++){const x=800+(i-
  return `<svg xmlns="http://www.w3.org/2000/svg" ${extra||'viewBox="0 0 1600 112"'}>${o}<rect y="96" width="1600" height="16" fill="${MADERA[h][0]}"/><rect y="96" width="1600" height="5" fill="${MADERA[h][1]}"/></svg>`}
 const CHISPA={G:'#ffc14d',H:'#fff',R:'#fff',S:'#a6ffce'};
 const chispas=h=>Array.from({length:34},(_,i)=>{const z=3+i*7%5;return `<i style="left:${(i*61.8)%100}%;top:${(i*37+9)%98}%;width:${z}px;height:${z}px;background:${CHISPA[h]};animation-delay:-${(i*.83%3.4).toFixed(2)}s"></i>`}).join('');
+// Texto para el retrato con IA: solo viaja la parte de la casa que le tocó. [apodo, pose, ropa y lugar]
 const LUGAR={
-G:['capa larga de terciopelo rojo, volando con el viento','la muralla de un castillo antiguo al atardecer, con antorchas','hocico abierto, orgullo total'],
-H:['capa larga de terciopelo amarillo mostaza','el jardín de un castillo antiguo, con faroles, flores y una fuente','ojos cerrados de felicidad, con una pelota de tenis junto a la pata'],
-R:['capa larga de terciopelo azul marino','la biblioteca altísima de un castillo antiguo, con velas y libros viejos','ceja levantada, un lápiz detrás de la oreja y un manojo de llaves antiguas en el hocico'],
-S:['capa larga de terciopelo verde esmeralda','el comedor de un castillo antiguo después de un banquete, con velas y copas doradas','sonrisa de lado, con una rebanada de jamón robada y mal escondida detrás']};
-function prompt(){const[a,b,c]=LUGAR[cuenta().orden[0]],n=!S.p&&S.ear=='gato'||S.p=='rodolfo'?'gato':'perro';
- return `Usa la foto que adjunto. Haz un retrato de ese mismo ${n}, que se llama ${N()}, y respeta su cara, orejas, colores, manchas y proporciones.
+G:['El héroe','Pecho orgullosamente levantado, cabeza un poco elevada, enorme sonrisa, lengua de lado y mirada aventurera. El viento mueve su pelaje y su capa dramáticamente.','Capa de terciopelo escarlata con bordados dorados. Torre de un castillo antiguo al atardecer, antorchas y cielo espectacular.'],
+H:['El corazón','Ojos completamente cerrados de felicidad, sonrisa encantadora, carita un poco elevada y expresión de absoluta satisfacción. Una pelota de tenis junto a su pata.','Capa de terciopelo mostaza con bordados dorados. Jardín encantado de un castillo, flores silvestres, faroles y luz dorada.'],
+R:['El pequeño genio','Ambas patas delanteras apoyadas, cabeza ligeramente inclinada, una ceja exageradamente levantada, un ojo un poco entrecerrado y sonrisa traviesa de superioridad intelectual. Un lápiz detrás de la oreja y un manojo de llaves antiguas sostenido con delicadeza en el hocico.','Capa de terciopelo azul marino con bordados dorados. Biblioteca monumental de un castillo, ventanales azules, libros antiguos y velas.'],
+S:['El estratega','Postura elegante, barbilla un poco elevada, mirada de reojo, párpados entrecerrados y una sonrisa descaradamente cómplice. Una rebanada de jamón robada, mal escondida detrás de su cuerpo.','Capa de terciopelo verde esmeralda con bordados dorados. Comedor de piedra de un castillo después de un banquete, candelabros y reflejos verdes.']};
+function prompt(){const h=cuenta().orden[0],[a,b,c]=LUGAR[h],n=S.p=='rodolfo'||!S.p&&S.ear=='gato'?'gato':'perro';
+ return `¡Mi ${n} ya tiene casa!
 
-Estilo: personaje 3D cinematográfico, pelaje muy detallado, luz cálida y mágica en el contorno, divertido y expresivo.
+Nombre: ${N()}
+Casa: ${CASAS[h].n}
 
-Ropa: ${a}, de un solo color.
-Lugar: ${b}, un poco desenfocado.
-Gesto: ${c}.
+Crea su retrato de bienvenida. Usa la fotografía adjunta como referencia de identidad.
 
-Encuadre: cuadrado, cuerpo completo, sentado, de frente y centrado, sin cortar orejas, patas ni cola.
+IDENTIDAD
+Transforma a mi ${n} en un personaje de una película de animación 3D cinematográfica de fantasía. Conserva sus rasgos, raza, proporciones, manchas asimétricas, colores, orejas, hocico, patas, cola y el color de cada ojo.
 
-Sin texto, letras, escudos, logos ni otros personajes.`}
+ESTILO
+Cartoon 3D de alta calidad, con estética de película animada de gran presupuesto. Cabeza un poco más grande, ojos grandes y expresivos con profundidad emocional, cejas muy expresivas, hocico suavemente estilizado, mejillas redondeadas y silueta adorable.
+Pelaje esponjoso en mechones suaves y definidos, con detalle fino en las puntas. Iluminación cinematográfica, contorno dorado, materiales aterciopelados, colores profundos y partículas mágicas.
+Debe ser claramente un personaje animado, con la identidad de mi ${n}. Evita el fotorrealismo, la foto de mascota disfrazada, las proporciones humanas y la apariencia de peluche.
+
+PERSONALIDAD: ${a.toUpperCase()}
+${b}
+
+ROPA Y LUGAR
+${c}
+
+COMPOSICIÓN
+Vertical 9:16 para historias de Instagram. Cuerpo completo, sentado, centrado, cámara a la altura de sus ojos. Todas sus patas visibles y espacio alrededor de orejas, patas y cola. Fondo un poco desenfocado, iluminación volumétrica, atmósfera cálida y mágica.
+La expresión debe contar una pequeña historia y provocar ternura y diversión.
+
+Sin texto, nombres escritos, marcas de agua, escudos, logos, bufandas, sombreros, humanos, extremidades adicionales ni otros personajes.
+
+Genera UNA SOLA IMAGEN. No hagas collage.`}
 // ---------- estado y pantallas ----------
 const MOOD={G:'bravo',H:'feliz',R:'lado',S:'maldad'};
 function ver(id){for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id}
