@@ -46,7 +46,9 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 .ops .c{border-radius:50%;padding:0;width:44px}
 .ops .c[aria-pressed=true]{background:var(--c);outline:3px solid var(--rosa);outline-offset:2px}
 .ops .c{background:var(--c)}
-.ops .q{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 5px}.ops .q i{width:46px;height:46px;border-radius:50%;background-size:270%;background-position:57% 7%}
+.ops[data-k=p]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ops[data-k=p] button{padding:7px 2px 6px;font-size:14px;line-height:1.2;display:grid;justify-items:center;gap:5px;align-content:start}
+.ops[data-k=p] :is(img,svg){width:56px;height:56px;border-radius:50%;display:block;background:var(--hondo)}
 #ini .go{margin-top:22px;width:100%}
 .intro{margin-top:10px;max-width:46ch}
 </style>
@@ -158,7 +160,7 @@ h3{font-size:20px;margin:36px 0 0}
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL={negro:['#25262e','#3d3f4b','Negro'],cafe:['#7a4526','#97592f','Café'],miel:['#d9953f','#ebb063','Miel'],blanco:['#eef2f2','#ffffff','Blanco'],gris:['#7d8a94','#9aa7b0','Gris'],canela:['#b5562f','#cd6e43','Canela']};
-// Para sumar a alguien: imágenes img/<clave>-3..6.webp (una por casa) y una línea aquí.
+// Para sumar a alguien: imágenes img/<clave>-3..6.webp (una por casa), img/<clave>-cara.webp y una línea aquí.
 // escena:1 si además tiene img/<clave>-1-escena.webp y -2-escena.webp. Si no, sale en retrato.
 // h: saludo propio del Plato.
 const PERROS={
@@ -166,11 +168,18 @@ const PERROS={
  peque:{n:'Peque',g:'a',h:'Peque. Con esa barba deberías estar dando clases.'},
  kiara:{n:'Kiara',g:'a',h:'Kiara. El Plato acepta el beso. Uno.'},
  nina:{n:'Nina',g:'a',h:'Nina. Esas orejas ya votaron, y no están de acuerdo.'},
- rodolfo:{n:'Rodolfo',g:'o',h:'Rodolfo, esto es para perros. No, no te sientes. Bueno. Ya se sentó.'}};
+ rodolfo:{n:'Rodolfo',g:'o',h:'Rodolfo, esto es para perros. No, no te sientes. Bueno. Ya se sentó.'},
+ // raza:1 = lo puede usar cualquiera, así que el nombre se deja en blanco.
+ corazon:{n:'Negrito',raza:1,cx:.5,h:'N trae un corazón en el pecho. Qué presumid{o|a}.'},
+ malinois:{n:'Malinois',raza:1,h:'N no ha parpadeado desde que llegó. El Plato tampoco. Van empatados.'},
+ barbas:{n:'Barbas',raza:1,h:'N, esas cejas opinan más que yo.'},
+ dorada:{n:'Dorado',raza:1,cx:.575,h:'N, qué pestañas. No van a influir en la decisión. Tal vez tantito.'},
+ pomerania:{n:'Pomerania',raza:1,cx:.52,h:'¿Dónde acaba el pelo y dónde empieza N?'},
+ salchicha:{n:'Salchicha',raza:1,h:'N va llegando. Ya casi. Todavía falta la parte de atrás.'}};
 const CUADRO={normal:1,feliz:1,lado:2,maldad:2,bravo:2,G:3,H:4,R:5,S:6};
 const CARA={normal:3,bravo:3,feliz:4,lado:5,maldad:6};
 const img=(p,x)=>`img/${p}-${CUADRO[x]}.webp`;
-const OP={p:[...Object.keys(PERROS).map(k=>[k,PERROS[k].n]),['','Armar a mi perro']],g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
+const OP={p:[...Object.keys(PERROS).map(k=>[k,PERROS[k].n]),['','Lo armo yo']],g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
 // Casas: G H R S
 const CASAS={
 G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Vuelo, desde el respaldo del sillón',r:'Pociones. Se tomó la tarea',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
@@ -237,19 +246,19 @@ function perro(o,mo='normal',casa=''){const [c,cl]=COL[o.c],osc=o.c=='blanco'?'#
 function plato(mo){return `<image class="${mo=='habla'?'habla':''}" href="img/plato.webp" width="200" height="100"/>`}
 const estrellas=[[30,40],[86,22],[392,44],[438,92],[20,150],[446,190],[262,18],[340,26]].map(([x,y],i)=>`<path d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${i%3?'#f3f8f7':'#ff8db4'}"/>`).join('');
 const castillo=`<g fill="#17494b"><path d="M196 262V150h10v-12h9v12h9v-12h9v12h10v52h18v-84l17-34 17 34v84h22v-32l12-24 12 24v32h20v-70h8v-10h8v10h8v-10h8v10h8v132Z"/><path d="M269 84V62l16 6-16 6"/></g><g fill="#ffd98a"><path d="M212 172q5-8 10 0v14h-10zM263 142q6-9 12 0v18h-12zM263 184q6-9 12 0v18h-12zM313 190q4-7 8 0v12h-8zM356 168q5-8 10 0v14h-10z"/></g>`;
-function escena(id,mo,pm){const f=!!S.p;$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato, con el castillo al fondo">${f&&!PERROS[S.p].escena?`<defs><clipPath id="c${id}"><circle cx="138" cy="160" r="112"/></clipPath></defs><image href="img/puerta-fondo.webp" width="460" height="360"/><rect width="460" height="360" fill="#060a18" opacity=".38"/><circle cx="138" cy="164" r="128" fill="#03060f" opacity=".5"/><g clip-path="url(#c${id})"><image href="img/${S.p}-${CARA[mo]}.webp" x="-199" y="26" width="606" height="606"/></g><circle cx="138" cy="160" r="116" fill="none" stroke="#7d5320" stroke-width="16"/><circle cx="138" cy="160" r="116" fill="none" stroke="#dba64b" stroke-width="10"/><circle cx="138" cy="160" r="110" fill="none" stroke="#ffe2a0" stroke-width="2"/><rect x="58" y="270" width="160" height="42" rx="8" fill="#7d5320"/><rect x="58" y="268" width="160" height="40" rx="8" fill="#dba64b"/><text x="138" y="295" text-anchor="middle" font-family="Grenze Gotisch,Georgia,serif" font-weight="800" font-size="${N().length>11?17:25}" fill="#2b1a05">${esc(N())}</text><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:f?`<image href="${img(S.p,mo).replace('.webp','-escena.webp')}" width="460" height="360"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:`<circle cx="404" cy="62" r="34" fill="#f3f8f7"/><circle cx="393" cy="54" r="6" fill="#d3e1e0"/><circle cx="414" cy="73" r="9" fill="#d3e1e0"/>${estrellas}<g transform="translate(34 8)">${castillo}</g><path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#114a4b"/><path d="M0 322 H460 V360 H0Z" fill="#1a6162"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#072628" opacity=".5"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#04191a" opacity=".6"/><g transform="translate(8 2)">${perro(S,mo)}</g>`}
+function escena(id,mo,pm){const f=!!S.p;$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato, con el castillo al fondo">${f&&!PERROS[S.p].escena?`<defs><clipPath id="c${id}"><circle cx="138" cy="160" r="112"/></clipPath></defs><image href="img/puerta-fondo.webp" width="460" height="360"/><rect width="460" height="360" fill="#060a18" opacity=".38"/><circle cx="138" cy="164" r="128" fill="#03060f" opacity=".5"/><g clip-path="url(#c${id})"><image href="img/${S.p}-${CARA[mo]}.webp" x="${138-(PERROS[S.p].cx||.556)*606}" y="26" width="606" height="606"/></g><circle cx="138" cy="160" r="116" fill="none" stroke="#7d5320" stroke-width="16"/><circle cx="138" cy="160" r="116" fill="none" stroke="#dba64b" stroke-width="10"/><circle cx="138" cy="160" r="110" fill="none" stroke="#ffe2a0" stroke-width="2"/><rect x="58" y="270" width="160" height="42" rx="8" fill="#7d5320"/><rect x="58" y="268" width="160" height="40" rx="8" fill="#dba64b"/><text x="138" y="295" text-anchor="middle" font-family="Grenze Gotisch,Georgia,serif" font-weight="800" font-size="${N().length>11?17:25}" fill="#2b1a05">${esc(N())}</text><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:f?`<image href="${img(S.p,mo).replace('.webp','-escena.webp')}" width="460" height="360"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:`<circle cx="404" cy="62" r="34" fill="#f3f8f7"/><circle cx="393" cy="54" r="6" fill="#d3e1e0"/><circle cx="414" cy="73" r="9" fill="#d3e1e0"/>${estrellas}<g transform="translate(34 8)">${castillo}</g><path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#114a4b"/><path d="M0 322 H460 V360 H0Z" fill="#1a6162"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#072628" opacity=".5"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#04191a" opacity=".6"/><g transform="translate(8 2)">${perro(S,mo)}</g>`}
  <g transform="translate(254 244)">${plato(pm)}</g></svg>`}
 const retrato=(o,mo,casa,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1050" viewBox="0 0 300 350" role="img" aria-label="${esc(o.nombre||'Perro')}">${bg?`<rect width="300" height="350" fill="${bg}"/>`:''}${perro(o,mo,casa)}</svg>`;
 
 // ---------- estado y pantallas ----------
 const MOOD={G:'bravo',H:'feliz',R:'lado',S:'maldad'};
 function ver(id){for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id}
-function pinta(){for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:k=='p'&&v?'class="q"':''}>${k=='c'?'':k=='p'&&v?`<i style="background-image:url(img/${v}-3.webp)"></i>${n}`:n}</button>`).join('')}escena('esc0','normal','')}
-for(const d of document.querySelectorAll('[data-k]'))d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;S[k]=v;if(k=='p'){const P=PERROS[v];S.nombre=P?P.n:'';S.g=P?P.g:S.g;$('nombre').value=S.nombre}pinta();d.querySelector(`[data-v="${v}"]`).focus()});
-$('nombre').addEventListener('input',e=>{S.nombre=e.target.value});
+function pinta(){for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':k=='p'&&v?`<img src="img/${v}-cara.webp" alt="">${n}`:k=='p'?`<svg viewBox="62 20 176 200" aria-hidden="true">${perro(S)}</svg>${n}`:n}</button>`).join('')}escena('esc0','normal','')}
+for(const d of document.querySelectorAll('[data-k]'))d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;S[k]=v;if(k=='p'){const P=PERROS[v];S.nombre=P&&!P.raza?P.n:'';S.g=P?.g||S.g;$('nombre').value=S.nombre}pinta();d.querySelector(`[data-v="${v}"]`).focus()});
+$('nombre').addEventListener('input',e=>{S.nombre=e.target.value;escena('esc0','normal','')});
 $('nombre').addEventListener('keydown',e=>{if(e.key=='Enter')$('empieza').click()});
 $('empieza').onclick=()=>{S.i=0;S.r=[];S.fin=0;pregunta(1)};
-function saludo(){if(S.p&&N()==PERROS[S.p].n)return PERROS[S.p].h;const n=N().toLowerCase();return !S.p&&S.ear=='gato'?'Esto es un gato. El Plato lo va a permitir, por miedo.':n=='kenna'?'Ah, Kenna. El Plato ya había oído de ti.':n=='firulais'?'Sin nombre. Le pondremos Firulais y ya.':t('N. Acércate. No, con la lengua adentro.')}
+function saludo(){const P=PERROS[S.p];if(P&&(P.raza||N()==P.n))return t(P.h);const n=N().toLowerCase();return !S.p&&S.ear=='gato'?'Esto es un gato. El Plato lo va a permitir, por miedo.':n=='kenna'?'Ah, Kenna. El Plato ya había oído de ti.':n=='firulais'?'Sin nombre. Le pondremos Firulais y ya.':t('N. Acércate. No, con la lengua adentro.')}
 function pregunta(foco){ver('quiz');document.body.style.cssText='';const q=Q[S.i],r=S.r[S.i];
  $('prog').innerHTML=Q.map((_,i)=>`<i class="${i<=S.i?'ya':''}"></i>`).join('');$('prog').setAttribute('aria-label',`Pregunta ${S.i+1} de ${Q.length}`);
  $('preg').textContent=t(q.q);
