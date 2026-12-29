@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿En qué casa queda tu perro?</title>
-<meta name="claude:search" content="Test de broma en español para saber en qué casa de Harry Potter quedaría tu perro. Armas a tu perro con pelaje y orejas, contestas quince preguntas y un plato de croquetas parlante decide. Página de fan, ilustrada, de noche en verde petróleo y rosa. Quiz de personalidad para perros.">
-<meta name="description" content="Quince preguntas, un plato parlante y una decisión que tu perro no piensa respetar.">
+<meta name="claude:search" content="Test de broma en español para saber en qué casa de Harry Potter quedaría tu perro. Armas a tu perro con pelaje y orejas, contestas dieciséis preguntas y un plato de croquetas parlante decide. Página de fan, ilustrada, de noche en verde petróleo y rosa. Quiz de personalidad para perros.">
+<meta name="description" content="Dieciséis preguntas, un plato parlante y una decisión que tu perro no piensa respetar.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Grenze+Gotisch:wght@600;800&display=swap">
@@ -54,19 +54,20 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
   <div class="duo">
     <div>
       <h1>¿En qué casa queda tu perro?</h1>
-      <p class="intro">Quince preguntas. Decide el Plato, que lleva siglos oliendo perros y ya no le tiene paciencia a nadie.</p>
+      <p class="intro">Dieciséis preguntas. Decide el Plato, que lleva siglos oliendo perros y ya no le tiene paciencia a nadie.</p>
     </div>
     <div class="escena" id="esc0"></div>
   </div>
   <div class="duo" style="align-items:start">
     <div>
+      <fieldset class="campo"><legend>¿Quién va?</legend><div class="ops" data-k="p"></div></fieldset>
       <div class="campo"><label class="t" for="nombre">¿Cómo se llama?</label><input id="nombre" maxlength="18" autocomplete="off" placeholder="Su nombre, no el apodo"></div>
       <fieldset class="campo"><legend>Es</legend><div class="ops" data-k="g"></div></fieldset>
-      <fieldset class="campo"><legend>Orejas</legend><div class="ops" data-k="ear"></div></fieldset>
+      <fieldset class="campo arma"><legend>Orejas</legend><div class="ops" data-k="ear"></div></fieldset>
     </div>
     <div>
-      <fieldset class="campo"><legend>Pelaje</legend><div class="ops" data-k="c"></div></fieldset>
-      <fieldset class="campo"><legend>Manchas</legend><div class="ops" data-k="m"></div></fieldset>
+      <fieldset class="campo arma"><legend>Pelaje</legend><div class="ops" data-k="c"></div></fieldset>
+      <fieldset class="campo arma"><legend>Manchas</legend><div class="ops" data-k="m"></div></fieldset>
       <button class="go" id="empieza">Que decida el Plato</button>
     </div>
   </div>
@@ -104,11 +105,14 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 #duda{text-align:center;padding-top:5vh}
 #duda .escena{max-width:400px;margin:0 auto 24px}
 #duda h2{min-height:2.2em}
+.velas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:460px;margin:auto;font-size:14px}
+.velas svg{display:block;width:100%;height:120px;margin-bottom:4px}.velas .fl{transform-origin:40px 46px;transition:transform .5s,opacity .5s;animation:v 1.1s ease-in-out infinite}@keyframes v{50%{transform:scaleY(.9) skewX(3deg)}}
+.velas .no .fl{opacity:0;animation:none;transform:scale(.1)}.velas .hu{opacity:0;transition:opacity .9s .2s}.velas .no .hu{opacity:.7}.velas .no span{opacity:.6}.velas .si .fl{animation:none;transform:scale(1.45)}.velas .si span{font-weight:800}
 </style>
-<section id="duda" hidden><div class="escena" id="esc2"></div><h2 id="mmm" aria-live="polite"></h2></section>
+<section id="duda" hidden><div class="escena" id="esc2"></div><h2 id="mmm" aria-live="polite"></h2><div class="velas" id="velas"></div></section>
 
 <style>
-#fin .escena{background:rgba(0,0,0,.18)}
+#fin .escena{background:rgba(0,0,0,.18)}#fin .escena img{display:block;width:100%;aspect-ratio:1}
 .casa{font-size:clamp(50px,9vw,84px);line-height:.95}
 .quien{font-size:20px;font-weight:600}
 .fallo{font-size:19px;margin-top:14px;max-width:46ch}
@@ -126,7 +130,7 @@ h3{font-size:20px;margin:36px 0 0}
 .acc>*{flex:1 1 180px}
 .manada{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
 .manada div{width:104px;text-align:center;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
-.manada svg{width:100%;height:auto;border-radius:16px;display:block;margin-bottom:5px}
+.manada svg,.manada img{width:100%;height:auto;border-radius:16px;display:block;margin-bottom:5px}
 </style>
 <section id="fin" hidden>
   <div class="duo">
@@ -146,33 +150,38 @@ h3{font-size:20px;margin:36px 0 0}
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL={negro:['#25262e','#3d3f4b','Negro'],cafe:['#7a4526','#97592f','Café'],miel:['#d9953f','#ebb063','Miel'],blanco:['#eef2f2','#ffffff','Blanco'],gris:['#7d8a94','#9aa7b0','Gris'],canela:['#b5562f','#cd6e43','Canela']};
-const OP={g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
+// Para sumar un perro: seis imágenes img/<clave>-1..6.webp y una línea aquí.
+const PERROS={kenna:{n:'Kenna',g:'a'}};
+const CUADRO={normal:1,feliz:1,lado:2,maldad:2,bravo:2,G:3,H:4,R:5,S:6};
+const img=(p,x)=>`img/${p}-${CUADRO[x]}.webp`;
+const OP={p:[...Object.keys(PERROS).map(k=>[k,PERROS[k].n]),['','Armar a mi perro']],g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
 // Casas: G H R S
 const CASAS={
-G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Defender la casa del señor del gas',r:'Medir el tamaño del enemigo',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
-H:{n:'Hufflepuff',bg:'#f3c52c',fg:'#241c02',f:'Ama a todo el mundo, incluido el veterinario. N saludó al Plato de beso.',v:'Detectar a quien está triste y sentársele encima',r:'Guardar rencor',a:'Quien sea. Literalmente quien sea',l:'Se quedó dormid{o|a} a media ceremonia'},
-R:{n:'Ravenclaw',bg:'#1f4aa3',fg:'#fff',f:'Entiende todo. Obedece lo que le parece razonable. N ya sabe cómo se abre esta página.',v:'Distinguir “baño” de “paseo” aunque lo deletrees',r:'Hacerse {el|la} que no entendió',a:'Slytherin, aunque jamás lo va a admitir',l:'Pidió ver las respuestas del test'},
-S:{n:'Slytherin',bg:'#14603f',fg:'#fff',f:'Te hizo creer que no había cenado. N ya cenó dos veces y viene por la tercera.',v:'La cara de víctima',r:'Compartir',a:'Ravenclaw, porque alguien tiene que abrir la puerta',l:'Le vendió al Plato su propia croqueta'}};
+G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Vuelo, desde el respaldo del sillón',r:'Pociones. Se tomó la tarea',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
+H:{n:'Hufflepuff',bg:'#f3c52c',fg:'#241c02',f:'Ama a todo el mundo, incluido el veterinario. N saludó al Plato de beso.',v:'Herbología. Ya regó todas las macetas',r:'Defensa Contra las Artes Oscuras. Las quiso abrazar',a:'Quien sea. Literalmente quien sea',l:'Se quedó dormid{o|a} a media ceremonia'},
+R:{n:'Ravenclaw',bg:'#1f4aa3',fg:'#fff',f:'Entiende todo. Obedece lo que le parece razonable. N ya sabe cómo se abre esta página.',v:'Encantamientos. Abre el refri sin varita',r:'Adivinación. Ya sabía que iba a reprobar',a:'Slytherin, aunque jamás lo va a admitir',l:'Pidió ver las respuestas del test'},
+S:{n:'Slytherin',bg:'#14603f',fg:'#fff',f:'Te hizo creer que no había cenado. N ya cenó dos veces y viene por la tercera.',v:'Transformaciones. Se convierte en víctima',r:'Historia de la Magia. Contó otra versión',a:'Ravenclaw, porque alguien tiene que abrir la puerta',l:'Le vendió al Plato su propia croqueta'}};
 // d: respuestas que sí cuentan [G,H,R,S]. k: relleno que llena el expediente.
 const Q=[
 {q:'Suena la correa. ¿Qué hace N?',d:[['Ya está en la puerta, ladrándole a la chapa','La chapa se rindió. Anotado.'],['Va por toda la familia. Nadie se queda','Sacó hasta a la tía que estaba de visita.'],['Revisa que sea paseo y no veterinario','Pidió ver la agenda.'],['Se sienta perfect{o|a}. Quiere algo a cambio','Eso ya es un contrato.']]},
-{q:'¿Cuántos apodos tiene?',k:'Apodos registrados',d:[['Uno, muy digno','Uno. Qué casa tan seria.'],['Entre tres y siete','El Plato necesita otra hoja.'],['Ya no responde a su nombre','¿Entonces a quién estamos evaluando?'],['Tiene apodo, canción y coreografía','El Plato quiere ver la coreografía.']],e:['Uno, muy digno','Entre tres y siete','Tantos que ya no usa su nombre','Apodo, canción y coreografía']},
+{q:'Llega una lechuza con su carta de Hogwarts.',d:[['Se come la carta. Y casi la lechuza','La lechuza ya pidió cambio de ruta.'],['Le ofrece agua, cama y quedarse a vivir','Ahora tienen lechuza.'],['La lee primero. Luego te la da','Abierta y con anotaciones.'],['Firma de recibido y pregunta si hay beca','Hay. La acaba de conseguir.']]},
+{q:'¿Cuántos apodos tiene?',k:'Apodos registrados',d:[['Uno, muy digno','Uno. Qué casa tan seria.'],['Entre tres y siete','El Plato necesita otro pergamino.'],['Ya no responde a su nombre','¿Entonces a quién estamos evaluando?'],['Tiene apodo, canción y coreografía','El Plato quiere ver la coreografía.']],e:['Uno, muy digno','Entre tres y siete','Tantos que ya no usa su nombre','Apodo, canción y coreografía']},
+{q:'Para tomar el tren hay que correr contra una pared.',d:[['Ya corrió. Era otra pared','La pared está bien. Gracias por preguntar.'],['Espera a que pasen todos, por si alguien se queda','Perdió el tren. Hizo once amigos.'],['Primero la empuja con la nariz','Método científico, pero mojado.'],['Va arriba de la maleta de alguien más','Llegó sin despeinarse.']]},
 {q:'Se te cae un pedazo de queso.',d:[['Se avienta sin preguntar qué era','Pudo haber sido una pila. Ni modo.'],['Te voltea a ver. Se lo das tú','Y encima le dijiste gracias.'],['Ya estaba parad{o|a} ahí. Calculó la caída','Llegó antes que la gravedad.'],['¿Cuál queso?','Exacto. ¿Cuál queso?']]},
-{q:'Tocan el timbre.',d:[['Le avisa a la colonia entera','Contestaron de dos cuadras más allá.'],['Es su mejor amigo. Todavía no sabe quién es','Ya le está enseñando su cama.'],['Huele los zapatos y saca conclusiones','Sabe dónde comió esa persona. Y con quién.'],['Se sienta junto a quien trae comida','Un saludo muy bien dirigido.']]},
-{q:'Seamos honestos. ¿A qué huele?',k:'Aroma oficial',d:[['A croqueta con historia','Notas de salida: pollo. De fondo: también.'],['A tierra mojada','Ese perfume cuesta carísimo.'],['A champú, por hoy','Le doy cuarenta minutos.'],['A algo que encontró y no quiere decir','El Plato prefiere no saber.']],e:['Croqueta con historia','Tierra mojada','Champú, vigencia de un día','Bajo investigación']},
-{q:'En el parque hay un perro tres veces más grande.',d:[['Le ladra. Luego nota el tamaño','El orden de los factores.'],['Le presta su pelota. Ya no la vuelve a ver','Dice que está bien. Que el otro la necesitaba más.'],['L{o|a} estudia desde atrás de tus piernas','Trabajo de campo.'],['Se hacen amigos. Ahora trae guardaespaldas','Invirtió bien.']]},
-{q:'Falta un calcetín.',d:[['Lo trae en la boca, con orgullo','Llegó con la evidencia al interrogatorio.'],['Está en su cama, porque huele a ti','El Plato no está llorando. Es sudor de metal.'],['Tiene los dos. El par completo','Por fin alguien ordenado en esa casa.'],['Te está ayudando a buscarlo','Lleva una hora ayudando. Qué entrega.']]},
+{q:'La poción de amor huele a lo que más quieres. ¿A qué le huele?',k:'Su poción de amor huele a',d:[['A ti, después del gimnasio','Hay amores que no se explican.'],['A bolsa que se abre en la cocina','La oyó desde el otro cuarto.'],['A tierra mojada','Ese perfume cuesta carísimo.'],['A algo que encontró y no quiere decir','El Plato prefiere no saber.']],e:['Su humano, después del gimnasio','Bolsa que se abre en la cocina','Tierra mojada','Algo bajo investigación']},
+{q:'Un perro de tres cabezas cuida una puerta.',d:[['Les ladra a las tres','Va perdiendo tres a uno y no le importa.'],['Las saluda una por una, para que ninguna se sienta','La de en medio lloró tantito.'],['Trae tres premios. Ya venía preparad{o|a}','Leyó el capítulo antes de la clase.'],['Entra mientras las tres discuten','Empezó la discusión, por cierto.']]},
+{q:'Falta un calcetín.',d:[['Lo trae en la boca, con orgullo','Llegó con la evidencia al interrogatorio.'],['Se lo regaló a un elfo','Hay un elfo libre y tú con un pie frío.'],['Tiene los dos. El par completo','Por fin alguien ordenado en esa casa.'],['Te está ayudando a buscarlo','Lleva una hora ayudando. Qué entrega.']]},
 {q:'¿Dónde duerme?',k:'Domicilio nocturno',d:[['En su cama, la que costó','Mentira, pero la anoto.'],['En la tuya, en diagonal','¿Y tú dónde duermes?'],['En el piso, junto a la cama nueva','Muy buena caja. La cama, equis.'],['Donde más estorbe','Se midió el pasillo y cabe justo.']],e:['Su cama, dicen','Tu cama, en diagonal','El piso, junto a la cama nueva','El paso']},
+{q:'Partido de quidditch. Sale la snitch.',d:[['Se la tragó. Ganaron','El trofeo se lo entregan en dos días. Con guantes.'],['La trae de regreso para que la avienten otra vez','El partido lleva nueve horas.'],['No corre. Ya sabe por dónde va a pasar','Se sentó, abrió la boca y listo.'],['La tiene enterrada desde el martes','El partido era el miércoles.']]},
 {q:'Le escondes la pastilla en jamón.',d:[['Se la traga sin masticar','No supo del jamón ni de la pastilla.'],['Se la toma porque tú se lo pediste','Amor puro, sabor horrible.'],['Se come el jamón y te devuelve la pastilla, limpia','Hasta la secó.'],['Se la come feliz. Aparece el jueves abajo del sillón','El jueves siempre llega.']]},
+{q:'¿A qué le ladra que nadie más ve?',k:'Archienemigo',d:[['Al vecino, aunque no esté','Sobre todo cuando no está.'],['A una bolsa','La bolsa empezó.'],['A alguien con capa de invisibilidad','Por fin una explicación.'],['No ladra. Se queda viendo una esquina','El Plato se va a mudar.']],e:['El vecino, presente o ausente','Una bolsa','Alguien con capa de invisibilidad','Lo que vive en la esquina']},
 {q:'Prendes la aspiradora.',d:[['Declara la guerra','Van 40 batallas. Cero victorias. Cero dudas.'],['Se va contigo a otro cuarto, para cuidarte','Tú estabas aspirando. No importa.'],['Ya sabe dónde se desconecta','La aspiradora también lo sabe. Por eso tiembla.'],['Espera a que termines y se sacude','Impecable. Vuelve a empezar.']]},
-{q:'¿A qué le ladra que nadie más ve?',k:'Archienemigo',d:[['Al vecino, aunque no esté','Sobre todo cuando no está.'],['A una bolsa','La bolsa empezó.'],['A su reflejo','Van empatados.'],['No ladra. Se queda viendo una esquina','El Plato se va a mudar.']],e:['El vecino, presente o ausente','Una bolsa','Su propio reflejo','Lo que vive en la esquina']},
 {q:'Llegas y el sillón ya no tiene relleno.',d:[['Sigue ahí, con relleno en la boca','Todavía no termina. Dale chance.'],['Te pide perdón antes de que lo veas','Se delató con las orejas.'],['Le abrió el cierre. No rompió nada','Técnicamente fue mantenimiento.'],['Está en su cama, dormid{o|a}. Demasiado dormid{o|a}','Ronca con un ojo abierto.']]},
-{q:'Le gritas “¡ven!”.',d:[['Viene a toda velocidad. No piensa frenar','Protege tus rodillas.'],['Viene, con dos perros que no son tuyos','Ya les dijo que hay cena.'],['Voltea a ver si traes premio','No fue un no. Fue un “¿qué ofreces?”.'],['Viene muuuy despacio, viéndote a los ojos','Tú ya le pediste perdón y no sabes por qué.']]},
-{q:'Si te mandara un audio, ¿cómo sería?',k:'Estilo de audio',d:[['Cuatro segundos: “¿ya vienes?”','Saliste hace dos minutos.'],['Siete minutos sobre una ardilla','Y al final te dice “luego te cuento bien”.'],['Pura respiración','Inquietante. Pero con cariño.'],['No manda. Te deja en visto','Vio tu historia, eso sí.']],e:['“¿Ya vienes?”','Siete minutos sobre una ardilla','Pura respiración','Te deja en visto']},
-{q:'Última. Dejaste el refri abierto toda la noche.',d:[['Entró complet{o|a}','Encontraron nada más la cola.'],['Te despertó para avisarte. Después de probar','La lealtad tiene un costo en salchichas.'],['Lo cerró. Nunca te vas a enterar','Hasta ahorita. Ups.'],['Convenció a alguien más de abrirlo','Hay un cómplice en tu casa. Suerte.']]}
+{q:'Un espejo le muestra lo que más desea. ¿Qué ve?',k:'Su mayor deseo',d:[['Un pollo rostizado con su nombre','El Plato también lo vio. Qué bonito.'],['A ti, sin zapatos y sin irte a ningún lado','Bueno. Ya. El Plato necesita un minuto.'],['A otro perro, y le ladró','Van empatados.'],['No vio nada. Lamió el espejo','Sabe a magia y a limpiavidrios.']],e:['Un pollo rostizado con su nombre','Tú, sin zapatos y sin irte','Ganarle al del espejo','El espejo, que sabe rico']},
+{q:'Última. Hubo banquete en el Gran Comedor y nadie recogió.',d:[['Se subió a la mesa. Complet{o|a}','Las cuatro mesas. En orden.'],['Te despertó para avisarte. Después de probar','La lealtad tiene un costo en salchichas.'],['Ya sabía el menú desde el lunes','Y dónde está la cocina.'],['Le echaron la culpa al gato','El gato firmó una confesión. Nadie sabe cómo.']]}
 ];
 const K='GHRS';
-let S={nombre:'',g:'a',ear:'una',c:'negro',m:'careta',i:-1,r:[],fin:0};
+let S={p:'kenna',nombre:'Kenna',g:'a',ear:'una',c:'negro',m:'careta',i:-1,r:[],fin:0};
 const N=()=>S.nombre.trim()||'Firulais';
 const t=s=>s.replace(/\{([^|]*)\|([^}]*)\}/g,(_,o,a)=>S.g=='a'?a:o).replace(/\bN\b/g,N());
 
@@ -217,20 +226,22 @@ function plato(mo){const ab=mo=='habla';return `<g>
  <path d="M50 ${ab?44:50} L82 ${ab?48:55} M130 ${ab?44:50} L98 ${ab?48:55}" stroke="#0a2324" stroke-width="6" stroke-linecap="round"/>
  ${ab?'<path d="M72 90 Q90 84 108 90 Q106 108 90 108 Q74 108 72 90Z" fill="#7a1f33"/>':'<path d="M72 98 Q90 88 108 98" fill="none" stroke="#0a2324" stroke-width="5" stroke-linecap="round"/>'}</g>`}
 const estrellas=[[30,40],[86,22],[392,44],[438,92],[20,150],[446,190],[262,18],[340,26]].map(([x,y],i)=>`<path d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${i%3?'#f3f8f7':'#ff8db4'}"/>`).join('');
-function escena(id,mo,pm){$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato"><circle cx="372" cy="104" r="50" fill="#f3f8f7"/><circle cx="356" cy="92" r="9" fill="#d3e1e0"/><circle cx="388" cy="120" r="13" fill="#d3e1e0"/>${estrellas}
- <path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#114a4b"/><path d="M0 322 H460 V360 H0Z" fill="#1a6162"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#072628" opacity=".5"/><ellipse cx="348" cy="342" rx="74" ry="9" fill="#072628" opacity=".5"/>
- <g transform="translate(8 2)">${perro(S,mo)}</g><g class="flota"><g transform="translate(262 206)">${plato(pm)}</g></g></svg>`}
+const castillo=`<g fill="#17494b"><path d="M196 262V150h10v-12h9v12h9v-12h9v12h10v52h18v-84l17-34 17 34v84h22v-32l12-24 12 24v32h20v-70h8v-10h8v10h8v-10h8v10h8v132Z"/><path d="M269 84V62l16 6-16 6"/></g><g fill="#ffd98a"><path d="M212 172q5-8 10 0v14h-10zM263 142q6-9 12 0v18h-12zM263 184q6-9 12 0v18h-12zM313 190q4-7 8 0v12h-8zM356 168q5-8 10 0v14h-10z"/></g>`;
+function escena(id,mo,pm){const f=!!S.p;$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato, con el castillo al fondo"><defs><linearGradient id="d${id}"><stop offset=".62" stop-color="#fff"/><stop offset=".95" stop-color="#000"/></linearGradient><mask id="m${id}"><rect width="360" height="360" fill="url(#d${id})"/></mask></defs>${f?'<rect width="460" height="360" fill="#022426"/>':''}<circle cx="404" cy="62" r="34" fill="#f3f8f7"/><circle cx="393" cy="54" r="6" fill="#d3e1e0"/><circle cx="414" cy="73" r="9" fill="#d3e1e0"/>${estrellas}
+ ${f?`<image href="${img(S.p,mo)}" x="-34" y="0" width="360" height="360" mask="url(#m${id})"/><g transform="translate(186 84) scale(.63)">${castillo}</g><ellipse cx="362" cy="342" rx="70" ry="9" fill="#011516" opacity=".6"/>`
+ :`<g transform="translate(34 8)">${castillo}</g><path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#114a4b"/><path d="M0 322 H460 V360 H0Z" fill="#1a6162"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#072628" opacity=".5"/><ellipse cx="348" cy="342" rx="74" ry="9" fill="#072628" opacity=".5"/><g transform="translate(8 2)">${perro(S,mo)}</g>`}
+ <g class="flota"><g transform="translate(${f?288:262} ${f?224:206}) scale(${f?.88:1})">${plato(pm)}</g></g></svg>`}
 const retrato=(o,mo,casa,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1050" viewBox="0 0 300 350" role="img" aria-label="${esc(o.nombre||'Perro')}">${bg?`<rect width="300" height="350" fill="${bg}"/>`:''}${perro(o,mo,casa)}</svg>`;
 
 // ---------- estado y pantallas ----------
 const MOOD={G:'bravo',H:'feliz',R:'lado',S:'maldad'};
 function ver(id){for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id}
-function pinta(){for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':n}</button>`).join('')}escena('esc0','normal','')}
-for(const d of document.querySelectorAll('[data-k]'))d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;S[k]=v;pinta();d.querySelector(`[data-v="${v}"]`).focus()});
+function pinta(){for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':n}</button>`).join('')}escena('esc0','normal','')}
+for(const d of document.querySelectorAll('[data-k]'))d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;S[k]=v;if(k=='p'){const P=PERROS[v];S.nombre=P?P.n:'';S.g=P?P.g:S.g;$('nombre').value=S.nombre}pinta();d.querySelector(`[data-v="${v}"]`).focus()});
 $('nombre').addEventListener('input',e=>{S.nombre=e.target.value});
 $('nombre').addEventListener('keydown',e=>{if(e.key=='Enter')$('empieza').click()});
 $('empieza').onclick=()=>{S.i=0;S.r=[];S.fin=0;pregunta(1)};
-function saludo(){const n=N().toLowerCase();return S.ear=='gato'?'Esto es un gato. El Plato lo va a permitir, por miedo.':n=='kenna'?'Ah, Kenna. El Plato ya había oído de ti.':n=='firulais'?'Sin nombre. Le pondremos Firulais y ya.':t('N. Acércate. No, con la lengua adentro.')}
+function saludo(){const n=N().toLowerCase();return !S.p&&S.ear=='gato'?'Esto es un gato. El Plato lo va a permitir, por miedo.':n=='kenna'?'Ah, Kenna. El Plato ya había oído de ti.':n=='firulais'?'Sin nombre. Le pondremos Firulais y ya.':t('N. Acércate. No, con la lengua adentro.')}
 function pregunta(foco){ver('quiz');document.body.style.cssText='';const q=Q[S.i],r=S.r[S.i];
  $('prog').innerHTML=Q.map((_,i)=>`<i class="${i<=S.i?'ya':''}"></i>`).join('');$('prog').setAttribute('aria-label',`Pregunta ${S.i+1} de ${Q.length}`);
  $('preg').textContent=t(q.q);
@@ -244,31 +255,37 @@ $('atras').onclick=()=>{if(S.i==0){ver('ini');pinta()}else{S.i--;pregunta(1)}};
 $('sig').onclick=()=>{if(S.r[S.i]==null)return;if(S.i<Q.length-1){S.i++;pregunta(1)}else delibera()};
 function cuenta(r=S.r){const p={G:0,H:0,R:0,S:0},u={G:-1,H:-1,R:-1,S:-1};Q.forEach((q,i)=>{if(!q.k&&r[i]!=null){p[K[r[i]]]++;u[K[r[i]]]=i}});
  const orden=[...K].sort((a,b)=>p[b]-p[a]||u[b]-u[a]);return{p,orden,tot:Q.filter(q=>!q.k).length}}
-function delibera(){ver('duda');scrollTo(0,0);const{p,orden}=cuenta(),b=CASAS[orden[1]].n;
- const l=[t('Mmm. N, N, N...'),p[orden[1]]?`Por aquí huele a ${b}.`:'Esto no lo había olido nunca.','No, espera. Eso era una croqueta.'];
- escena('esc2','lado','habla');l.forEach((x,i)=>setTimeout(()=>{$('mmm').textContent=x},i*1500));
- setTimeout(()=>{S.fin=1;guarda(orden[0]);final(1)},4700)}
+function delibera(){ver('duda');scrollTo(0,0);const{p,orden}=cuenta(),[a,b,c,d]=orden;
+ $('velas').innerHTML=[...K].map(k=>`<div id="v${k}"><svg viewBox="0 0 80 120" aria-hidden="true"><path class="hu" d="M40 46q-10-12 0-22t0-20" fill="none" stroke="#cfe0df" stroke-width="3" stroke-linecap="round"/><g class="fl"><path d="M40 10Q58 34 40 50Q22 34 40 10Z" fill="${{G:'#ff6a4d',H:'#ffd23e',R:'#6fa0ff',S:'#4fd08c'}[k]}"/><path d="M40 28Q48 40 40 48Q32 40 40 28Z" fill="#fff"/></g><path d="M40 48v8" stroke="#0a2324" stroke-width="3"/><path d="M26 58q14-8 28 0v46H26Z" fill="#f3f8f7"/><path d="M44 54q8 0 10 4v46H44Z" fill="#c3d5d4"/><path d="M26 60q3 18 7 4v-6z" fill="#fff"/><path d="M12 104h56l-8 12H20z" fill="#a9bec5"/></svg><span>${CASAS[k].n}</span></div>`).join('');
+ const apaga=k=>$('v'+k).className='no',di=x=>$('mmm').textContent=x;
+ [()=>di(t('Silencio en la sala. N, siéntate. Bueno, quédate como estés.')),
+  ()=>{apaga(d);di(`${CASAS[d].n} no. Eso sí lo tengo claro.`)},
+  ()=>{apaga(c);di(`${CASAS[c].n} tampoco. Ni aunque me rasques la orilla.`)},
+  ()=>di(p[b]?`¿${CASAS[a].n} o ${CASAS[b].n}? Huele a las dos.`:'Esto no lo había olido nunca.'),
+  ()=>{apaga(b);$('v'+a).className='si';di('Ya. Que nadie se mueva.')}
+ ].forEach((f,i)=>setTimeout(f,i*2100));
+ escena('esc2','lado','habla');setTimeout(()=>{S.fin=1;guarda(a);final(1)},10200)}
 const leer=()=>{try{const x=JSON.parse(localStorage.getItem('casas-perrunas')||'[]');return Array.isArray(x)?x.filter(o=>o&&CASAS[o.casa]&&COL[o.c]):[]}catch{return[]}};
 let manada=leer();
-function guarda(casa){manada=manada.filter(o=>o.nombre.toLowerCase()!=N().toLowerCase());manada.unshift({nombre:N(),casa,ear:S.ear,c:S.c,m:S.m});manada=manada.slice(0,24);try{localStorage.setItem('casas-perrunas',JSON.stringify(manada))}catch{}}
-function ficha(){const{orden}=cuenta(),H=CASAS[orden[0]];return[['Mayor talento',H.v],['Reprueba en',H.r],...Q.map((q,i)=>q.k?[q.k,q.e[S.r[i]]]:0).filter(Boolean),['Se lleva con',H.a],['Notas del Plato',H.l]].map(([a,b])=>[a,t(b)])}
+function guarda(casa){manada=manada.filter(o=>o.nombre.toLowerCase()!=N().toLowerCase());manada.unshift({p:S.p,nombre:N(),casa,ear:S.ear,c:S.c,m:S.m});manada=manada.slice(0,24);try{localStorage.setItem('casas-perrunas',JSON.stringify(manada))}catch{}}
+function ficha(){const{orden}=cuenta(),H=CASAS[orden[0]];return[['Mejor materia',H.v],['Reprueba en',H.r],...Q.map((q,i)=>q.k?[q.k,q.e[S.r[i]]]:0).filter(Boolean),['Se lleva con',H.a],['Notas del Plato',H.l]].map(([a,b])=>[a,t(b)])}
 function final(foco){const{p,orden,tot}=cuenta(),h=orden[0],H=CASAS[h];ver('fin');
  document.body.style.setProperty('--bg',H.bg);document.body.style.setProperty('--fg',H.fg);document.body.style.colorScheme=h=='H'?'light':'dark';
- $('esc3').innerHTML=retrato({...S,nombre:N()},MOOD[h],h);
+ $('esc3').innerHTML=S.p?`<img src="${img(S.p,h)}" alt="${esc(N())} con la ropa de ${H.n}">`:retrato({...S,nombre:N()},MOOD[h],h);
  $('quien').textContent=t('N queda en');$('casa').textContent=H.n+'';$('fallo').textContent=t(H.f)+(p[h]==tot?' Fue unánime. El Plato está asustado.':p[h]==p[orden[1]]?` Estuvo a una croqueta de quedar en ${CASAS[orden[1]].n}.`:'');
  $('exp').innerHTML=ficha().map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
  $('barras').innerHTML=orden.map(k=>`<div><span>${CASAS[k].n}</span><b style="width:${p[k]/tot*100}%"></b><span>${Math.round(p[k]/tot*100)}%</span></div>`).join('');
- $('cajaM').hidden=manada.length<2;$('manada').innerHTML=manada.map(o=>`<div>${retrato(o,MOOD[o.casa],o.casa,CASAS[o.casa].bg)}<strong>${esc(o.nombre)}</strong><br>${CASAS[o.casa].n}</div>`).join('');
+ $('cajaM').hidden=manada.length<2;$('manada').innerHTML=manada.map(o=>`<div>${PERROS[o.p]?`<img src="${img(o.p,o.casa)}" alt="">`:retrato(o,MOOD[o.casa],o.casa,CASAS[o.casa].bg)}<strong>${esc(o.nombre)}</strong><br>${CASAS[o.casa].n}</div>`).join('');
  $('copia').textContent='Copiar resultado';$('foto').hidden=self!==top;
  if(foco){scrollTo(0,0);$('casa').focus({preventScroll:true})}}
-$('otro').onclick=()=>{S={...S,nombre:'',i:-1,r:[],fin:0};$('nombre').value='';document.body.style.cssText='';ver('ini');pinta();scrollTo(0,0);$('nombre').focus({preventScroll:true})};
+$('otro').onclick=()=>{S={...S,p:'',nombre:'',i:-1,r:[],fin:0};$('nombre').value='';document.body.style.cssText='';ver('ini');pinta();scrollTo(0,0);$('nombre').focus({preventScroll:true})};
 $('copia').onclick=async()=>{const{orden}=cuenta(),f=ficha();const s=t(`N quedó en ${CASAS[orden[0]].n}.\n${CASAS[orden[0]].f}\n${f[0][0]}: ${f[0][1]}\n¿Y tu perro?`)+(self===top?' '+location.href.split('#')[0]:'');
  try{await navigator.clipboard.writeText(s);$('copia').textContent='Copiado'}catch{$('copia').textContent='No se pudo copiar'}};
 function parte(x,s,ancho){const o=[];let l='';for(const w of s.split(' ')){if(l&&x.measureText(l+' '+w).width>ancho){o.push(l);l=w}else l=l?l+' '+w:w}o.push(l);return o}
 async function imagen(){const{orden}=cuenta(),h=orden[0],H=CASAS[h],c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
  await Promise.all([document.fonts.load('800 150px "Grenze Gotisch"'),document.fonts.load('600 40px Figtree')]);
- const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(retrato({...S,nombre:N()},MOOD[h],h));await im.decode();
- x.fillStyle=H.bg;x.fillRect(0,0,1080,1350);x.fillStyle='rgba(0,0,0,.16)';x.beginPath();x.arc(540,560,390,0,7);x.fill();x.drawImage(im,210,215,660,770);
+ const im=new Image();im.src=S.p?img(S.p,h):'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(retrato({...S,nombre:N()},MOOD[h],h));await im.decode();
+ x.fillStyle=H.bg;x.fillRect(0,0,1080,1350);if(S.p){x.save();x.beginPath();x.roundRect(170,262,740,740,48);x.clip();x.drawImage(im,170,262,740,740);x.restore()}else{x.fillStyle='rgba(0,0,0,.16)';x.beginPath();x.arc(540,560,390,0,7);x.fill();x.drawImage(im,210,215,660,770)}
  x.fillStyle=H.fg;x.textAlign='center';x.font='600 46px Figtree,sans-serif';x.fillText(t('N queda en'),540,84);x.font='800 168px "Grenze Gotisch",serif';x.fillText(H.n,540,222);
  x.font='600 42px Figtree,sans-serif';parte(x,t(H.f),900).forEach((l,i)=>x.fillText(l,540,1070+i*56));
  x.font='400 28px Figtree,sans-serif';x.fillText('Test de fan, no oficial',540,1310);return new Promise(r=>c.toBlob(r,'image/png'))}
