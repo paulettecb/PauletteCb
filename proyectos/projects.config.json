@@ -107,5 +107,16 @@
   "casas-perrunas": {
     "title": "Casas perrunas",
     "hidden": true
+  },
+  "mi-cielo": {
+    "title": "Mi cielo",
+    "description": {
+      "en": "Astrology and tarot walked with a border collie: 78 illustrated cards and a daily sky. Birth chart stays in your browser.",
+      "es": "Astrología y tarot de paseo con una border collie: 78 cartas ilustradas y el cielo de cada día. La carta natal vive solo en tu navegador.",
+      "fr": "Astrologie et tarot en balade avec une border collie : 78 cartes illustrées et le ciel du jour. Le thème natal reste dans ton navigateur.",
+      "pt": "Astrologia e tarô num passeio com uma border collie: 78 cartas ilustradas e o céu do dia. O mapa natal fica só no seu navegador.",
+      "de": "Astrologie und Tarot, spazieren mit einem Border Collie: 78 illustrierte Karten und der Himmel des Tages. Das Geburtshoroskop bleibt in deinem Browser."
+    },
+    "type": "Tool"
   }
 }

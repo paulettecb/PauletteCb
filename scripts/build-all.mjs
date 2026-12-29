@@ -122,6 +122,8 @@ copy(path.join(root, 'proyectos/corpus-penitencia'), path.join(dist, 'proyectos/
 // con su vendor de MediaPipe). Se copia entero para que el WASM y el bundle
 // lleguen al deploy.
 copy(path.join(root, 'proyectos/packages/lector-kyn'), path.join(dist, 'proyectos/packages/lector-kyn'));
+// Mi cielo: carpeta completa. La carta natal NO está aquí, vive en el navegador de Paulette.
+copy(path.join(root, 'proyectos/mi-cielo'), path.join(dist, 'proyectos/mi-cielo'));
 copy(path.join(root, 'proyectos/projects.json'), path.join(dist, 'proyectos/projects.json'));
 
 console.log('✅ dist/ unificado listo (Netlify y GitHub Pages sirven el mismo contenido).');
