@@ -104,6 +104,10 @@
     "title": "Sospechosos",
     "hidden": true
   },
+  "casas-perrunas": {
+    "title": "Casas perrunas",
+    "hidden": true
+  },
   "mi-cielo": {
     "title": "Mi cielo",
     "description": {
