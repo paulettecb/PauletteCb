@@ -49,6 +49,7 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 .ops[data-k=p]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .ops[data-k=p] button{padding:7px 2px 6px;font-size:14px;line-height:1.2;display:grid;justify-items:center;gap:5px;align-content:start}
 .ops[data-k=p] :is(img,svg){width:56px;height:56px;border-radius:50%;display:block;background:var(--hondo)}
+.ops[data-k=p] button:last-child{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:12px}
 #ini .go{margin-top:22px;width:100%}
 .intro{margin-top:10px;max-width:46ch}
 </style>
@@ -165,6 +166,7 @@ const COL={negro:['#25262e','#3d3f4b','Negro'],cafe:['#7a4526','#97592f','Café'
 // h: saludo propio del Plato.
 const PERROS={
  kenna:{n:'Kenna',g:'a',escena:1,h:'Ah, Kenna. El Plato ya había oído de ti.'},
+ cali:{n:'Cali',g:'a',cx:.53,h:'Cali. Un ojo de cada color. ¿Con cuál me estás juzgando?'},
  peque:{n:'Peque',g:'a',h:'Peque. Con esa barba deberías estar dando clases.'},
  kiara:{n:'Kiara',g:'a',h:'Kiara. El Plato acepta el beso. Uno.'},
  nina:{n:'Nina',g:'a',h:'Nina. Esas orejas ya votaron, y no están de acuerdo.'},
@@ -179,7 +181,7 @@ const PERROS={
 const CUADRO={normal:1,feliz:1,lado:2,maldad:2,bravo:2,G:3,H:4,R:5,S:6};
 const CARA={normal:3,bravo:3,feliz:4,lado:5,maldad:6};
 const img=(p,x)=>`img/${p}-${CUADRO[x]}.webp`;
-const OP={p:[...Object.keys(PERROS).map(k=>[k,PERROS[k].n]),['','Lo armo yo']],g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
+const OP={p:[...Object.keys(PERROS).map(k=>[k,PERROS[k].n]),['','No está el mío, lo armo yo']],g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
 // Casas: G H R S
 const CASAS={
 G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Vuelo, desde el respaldo del sillón',r:'Pociones. Se tomó la tarea',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
