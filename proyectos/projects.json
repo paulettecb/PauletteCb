@@ -53,6 +53,19 @@
       "url": "proyectos/budget-planner-tdah/index.html"
     },
     {
+      "slug": "kenna",
+      "title": "Kenna · Perrita famosa",
+      "description": {
+        "en": "Kenna, the face of KYN.",
+        "es": "Kenna, musa y cara de KYN.",
+        "fr": "Kenna, le visage de KYN.",
+        "pt": "Kenna, o rosto da KYN.",
+        "de": "Kenna, das Gesicht von KYN."
+      },
+      "type": "Portfolio",
+      "url": "proyectos/kenna/index.html"
+    },
+    {
       "slug": "KYN Design System",
       "title": "KYN Design System",
       "description": {
