@@ -106,7 +106,14 @@
   },
   "casas-perrunas": {
     "title": "Casas perrunas",
-    "hidden": true
+    "description": {
+      "en": "Which house does your dog belong in? Sixteen questions and a very tired food bowl decide. Unofficial fan quiz.",
+      "es": "¿En qué casa queda tu perro? Dieciséis preguntas y un plato con siglos de fastidio deciden. Test de fan, no oficial.",
+      "fr": "Dans quelle maison va ton chien ? Seize questions et une gamelle très lasse décident. Quiz de fan, non officiel.",
+      "pt": "Em que casa fica o seu cachorro? Dezesseis perguntas e um pote muito cansado decidem. Teste de fã, não oficial.",
+      "de": "In welches Haus gehört dein Hund? Sechzehn Fragen und ein sehr genervter Napf entscheiden. Inoffizielles Fan-Quiz."
+    },
+    "type": "Quiz"
   },
   "mi-cielo": {
     "title": "Mi cielo",
