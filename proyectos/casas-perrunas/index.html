@@ -310,7 +310,8 @@ const t=s=>s.replace(/\{([^|]*)\|([^}]*)\}/g,(_,o,a)=>S.g=='a'?a:o).replace(/\bN
 const VOCES=['t0','t1','t2','t3','t4','t5','t6','t7','luz','silencio','duda','raro','puertas',...['','no','tam'].flatMap(x=>[...'GHRS'].map(h=>x+h))];
 let son=false,ac=null,hablando=null;const bufs={};try{son=localStorage.getItem('casas-perrunas-sonido')=='1'}catch{}
 function despierta(){if(!son)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
- if(!ac){ac=new A();for(const k of VOCES)bufs[k]=fetch(`audio/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>null)}
+ // iPhone: 'playback' hace que suene aunque esté el interruptor de silencio.
+ if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new A();for(const k of VOCES)bufs[k]=fetch(`audio/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>null)}
  if(ac.state!='running')ac.resume().catch(()=>{})}
 function pintaSon(){for(const b of document.querySelectorAll('.son'))b.setAttribute('aria-pressed',son);document.querySelector('.tson').textContent=son?'Sonidos prendidos':'Prender sonidos'}
 const calla=()=>{try{hablando?.stop()}catch{}hablando=null};let turno=0;
@@ -326,14 +327,15 @@ const FX={
  prende(){nota({tipo:'ruido',d:.35,v:.45,sos:.3,filtro:['bandpass',500,2200]});nota({f:[[0,880],[.2,1320]],d:.3,v:.05,t:.06})},
  sopla(){nota({tipo:'ruido',d:.45,v:.5,sos:.4,filtro:['lowpass',1500,200]})},
  croquetas(){for(let i=0;i<10;i++)nota({tipo:'ruido',d:.04,v:1.1,sos:.3,t:.08+i*.055+Math.random()*.04,filtro:['bandpass',1500+Math.random()*2200],q:5})},
- grr(){nota({tipo:'sawtooth',f:[[0,72],[.3,92],[.85,58]],d:.9,v:.5,sos:.6,filtro:['lowpass',700,350],trem:26});nota({tipo:'ruido',d:.8,v:.12,filtro:['lowpass',500],trem:26})},
+ grr(){nota({tipo:'sawtooth',f:[[0,115],[.3,150],[.85,90]],d:.9,v:.7,sos:.6,filtro:['lowpass',1900,1000],trem:26});nota({tipo:'ruido',d:.8,v:.12,filtro:['lowpass',1400],trem:26})},
  puerta(){nota({tipo:'sawtooth',f:[[0,85],[.5,140],[1,105],[1.8,190]],d:1.9,v:1.1,sos:.8,filtro:['bandpass',650,1150],q:7,trem:17});nota({f:[[0,95],[.3,40]],d:.4,v:.5})},
  magia(){[0,2,4,7,9,12,14,16,19,21,24,28].forEach((n,i)=>nota({f:[[0,784*2**(n/12)]],d:.9,v:.07,t:i*.065}))},
  guau(x=1){for(const t of[0,.24])for(const[tipo,v]of[['sawtooth',.4],['ruido',.1]])nota({tipo,f:[[0,230*x],[.04,430*x],[.15,170*x]],d:.17,v,t,filtro:['lowpass',1900*x,600*x]})},
  miau(){nota({tipo:'sawtooth',f:[[0,480],[.18,760],[.65,400]],d:.7,v:.5,sos:.5,filtro:['bandpass',900,1500],q:2})}};
 const TONO={peque:1.35,pomerania:1.8,salchicha:1.5,barbas:1.15,kiara:.8,dorada:.8,malinois:.9};
 const ladra=()=>S.p=='rodolfo'||!S.p&&S.ear=='gato'?FX.miau():FX.guau(TONO[S.p]||1);
-document.addEventListener('pointerdown',despierta,{passive:true});document.addEventListener('keydown',despierta);
+// En pantallas táctiles el permiso de audio llega al soltar el dedo, no al tocar.
+for(const e of['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(e,despierta,{passive:true,capture:true});
 for(const b of document.querySelectorAll('.son'))b.onclick=()=>{son=!son;try{localStorage.setItem('casas-perrunas-sonido',son?'1':'0')}catch{}pintaSon();if(son){despierta();ladra()}else{turno++;calla();ac?.suspend()}};
 pintaSon();
 
