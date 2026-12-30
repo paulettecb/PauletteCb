@@ -33,16 +33,24 @@ jobs:
             exit 1
           fi
       - name: Deploy a Netlify
-        uses: nwtgck/actions-netlify@v3
-        with:
-          publish-dir: './dist'
-          functions-dir: './netlify/functions'
-          production-branch: main
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          deploy-message: 'Deploy ${{ github.sha }}'
-          enable-pull-request-comment: false
-          enable-commit-comment: true
+        # CLI oficial, no nwtgck/actions-netlify: esa acción sube las funciones sin
+        # empaquetar y todas truenan con 500 (/api/visitas y /api/notion).
+        run: >-
+          npx --yes netlify-cli@27.33.0 deploy --prod --no-build
+          --dir=dist --functions=netlify/functions
+          --message "Deploy ${{ github.sha }}"
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: 51518b92-b712-4ade-8340-d38b29689ffb
         timeout-minutes: 5
+      - name: Verificar que las funciones respondan
+        # Sin token deben contestar 401 (o 503 si falta VISITAS_TOKEN); 500 es función rota.
+        run: |
+          for i in 1 2 3 4 5 6; do
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' https://paulettecb.com/api/visitas)
+            echo "visitas: $codigo"
+            case "$codigo" in 401|503) exit 0;; esac
+            sleep 5
+          done
+          echo "::error::/api/visitas no responde bien: el registro de visitas no está contando."
+          exit 1
