@@ -20,8 +20,12 @@
 
   if (sinFunciones || enLocal || noRastrear || optOut) return;
 
+  // Esta dirección muestra Casas perrunas en su raíz (ver netlify/_redirects);
+  // sin el prefijo se contaría como visita a la portada del portafolio.
+  const base = host === 'test.kynstudio.com.mx' ? '/proyectos/casas-perrunas' : '';
+
   const datos = JSON.stringify({
-    ruta: location.pathname,
+    ruta: base + location.pathname,
     ref: document.referrer,
     idioma: navigator.language,
     ancho: window.innerWidth,

@@ -8,3 +8,8 @@
 
 # Primera dirección de la casa (ya publicada): la mandamos a la definitiva.
 /proyectos/tu-cuerpo-es-una-casa/*  /proyectos/medicina-funcional/:splat  301
+
+# test.kynstudio.com.mx abre directo Casas perrunas, sin cambiar la dirección.
+# Va después de /api/visitas para que esa regla gane; visitas.js vive en la raíz.
+https://test.kynstudio.com.mx/visitas.js  /visitas.js  200!
+https://test.kynstudio.com.mx/*  /proyectos/casas-perrunas/:splat  200!
