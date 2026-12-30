@@ -60,7 +60,7 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 .ops[data-k=p] button[aria-pressed=true]{border-color:var(--rosa);color:var(--luna);outline:3px solid var(--rosa);outline-offset:1px;transform:scale(1.04)}
 .zas{transform-box:fill-box;transform-origin:32% 90%;animation:z .45s ease-out}@keyframes z{35%{transform:scale(1.07)}65%{transform:scale(.995)}}
 .pop{transform-box:fill-box;transform-origin:0 100%;animation:o .4s cubic-bezier(.3,1.6,.5,1)}@keyframes o{0%{transform:scale(0)}}
-.ops[data-k=p] button:last-child{grid-column:1/-1;aspect-ratio:auto;border-radius:14px;min-height:60px;display:flex;justify-content:center;align-items:center;gap:12px}.ops[data-k=p] svg{width:44px;height:50px}
+.ops[data-k=p] button:last-child{grid-column:span 3;aspect-ratio:auto;border-radius:14px;min-height:60px;display:flex;justify-content:center;align-items:center;gap:12px}.ops[data-k=p] svg{width:44px;height:50px}
 .ops[data-k=g],.ops[data-k=ear],.ops[data-k=m]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ops[data-k=g]{grid-template-columns:1fr 1fr}.ops[data-k=m]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ops[data-k=g] button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;min-height:62px;font-weight:600}.ops[data-k=g] svg{width:52px;height:42px;flex:none}
 .ops[data-k=g] button[aria-pressed=true]{background:var(--luna);border-color:var(--luna)}
@@ -262,6 +262,7 @@ const PERROS={
  raava:{d:'Cocker canela de copete',h:'N, ese copete llegó dos minutos antes que tú.'},
  haati:{d:'Cocker crema con pecas',h:'N, ya empecé a contarte las pecas. No te muevas.'},
  pirineos:{d:'Gran pirineo blanco',h:'N. El Plato pidió un perro y le mandaron una nevada.'},
+ loki:{d:'Pastor australiano merle café, orejas dobladas',h:'N ya me saludó de beso. Dos veces. Ni nos habían presentado.'},
  // gato:1 usa las preguntas de gato.
  rodolfo:{d:'Gato naranja con blanco',gato:1,h:'N, esto era para perros. No, no te sientes. Bueno. Ya se sentó.'},
  pukis:{d:'Gata calicó',gato:1,h:'N, media cara tuya me está juzgando. La otra media ya decidió.'}};
