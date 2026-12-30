@@ -60,7 +60,7 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 .ops[data-k=p] button[aria-pressed=true]{border-color:var(--rosa);color:var(--luna);outline:3px solid var(--rosa);outline-offset:1px;transform:scale(1.04)}
 .zas{transform-box:fill-box;transform-origin:32% 90%;animation:z .45s ease-out}@keyframes z{35%{transform:scale(1.07)}65%{transform:scale(.995)}}
 .pop{transform-box:fill-box;transform-origin:0 100%;animation:o .4s cubic-bezier(.3,1.6,.5,1)}@keyframes o{0%{transform:scale(0)}}
-.ops[data-k=p] button:last-child{grid-column:1/-1;aspect-ratio:auto;border-radius:14px;min-height:60px;display:flex;justify-content:center;align-items:center;gap:12px}.ops[data-k=p] svg{width:44px;height:50px}
+.ops[data-k=p] button:last-child{grid-column:span 3;aspect-ratio:auto;border-radius:14px;min-height:60px;display:flex;justify-content:center;align-items:center;gap:12px}.ops[data-k=p] svg{width:44px;height:50px}
 .ops[data-k=g],.ops[data-k=ear],.ops[data-k=m]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ops[data-k=g]{grid-template-columns:1fr 1fr}.ops[data-k=m]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ops[data-k=g] button{display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;min-height:62px;font-weight:600}.ops[data-k=g] svg{width:52px;height:42px;flex:none}
 .ops[data-k=g] button[aria-pressed=true]{background:var(--luna);border-color:var(--luna)}
@@ -199,7 +199,7 @@ h3{font-size:20px;margin:36px 0 0}
   <div class="repisa" id="rep2" aria-hidden="true"></div>
   <h3 style="margin-top:22px">Lo que olió el Plato</h3>
   <div class="barras" id="barras"></div>
-  <div class="acc"><button class="go" id="foto">Compartir mi resultado</button><button class="go" id="ia">Crea su retrato con IA</button><button class="alt" id="otro">Probar con otro perro</button></div>
+  <div class="acc"><button class="go" id="foto">Compartir mi resultado</button><button class="go" id="ia">Crea su retrato con IA</button><button class="alt" id="otro">Probar con alguien más</button></div>
   <div id="cajaM"><h3>La manada</h3><div class="manada" id="manada"></div></div>
 </section>
 
@@ -259,13 +259,15 @@ const PERROS={
  dorada:{d:'Perro dorado de pelo largo',h:'N, qué pestañas. No van a influir en la decisión. Tal vez tantito.'},
  pomerania:{d:'Pomerania',h:'¿Dónde acaba el pelo y dónde empieza N?'},
  salchicha:{d:'Salchicha',h:'N va llegando. Ya casi. Todavía falta la parte de atrás.'},
- rodolfo:{d:'Gato naranja con blanco',h:'N, esto es para perros. No, no te sientes. Bueno. Ya se sentó.'}};
+ // gato:1 usa las preguntas de gato.
+ rodolfo:{d:'Gato naranja con blanco',gato:1,h:'N, esto era para perros. No, no te sientes. Bueno. Ya se sentó.'},
+ pukis:{d:'Gata calicó',gato:1,h:'N, media cara tuya me está juzgando. La otra media ya decidió.'}};
 const CUADRO={G:3,H:4,R:5,S:6};
 const img=(p,x)=>`img/${p}-${CUADRO[x]}.webp`;
 const OP={p:[...Object.keys(PERROS).map(k=>[k,PERROS[k].d]),['','¿No está? Ármalo']],g:[['a','Ella'],['o','Él']],ear:[['par','Paradas'],['cai','Caídas'],['una','Una y una'],['gato','Es gato']],c:Object.keys(COL).map(k=>[k,COL[k][2]]),m:[['liso','Sin manchas'],['careta','Careta y pecho'],['parche','Parche en el ojo']]};
 // Casas: G H R S
 const CASAS={
-G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Vuelo, desde el respaldo del sillón',r:'Pociones. Se tomó la tarea',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
+G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',fg2:'Primero suelta el zarpazo, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Vuelo, desde el respaldo del sillón',r:'Pociones. Se tomó la tarea',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
 H:{n:'Hufflepuff',bg:'#f3c52c',fg:'#241c02',f:'Ama a todo el mundo, incluido el veterinario. N saludó al Plato de beso.',v:'Herbología. Ya regó todas las macetas',r:'Defensa Contra las Artes Oscuras. Las quiso abrazar',a:'Quien sea. Literalmente quien sea',l:'Se quedó dormid{o|a} a media ceremonia'},
 R:{n:'Ravenclaw',bg:'#1f4aa3',fg:'#fff',f:'Entiende todo. Obedece lo que le parece razonable. N ya sabe cómo se abre esta página.',v:'Encantamientos. Abre el refri sin varita',r:'Adivinación. Ya sabía que iba a reprobar',a:'Slytherin, aunque jamás lo va a admitir',l:'Pidió ver las respuestas del test'},
 S:{n:'Slytherin',bg:'#14603f',fg:'#fff',f:'Te hizo creer que no había cenado. N ya cenó dos veces y viene por la tercera.',v:'Transformaciones. Se convierte en víctima',r:'Historia de la Magia. Contó otra versión',a:'Ravenclaw, porque alguien tiene que abrir la puerta',l:'Le vendió al Plato su propia croqueta'}};
@@ -294,16 +296,31 @@ const BANCO=[
 {fija:1,q:'Desapareció una rebanada de jamón. Entras a la cocina y N…',d:[['Sigue masticando y te sostiene la mirada','Ni intentó esconderlo. Respeto.'],['Te guardó la mitad','Está babeada. Es el detalle.'],['Está sentad{o|a} lejos, con coartada','Lleva ahí veinte minutos. Hay testigos.'],['Ve al gato con mucha decepción','El gato ni sabía que había jamón.']]},
 {q:'Última. Hubo banquete en el Gran Comedor y nadie recogió.',d:[['Se subió a la mesa. Complet{o|a}','Las cuatro mesas. En orden.'],['Te despertó para avisarte. Después de probar','La lealtad tiene un costo en salchichas.'],['Ya sabía el menú desde el lunes','Y dónde está la cocina.'],['Ya está repartiendo las sobras. A cambio de algo','Abrió un negocio en la mesa tres.']]}
 ];
+// Versión de gato: mismo lugar en el banco, mismas casas (G, H, R, S). Las que no están aquí se quedan igual.
+const GATO={
+0:{q:'Suena la lata. ¿Qué hace N?',d:[['Llega derrapando y tira una silla','La silla ya estaba acostumbrada.'],['Va a despertarte, por si tú también quieres','Qué detalle. Son las cinco.'],['Ya estaba ahí. Sabía la hora','Ese gato trae reloj.'],['Se sienta de espaldas. Que le ruegues','Le vas a rogar. Lo sabemos los tres.']]},
+6:{q:'Un perro de tres cabezas cuida una puerta.',d:[['Un zarpazo a cada una','Tres narices. Muy pareja la repartición.'],['Se acuesta en medio de las tres','Ya ronronean los cuatro.'],['Se sube a un mueble y espera a que se duerman','Trae prisa de nada.'],['Las pone a pelear entre ellas','Ni se despeinó.']]},
+9:{q:'Partido de quidditch. Sale la snitch.',d:[['La bajó de un zarpazo. Con todo y cortina','Ganaron. Deben una cortina.'],['Te la deja en la almohada, de regalo','Sigue aleteando. Di gracias.'],['No corre. Mueve la cola y calcula','Lleva así desde ayer. Va a funcionar.'],['Finge que no la vio. Vive abajo del refri','Abajo del refri hay catorce.']]},
+10:{q:'Le toca pastilla.',d:[['Se defiende con las cuatro patas','Tú traes curitas. El gato, no.'],['Se la toma y no te habla en una hora','Una hora. En gato, eso es amor.'],['Se come el paté y deja la pastilla en la orilla','Limpiecita. Con desprecio.'],['Se la traga frente a ti. Aparece en tu zapato','En el izquierdo. Siempre es el izquierdo.']]},
+11:{q:'Son las tres de la mañana y ve algo. ¿Qué es?',k:'Lo que ve a las tres de la mañana',d:[['Un fantasma','El Plato lo conoce. Es buena gente.'],['Su plato a la mitad, o sea vacío','Una emergencia. Despierten a todos.'],['Tu pie abajo de la cobija','Se movió. Tú tienes la culpa.'],['Nada. Quería que te despertaras','Y ya que estás de pie, la lata.']],e:['Un fantasma','Su plato a la mitad, o sea vacío','Tu pie abajo de la cobija','Nada, nomás te despertó']},
+13:{q:'Llegas y el sillón ya tiene flecos.',d:[['Sigue ahí, colgad{o|a} del respaldo','Todavía no termina. Dale chance.'],['Ronronea y te lo enseña','Es para ti. Di que está bonito.'],['Rascó por atrás, donde no se ve','Lleva meses. Apenas te diste cuenta.'],['Está usando el rascador nuevo, muy formal','Qué casualidad. Justo hoy.']]},
+14:{q:'Un espejo le muestra lo que más desea. ¿Qué ve?',d:[['Una caja vacía de su tamaño','El Plato también lo vio. Qué bonita caja.'],['A ti, sentad{o|a} y sin moverte en tres horas','Bueno. Ya. El Plato necesita un minuto.'],['A otro gato, y le bufó','Van empatados.'],['Todas las puertas abiertas al mismo tiempo','No va a pasar por ninguna.']],e:['Una caja vacía de su tamaño','Tú, sin moverte en tres horas','Ganarle al del espejo','Todas las puertas abiertas']},
+15:{q:'Hay un vaso en la orilla de la mesa.',d:[['Lo tira viéndote a los ojos','El vaso empezó.'],['Se acuesta junto, para cuidarlo','Se cayó de todas formas. Fue con cariño.'],['Lo empuja tantito, para ver qué pasa','Cae. Tomó nota. Va por el otro.'],['Se cae sin nadie cerca. N está en su cama','Ya dormía. Desde antes. Pregunten.']]},
+16:{q:'Su ratoncito quedó debajo del refri y no le alcanza la pata.',d:[['Mete el brazo completo. Y la cara','Se atoró. No quiere hablar de eso.'],['Va por ti y te enseña dónde está','Trabajo en equipo. El trabajo es tuyo.'],['Saca ese y otros once que ya vivían ahí','Hizo inventario.'],['Maúlla como si le faltara una pata','Las cuatro. Ya las conté.']]},
+17:{q:'Llega un gatito nuevo a la casa.',d:[['Le bufa. Luego le presta su caja','La caja buena, además.'],['Lo baña sin preguntarle','Quedó peinado de lado. Se ve bien.'],['Lo observa tres días desde arriba del refri','Ya hay expediente.'],['Le cede un lugar en la cama. El tuyo','Generosidad con lo ajeno.']]},
+19:{q:'Desapareció una rebanada de jamón. Entras a la cocina y N…',d:[['Sigue masticando y te sostiene la mirada','Ni intentó esconderlo. Respeto.'],['Te guardó la mitad','Está babeada. Es el detalle.'],['Está sentad{o|a} lejos, con coartada','Lleva ahí veinte minutos. Hay testigos.'],['Ve al perro con mucha decepción','No tienen perro. Eso es lo impresionante.']]}};
 const K='GHRS';
 // Cada partida: 11 que deciden + 5 de relleno, revueltas.
 let Q=[];
 const revuelve=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function sortea(){const n=BANCO.length-1,m=[...BANCO.keys()].slice(1,n),k=m.filter(i=>BANCO[i].k),f=m.filter(i=>BANCO[i].fija),o=revuelve(m.filter(i=>!BANCO[i].k&&!BANCO[i].fija)).slice(0,9-f.length),d=revuelve([...f,...o]);revuelve(k);
  S.o=[0];while(d.length||k.length){S.o.push(...d.splice(0,2));if(k.length)S.o.push(k.pop())}S.o.push(n);reparte()}
-const reparte=()=>{Q=S.o.map(i=>BANCO[i])};
+const esGato=()=>S.p?!!PERROS[S.p].gato:S.ear=='gato';
+const reparte=()=>{const g=esGato();Q=S.o.map(i=>g&&GATO[i]?{...BANCO[i],...GATO[i]}:BANCO[i])};
 let S={o:[],p:'kenna',nombre:'',g:'a',ear:'una',c:'negro',m:'careta',i:-1,r:[],fin:0};
-const N=()=>S.nombre.trim()||'Firulais';
-const placa=()=>S.nombre.trim()||(S.i<0?'¿Y tú eres?':'Firulais');
+const nadie=()=>esGato()?'Michi':'Firulais';
+const N=()=>S.nombre.trim()||nadie();
+const placa=()=>S.nombre.trim()||(S.i<0?'¿Y tú eres?':nadie());
 const t=s=>s.replace(/\{([^|]*)\|([^}]*)\}/g,(_,o,a)=>S.g=='a'?a:o).replace(/\bN\b/g,N());
 
 // ---------- sonidos: apagados hasta que alguien los prenda ----------
@@ -334,7 +351,7 @@ const FX={
  guau(x=1){for(const t of[0,.24])for(const[tipo,v]of[['sawtooth',.4],['ruido',.1]])nota({tipo,f:[[0,230*x],[.04,430*x],[.15,170*x]],d:.17,v,t,filtro:['lowpass',1900*x,600*x]})},
  miau(){nota({tipo:'sawtooth',f:[[0,480],[.18,760],[.65,400]],d:.7,v:.5,sos:.5,filtro:['bandpass',900,1500],q:2})}};
 const TONO={peque:1.35,pomerania:1.8,salchicha:1.5,barbas:1.15,kiara:.8,dorada:.8,malinois:.9};
-const ladra=()=>S.p=='rodolfo'||!S.p&&S.ear=='gato'?FX.miau():FX.guau(TONO[S.p]||1);
+const ladra=()=>esGato()?FX.miau():FX.guau(TONO[S.p]||1);
 // En pantallas táctiles el permiso de audio llega al soltar el dedo, no al tocar.
 for(const e of['pointerdown','pointerup','touchend','click','keydown'])document.addEventListener(e,despierta,{passive:true,capture:true});
 for(const b of document.querySelectorAll('.son'))b.onclick=()=>{son=!son;try{localStorage.setItem('casas-perrunas-sonido',son?'1':'0')}catch{}pintaSon();if(son){despierta();if(b.closest('#ini'))reclama($('esc0'),'t0','¡Oye! Eso es mi cara.');else ladra()}else{turno++;calla();ac?.suspend()}};
@@ -419,6 +436,7 @@ const mono=(x,y,z,g=S.g)=>{const[a,b]=g=='a'?['#ff7fae','#d94f86']:['#5fa8f5','#
 // ---------- repisas del resultado: velas y cosas de cada casa
 const vela=(x,a,k)=>`<g transform="translate(${x} 96)"><circle class="halo" style="animation-delay:-${k*.37}s" cy="${-a-14}" r="26" fill="#ffd57a" opacity=".28"/><rect x="-13" y="-4" width="26" height="5" rx="2" fill="#b98532"/><path d="M-8 0V${-a}Q0 ${-a-4} 8 ${-a}V0Z" fill="#fbf6ea"/><path d="M2 0V${-a-2}Q6 ${-a-2} 8 ${-a}V0Z" fill="#d9cdb6"/><path d="M-8 ${-a+1}Q-7 ${-a+16}-4 ${-a+11}V${-a}Z" fill="#fff"/><g class="lum" style="animation-delay:-${k*.29}s"><path d="M0 ${-a-32}Q10 ${-a-15} 0 ${-a-4}Q-10 ${-a-15} 0 ${-a-32}Z" fill="#ff9a2e"/><path d="M0 ${-a-21}Q5 ${-a-11} 0 ${-a-5}Q-5 ${-a-11} 0 ${-a-21}Z" fill="#fff3b8"/></g></g>`;
 const cosa=(x,d)=>`<g transform="translate(${x} 96)">${d}</g>`;
+const dicho=H=>t(esGato()&&H.fg2||H.f);
 const COSAS={
 G:['<path d="M-2 0V-78" stroke="#6b3a17" stroke-width="5"/><path d="M0-78Q22-86 40-70Q24-66 34-52Q16-60 0-50Z" fill="#ffcf4a"/><path d="M0-62Q16-70 34-52Q16-60 0-50Z" fill="#e0a325"/><rect x="-12" y="-6" width="21" height="6" rx="2" fill="#6b3a17"/>',
  '<path d="M-17-52H17V-36Q17-18 0-18T-17-36Z" fill="#ffcf4a"/><path d="M6-52H17V-36Q17-20 4-18Q8-28 6-52Z" fill="#dc9e22"/><path d="M-17-46Q-32-46-27-33Q-24-26-15-27M17-46Q32-46 27-33Q24-26 15-27" fill="none" stroke="#ffcf4a" stroke-width="4"/><path d="M-4-18H4V-8H-4ZM-14-8H14V0H-14Z" fill="#c98a1c"/><path d="M-6-36a4 4 0 1 1 3-4h6a4 4 0 1 1 3 4a4 4 0 1 1-3 4h-6a4 4 0 1 1-3-4z" fill="#fff"/>',
@@ -444,7 +462,7 @@ G:['El héroe','Pecho orgullosamente levantado, cabeza un poco elevada, enorme s
 H:['El corazón','Ojos completamente cerrados de felicidad, sonrisa encantadora, carita un poco elevada y expresión de absoluta satisfacción. Una pelota de tenis junto a su pata.','Capa de terciopelo mostaza, enorme bufanda tejida amarilla y negra y escudo del tejón. Jardín encantado de un castillo, flores silvestres, faroles y luz dorada.'],
 R:['El pequeño genio','Ambas patas delanteras apoyadas, cabeza ligeramente inclinada, una ceja exageradamente levantada, un ojo un poco entrecerrado y sonrisa traviesa de superioridad intelectual. Un lápiz detrás de la oreja y un manojo de llaves antiguas sostenido con delicadeza en el hocico.','Capa de terciopelo azul marino con bordados de bronce, bufanda azul y bronce y escudo del águila. Biblioteca monumental de un castillo, vitrales azules, libros antiguos y velas.'],
 S:['El estratega','Postura elegante, barbilla un poco elevada, mirada de reojo, párpados entrecerrados y una sonrisa descaradamente cómplice. Una rebanada de jamón robada, mal escondida detrás de su cuerpo.','Capa de terciopelo verde esmeralda con bordados plateados, bufanda verde y plata y escudo de la serpiente. Comedor de piedra de un castillo después de un banquete, candelabros y reflejos verdes.']};
-function prompt(){const h=cuenta().orden[0],[a,b,c]=LUGAR[h],n=S.p=='rodolfo'||!S.p&&S.ear=='gato'?'gato':'perro';
+function prompt(){const h=cuenta().orden[0],[a,b,c]=LUGAR[h],n=esGato()?'gato':'perro';
  return `¡Mi ${n} ha sido seleccionado para Hogwarts!
 
 Nombre: ${N()}
@@ -476,12 +494,12 @@ Genera UNA SOLA IMAGEN. No hagas collage.`}
 // ---------- estado y pantallas ----------
 const MOOD={G:'bravo',H:'feliz',R:'lado',S:'maldad'};
 function ver(id){for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id;$('lados').hidden=id=='fin'}
-function pinta(){for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':k=='p'&&v?`<img src="img/${v}-cuerpo.webp" alt="${n}">`:k=='p'?`<svg viewBox="62 20 176 200" aria-hidden="true">${perro(S)}</svg>${n}`:k=='g'?`<svg viewBox="-34 -22 68 54" aria-hidden="true">${mono(0,0,1,v)}</svg>${n}`:k=='ear'||k=='m'?`<svg viewBox="42 18 216 176" aria-hidden="true">${perro({...S,[k]:v})}</svg>${n}`:n}</button>`).join('')}escena('esc0','normal','')}
+function pinta(){document.querySelector('#ini h1').textContent=`¿En qué casa queda tu ${esGato()?'gato':'perro'}?`;document.querySelector('#ini .intro').textContent=`Dieciséis preguntas. Decide el Plato, que lleva siglos oliendo ${esGato()?'perros y no estaba listo para un gato':'perros y ya no le tiene paciencia a nadie'}.`;for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':k=='p'&&v?`<img src="img/${v}-cuerpo.webp" alt="${n}">`:k=='p'?`<svg viewBox="62 20 176 200" aria-hidden="true">${perro(S)}</svg>${n}`:k=='g'?`<svg viewBox="-34 -22 68 54" aria-hidden="true">${mono(0,0,1,v)}</svg>${n}`:k=='ear'||k=='m'?`<svg viewBox="42 18 216 176" aria-hidden="true">${perro({...S,[k]:v})}</svg>${n}`:n}</button>`).join('')}escena('esc0','normal','')}
 for(const d of document.querySelectorAll('[data-k]'))d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;S[k]=v;pinta();if(k=='p'||k=='ear')ladra();d.querySelector(`[data-v="${v}"]`).focus()});
 $('nombre').addEventListener('input',e=>{S.nombre=e.target.value;escena('esc0','normal','')});
 $('nombre').addEventListener('keydown',e=>{if(e.key=='Enter')$('empieza').click()});
 $('empieza').onclick=()=>{S.i=0;S.r=[];S.fin=0;sortea();pregunta(1)};
-function saludo(){if(N().toLowerCase()=='kenna')return'Ah, Kenna. El Plato ya había oído de ti.';if(S.p)return t(PERROS[S.p].h);const n=N().toLowerCase();return !S.p&&S.ear=='gato'?'Esto es un gato. El Plato lo va a permitir, por miedo.':n=='firulais'?'Sin nombre. Le pondremos Firulais y ya.':t('N. Acércate. No, con la lengua adentro.')}
+function saludo(){if(N().toLowerCase()=='kenna')return'Ah, Kenna. El Plato ya había oído de ti.';if(S.p)return t(PERROS[S.p].h);const n=N().toLowerCase();return !S.p&&S.ear=='gato'?'Esto es un gato. El Plato lo va a permitir, por miedo.':n=='firulais'||n=='michi'&&!S.nombre.trim()?'Sin nombre. Le pondremos Firulais y ya.':t('N. Acércate. No, con la lengua adentro.')}
 function pregunta(foco){ver('quiz');document.body.style.cssText='';const q=Q[S.i],r=S.r[S.i];
  $('prog').innerHTML=Q.map((_,i)=>`<i class="${S.r[i]!=null?'ya':''}${i==S.i?' va':''}"><svg viewBox="0 0 16 44" aria-hidden="true"><path class="cera" d="M3 ${20+i*5%9}q5-3 10 0V44H3Z"/><g transform="translate(0 ${i*5%9})"><g class="luz"><circle cx="8" cy="10" r="14" fill="url(#ghalo)"/><g class="lum" style="${fase(1.3,i)}"><path d="M8 0Q14 11 8 18Q2 11 8 0Z" fill="url(#gflama)"/></g></g></g></svg></i>`).join('');$('prog').setAttribute('aria-label',`Pregunta ${S.i+1} de ${Q.length}`);
  $('preg').textContent=t(q.q);
@@ -514,14 +532,14 @@ function ficha(){const{orden}=cuenta(),H=CASAS[orden[0]];return[['Mejor materia'
 function final(foco){const{p,orden,tot}=cuenta(),h=orden[0],H=CASAS[h];ver('fin');
  document.body.style.setProperty('--bg',H.bg);document.body.style.setProperty('--fg',H.fg);document.body.style.colorScheme=h=='H'?'light':'dark';
  $('esc3').innerHTML=S.p?`<img src="${img(S.p,h)}" alt="${esc(N())} con la ropa de ${H.n}">`:retrato({...S,nombre:N()},MOOD[h],h);
- $('quien').textContent=t('N queda en');$('casa').textContent=H.n+'';$('fallo').textContent=t(H.f)+(p[h]==tot?' Fue unánime. El Plato está asustado.':p[h]==p[orden[1]]?` Estuvo a una croqueta de quedar en ${CASAS[orden[1]].n}.`:'');
+ $('quien').textContent=t('N queda en');$('casa').textContent=H.n+'';$('fallo').textContent=dicho(H)+(p[h]==tot?' Fue unánime. El Plato está asustado.':p[h]==p[orden[1]]?` Estuvo a una croqueta de quedar en ${CASAS[orden[1]].n}.`:'');
  $('rep1').innerHTML=repisa(h);$('rep2').innerHTML=repisa(h,3);$('chispas').innerHTML=chispas(h);
  $('exp').innerHTML=ficha().map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
  $('barras').innerHTML=orden.map(k=>`<div><span>${CASAS[k].n}</span><b style="width:${p[k]/tot*100}%"></b><span>${Math.round(p[k]/tot*100)}%</span></div>`).join('');
  $('cajaM').hidden=manada.length<2;$('manada').innerHTML=manada.map(o=>`<div>${PERROS[o.p]?`<img src="${img(o.p,o.casa)}" alt="">`:retrato(o,MOOD[o.casa],o.casa,CASAS[o.casa].bg)}<strong>${esc(o.nombre)}</strong><br>${CASAS[o.casa].n}</div>`).join('');
  if(foco){scrollTo(0,0);$('casa').focus({preventScroll:true})}}
 $('otro').onclick=()=>{turno++;calla();chis=[];S={...S,nombre:'',i:-1,r:[],fin:0};$('nombre').value='';document.body.style.cssText='';ver('ini');pinta();scrollTo(0,0);$('nombre').focus({preventScroll:true})};
-$('copia').onclick=async()=>{const{orden}=cuenta(),f=ficha();const s=t(`N quedó en ${CASAS[orden[0]].n}.\n${CASAS[orden[0]].f}\n${f[0][0]}: ${f[0][1]}\n¿Y tu perro?`)+(self===top?' '+location.href.split('#')[0]:'');
+$('copia').onclick=async()=>{const{orden}=cuenta(),f=ficha();const s=t(`N quedó en ${CASAS[orden[0]].n}.\n${dicho(CASAS[orden[0]])}\n${f[0][0]}: ${f[0][1]}\n¿Y tu ${esGato()?'gato':'perro'}?`)+(self===top?' '+location.href.split('#')[0]:'');
  try{await navigator.clipboard.writeText(s);avisa($('copia'),'Copiado')}catch{avisa($('copia'),'No se pudo')}};
 function parte(x,s,ancho){const o=[];let l='';for(const w of s.split(' ')){if(l&&x.measureText(l+' '+w).width>ancho){o.push(l);l=w}else l=l?l+' '+w:w}o.push(l);return o}
 const avisa=(b,x)=>{b.dataset.t??=b.textContent;b.textContent=x;clearTimeout(b.r);b.r=setTimeout(()=>b.textContent=b.dataset.t,2200)};
@@ -535,10 +553,10 @@ async function imagen(){const{orden}=cuenta(),h=orden[0],H=CASAS[h],c=document.c
  x.drawImage(r1,0,0);x.drawImage(r2,0,1724);
  x.fillStyle=H.fg;x.textAlign='center';x.font='600 46px Figtree,sans-serif';x.fillText(t('N queda en'),540,272);x.font='800 150px "Grenze Gotisch",serif';x.fillText(H.n,540,398);
  x.save();x.beginPath();x.roundRect(220,440,640,640,48);x.clip();if(S.p)x.drawImage(im,220,440,640,640);else{x.fillStyle='rgba(0,0,0,.16)';x.fillRect(220,440,640,640);x.drawImage(im,266,440,548,640)}x.restore();
- x.fillStyle=H.fg;x.font='600 38px Figtree,sans-serif';parte(x,t(H.f),920).forEach((l,i)=>x.fillText(l,540,1142+i*48));
- const quiero=['Mejor materia','Reprueba en','Su poción de amor huele a','Archienemigo','Domicilio nocturno','Su mayor deseo'],f=quiero.map(q=>ficha().find(y=>y[0]==q)).filter(Boolean);
+ x.fillStyle=H.fg;x.font='600 38px Figtree,sans-serif';parte(x,dicho(H),920).forEach((l,i)=>x.fillText(l,540,1142+i*48));
+ const quiero=['Mejor materia','Reprueba en','Su poción de amor huele a','Archienemigo','Lo que ve a las tres de la mañana','Domicilio nocturno','Su mayor deseo'],f=quiero.map(q=>ficha().find(y=>y[0]==q)).filter(Boolean);
  x.textAlign='left';f.forEach(([a,b],i)=>{const X=70+i%2*490,Y=1298+(i>>1)*138;x.globalAlpha=.55;x.fillRect(X,Y-38,450,2);x.globalAlpha=1;x.font='400 26px Figtree,sans-serif';x.fillText(a,X,Y);x.font='800 31px Figtree,sans-serif';parte(x,b,450).slice(0,2).forEach((l,k)=>x.fillText(l,X,Y+38+k*36))});
- x.textAlign='center';x.font='400 25px Figtree,sans-serif';x.fillText('¿Y tu perro?  Test de fan, no oficial',540,1712);return new Promise(r=>c.toBlob(r,'image/png'))}
+ x.textAlign='center';x.font='400 25px Figtree,sans-serif';x.fillText(`¿Y tu ${esGato()?'gato':'perro'}?  Test de fan, no oficial`,540,1712);return new Promise(r=>c.toBlob(r,'image/png'))}
 let archivo=null;
 for(const b of document.querySelectorAll('[data-cierra]'))b.onclick=()=>b.closest('dialog').close();
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target==d)d.close()});
