@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenna · La cara de KYN</title>
+<meta name="description" content="Kenna: Border Collie, musa y cara de KYN.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Kenna · La cara de KYN">
+<meta property="og:description" content="Border Collie, modelo de planta y musa de su propia marca.">
+<meta property="og:url" content="https://paulettecb.com/proyectos/kenna/">
+<meta property="og:image" content="https://paulettecb.com/proyectos/kenna/miniatura.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kenna echada en el pasto, sonriendo, con su balón">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://paulettecb.com/proyectos/kenna/miniatura.jpg">
+<link rel="preload" as="font" type="font/otf" href="../KYN%20Design%20System/assets/fonts/Friendship-Medium.otf" crossorigin>
+<link rel="preload" as="font" type="font/otf" href="../KYN%20Design%20System/assets/fonts/Farmhouse.otf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+@font-face{font-family:Friendship;src:url('../KYN%20Design%20System/assets/fonts/Friendship-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:Farmhouse;src:url('../KYN%20Design%20System/assets/fonts/Farmhouse.otf') format('opentype');font-display:swap}
+:root{--p50:#F0F2FB;--p100:#E2E6F5;--p200:#C9D0ED;--p300:#AEB8E2;--p500:#8795D2;--p700:#5562A4;--p800:#434D80;--p900:#2F3658;--ink:#2A2933;--mag:#E85DA0;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--p200);color:var(--ink);font:400 17px/1.6 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:is(a,button):focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,3.6vw,36px)}
+h1,h2{margin:0;font-weight:800;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,60px)}
+.spark{font-family:Friendship,cursive;font-weight:500;text-transform:uppercase;letter-spacing:.01em;color:var(--p500);font-size:1.18em}
+p{margin:0;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:99px;background:#fff;color:var(--p900);font-weight:700;text-decoration:none;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--p800);color:#fff}
+
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px}
+.barra a{white-space:nowrap;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.logo{font:500 34px/1 Friendship,cursive;color:var(--p900);gap:6px}
+.logo span{color:var(--mag);font-size:20px}
+.barra div{display:flex;gap:8px}
+.barra div a{background:#fff;border-radius:99px;padding:0 18px;font-size:15px}
+
+.hero{background:var(--p500);border-radius:clamp(24px,3vw,40px);color:#fff;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(22px,4.4vw,60px)}
+.nombre{--a:clamp(150px,18vw,230px);position:relative;padding-top:calc(var(--a) * .64)}
+.nombre h1{font:500 clamp(80px,12.2vw,154px)/.86 Friendship,cursive;text-transform:uppercase;letter-spacing:.005em;color:var(--p900)}
+.asoma{position:absolute;left:24%;top:0;width:var(--a);z-index:1;animation:asoma 1s var(--ease) .25s backwards}
+@keyframes asoma{from{transform:translateY(55%);opacity:0}}
+.lema{font-size:clamp(30px,3.8vw,48px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-top:26px;text-wrap:balance}
+.lema .spark{color:var(--p900)}
+.hero p.sub{margin-top:14px;font-size:19px;font-weight:500;color:var(--p900);max-width:28em}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+
+.marco{position:relative;aspect-ratio:4/5;width:100%}
+.marco>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:5%;-webkit-clip-path:url(#kyn-marco-clip);clip-path:url(#kyn-marco-clip)}
+.marco>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+section{padding-block:clamp(64px,9vw,120px)}
+.intro{max-width:34em;font-size:19px;margin-top:16px}
+
+.caja{background:var(--p800);color:#fff}
+.dos{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:center}
+.caja .spark{color:var(--p300);display:block;font-size:clamp(64px,10vw,128px);line-height:.95;margin-top:8px}
+.trote{width:min(230px,55%);margin-top:28px}
+.pausa{display:block;margin:12px auto 0;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#ffffff22;color:#fff;font:700 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
+
+.humor{background:var(--p50);text-align:center}
+.sticker{height:clamp(260px,34vw,380px);display:flex;align-items:center;justify-content:center;margin-top:24px}
+.sticker img{max-height:100%;width:auto;animation:brinca .5s var(--ease)}
+@keyframes brinca{from{transform:scale(.8) rotate(-6deg);opacity:0}}
+#frase{font-weight:700;font-size:21px;min-height:2.6em;margin-top:12px}
+.botones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.botones button{min-height:48px;padding:0 22px;border-radius:99px;border:2px solid var(--p200);background:#fff;color:var(--p900);font:700 16px 'Hanken Grotesk',sans-serif;cursor:pointer}
+.botones button[aria-pressed=true]{background:var(--p800);border-color:var(--p800);color:#fff}
+
+
+
+.noche{position:relative;padding:0;background:#171a3a;color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
+.noche>img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.noche div{padding:clamp(28px,5vw,70px)}
+.noche p{margin-top:18px;font-size:19px;color:var(--p100)}
+.firma{display:block;margin-top:24px;font:400 40px/1 Farmhouse,serif;color:#F7C9DE}
+
+.fin{background:var(--p500);color:#fff;text-align:center}
+.fin .spark{color:var(--p900)}
+.fin .acc{justify-content:center}
+footer{background:var(--p900);color:var(--p200);text-align:center;padding:28px 16px;font-size:15px}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;overflow:visible}
+dialog::backdrop{background:#1b1f36f2}
+dialog img{max-width:94vw;max-height:80vh;margin:auto;border-radius:20px}
+.controles{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.controles button{min-height:48px;min-width:52px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:var(--p900);font:700 16px 'Hanken Grotesk',sans-serif;cursor:pointer}
+
+@media(max-width:800px){
+ .hero,.dos,.noche{grid-template-columns:minmax(0,1fr)}
+ .nombre h1{font-size:22vw}
+ .nombre{--a:42vw}
+ .hero .marco{max-width:430px;justify-self:center}
+ .caja .marco{max-width:380px;margin:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.sesion{position:relative;overflow:hidden;background:var(--p200);padding-top:clamp(120px,13vw,180px)}
+.correa{position:absolute;top:0;left:0;width:100%;height:110px;pointer-events:none}
+.sesion h2 .spark,.carrete h2 .spark{display:block;font-size:clamp(66px,13vw,178px);line-height:.92;margin-top:6px}
+.sesion .intro{margin-top:20px}
+.bebe{background:var(--p50)}.amor{background:#1c0b12;color:#fff}.amor .spark{color:#F7586B}.swift{background:#F6D2DD}.swift .spark{color:var(--p800)}.rio{background:#CFE0F2}.rio .spark{color:var(--p800)}.elenco{background:#F6EBC4}.elenco .spark{color:var(--p800)}.gente{background:var(--p50)}
+
+.collage{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;margin-top:clamp(30px,5vw,60px)}
+.foto{margin:0;position:relative;rotate:var(--r,0deg);transition:rotate .35s var(--ease),scale .35s var(--ease),translate .7s var(--ease),opacity .7s}
+.foto:hover,.foto:focus-within{rotate:0deg;scale:1.04;z-index:5}
+.foto>button{display:block;width:100%;padding:clamp(5px,.8vw,10px);border:0;background:#fff;border-radius:26px;box-shadow:0 22px 44px -18px #1b1f3666;cursor:zoom-in}
+.foto>button img{width:100%;border-radius:18px}
+.foto figcaption{font:400 clamp(24px,3vw,38px)/1 Farmhouse,serif;text-align:center;margin-top:12px}
+.por-entrar{opacity:0;translate:0 70px}
+
+.n2>:nth-child(1){grid-column:2/7;--r:-4deg}
+.n2>:nth-child(2){grid-column:7/12;margin-top:clamp(40px,9vw,130px);--r:3.5deg}
+.n3>:nth-child(1){grid-column:1/5;grid-row:1;margin-top:70px;--r:-6deg}
+.n3>:nth-child(2){grid-column:4/10;grid-row:1;z-index:2;--r:1.5deg}
+.n3>:nth-child(3){grid-column:9/13;grid-row:1;margin-top:130px;--r:6deg}
+.n7{row-gap:clamp(20px,3vw,44px)}
+.n7>.foto:nth-child(1){grid-column:1/5;--r:-5deg}
+.n7>.foto:nth-child(2){grid-column:5/9;margin-top:60px;--r:2deg}
+.n7>.foto:nth-child(3){grid-column:9/13;--r:5deg}
+.n7>.foto:nth-child(4){grid-column:1/4;--r:3deg}
+.n7>.foto:nth-child(5){grid-column:4/7;margin-top:50px;--r:-4deg}
+.n7>.foto:nth-child(6){grid-column:7/10;--r:4deg}
+.n7>.foto:nth-child(7){grid-column:10/13;margin-top:40px;--r:-3deg}
+.marcos>:nth-child(1){grid-column:1/8;--r:-3deg}
+.marcos>:nth-child(2){grid-column:7/13;margin-top:clamp(60px,14vw,200px);--r:4deg;z-index:2}
+.marcos figcaption{color:var(--p900)}
+
+.pega{position:absolute;pointer-events:none;z-index:6;width:clamp(100px,16vw,210px)}
+.p-der{right:-10px;bottom:-30px;rotate:8deg}
+.marcos .p-der{left:6%;right:auto;bottom:-20px;rotate:-4deg}
+.p-arriba{right:4%;top:-105px;width:clamp(110px,17vw,230px)}
+
+.carrete{background:var(--p800);color:#fff;overflow:hidden;text-align:left}
+.carrete .spark{color:var(--p300)}
+.carrete .intro{margin-top:20px}
+.fila{margin-top:28px;rotate:-2deg}.fila.dos{rotate:1.5deg}
+.tira{display:flex;gap:16px;width:max-content;animation:rueda 70s linear infinite}
+.dos .tira{animation-direction:reverse}
+@keyframes rueda{to{transform:translateX(calc(-50% - 8px))}}
+.fila:hover .tira,.fila:focus-within .tira,.quieto .tira{animation-play-state:paused}
+.tira button{flex:none;padding:7px;border:0;border-radius:24px;background:#fff;cursor:zoom-in}
+.tira img{height:clamp(190px,26vw,330px);width:auto;max-width:none;border-radius:18px}
+.alto{display:block;margin:36px auto 0;min-height:44px;padding:0 22px;border:0;border-radius:99px;background:#ffffff22;color:#fff;font:700 15px 'Hanken Grotesk',sans-serif;cursor:pointer}
+
+@media(max-width:800px){
+ .collage{display:flex;flex-direction:column}
+ .collage>.foto{width:80%;margin-top:-14px}
+ .collage>.foto:nth-child(odd){align-self:flex-start}
+ .collage>.foto:nth-child(even){align-self:flex-end}
+ .collage>.foto:first-child{margin-top:0}
+ .collage>.foto+.foto{margin-top:18px}
+ .p-arriba{top:-70px;right:0}
+}
+@media(prefers-reduced-motion:reduce){.fila{overflow-x:auto;rotate:0deg}[data-clon],.alto{display:none}}
+
+.marco.tres{aspect-ratio:3/4}.marco.alta{aspect-ratio:9/14}
+.noche>img{height:auto;min-height:0}
+.pega{position:static;display:block;margin:30px 4% 0 auto;pointer-events:auto;animation:menea 3.2s ease-in-out infinite}
+.collage>.pega{grid-column:1/-1;justify-self:end;align-self:end}
+.marcos .p-der{justify-self:start;margin:0 0 0 6%}
+.p-arriba{position:absolute;right:4%;top:0;margin:0;width:clamp(96px,17vw,230px)}
+.sesion>.w{position:relative}
+@keyframes menea{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg) translateY(-8px)}}
+.juego{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 26px;border:0;border-radius:99px;background:var(--p900);color:#fff;font:700 17px 'Hanken Grotesk',sans-serif;cursor:pointer;box-shadow:0 6px 0 #0000002e;transition:translate .1s,box-shadow .1s}
+.juego:active{translate:0 5px;box-shadow:0 1px 0 #0000002e}
+.juego.claro{background:#fff;color:var(--p900)}
+.fiesta{margin-top:22px}.amor .fiesta{background:#F7586B;color:#1c0b12}
+.cinta{overflow:hidden;background:var(--p900);color:#fff;rotate:-1.6deg;margin:36px -20px -10px;position:relative;z-index:3;white-space:nowrap}
+.cinta>div{display:flex;align-items:center;gap:26px;width:max-content;padding:10px 0;animation:rueda 38s linear infinite;font:500 clamp(28px,4vw,46px)/1.2 Friendship,cursive;text-transform:uppercase}
+.cinta i{font-style:normal;color:var(--mag);font-size:.6em}
+@keyframes rueda{to{transform:translateX(-50%)}}
+.pila-sec{background:var(--p800);color:#fff;text-align:center;overflow:hidden}
+.pila-sec .spark{display:block;color:var(--p300);font-size:clamp(66px,13vw,178px);line-height:.92}
+.pila-sec .intro{margin:20px auto 0}
+.mesa{display:grid;place-items:center;height:min(68vh,600px);min-height:380px;margin-top:40px;touch-action:pan-y}
+.carta{grid-area:1/1;padding:10px 10px 34px;background:#fff;border-radius:18px;box-shadow:0 20px 40px -14px #0b1030aa;rotate:var(--r);cursor:grab;user-select:none;transition:translate .45s var(--ease),rotate .45s var(--ease),opacity .45s;line-height:0}
+.carta img{width:auto;height:auto;max-width:min(78vw,760px);max-height:calc(min(68vh,600px) - 60px);border-radius:10px;pointer-events:none}
+@media(max-height:560px){.carta img{max-height:320px}}
+.marcador{font-weight:700;margin-top:18px}
+.mandos{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.mandos .juego:first-child{background:var(--mag);color:var(--ink)}
+.chispa{position:fixed;z-index:40;pointer-events:none;font-size:var(--t);left:0;top:0}
+@media(max-width:800px){
+ .collage>.foto{width:84%;margin-inline:4%;rotate:calc(var(--r,0deg) * .4)}
+ .p-arriba{position:static;margin:16px 0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){.cinta>div,.pega{animation:none}}
+html{overflow-x:clip}
+.carta{display:flex;align-items:center;justify-content:center;width:min(84vw,500px);height:100%;padding:12px;background:#fff}
+.carta img{max-width:100%;max-height:100%;border-radius:10px}
+@media(max-height:560px){.carta img{max-height:100%}}
+.carta{position:relative}
+.carta::before{content:"";position:absolute;inset:12px;border-radius:10px;background:var(--f) center/cover;filter:blur(14px) brightness(.7);clip-path:inset(0 round 10px)}
+.carta img{position:relative}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="kyn-marco-clip" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.00025 0.0002)" d="M3741 2500c4 153-6 306-24 459c-19 153-63 306-85 458c-23 151-28 302-52 452c-23 149-15 322-88 442c-73 121-217 232-351 279c-134 48-304 9-456 6c-152-3-303-23-456-22c-152 2-306 20-458 30c-153 9-305 27-458 28c-153 1-313 23-461-22c-147-46-327-132-422-252c-95-120-137-313-149-469c-13-157 47-317 73-472c26-155 74-306 85-458c11-153-7-306-18-459c-11-153-39-306-48-459c-8-152-6-305-2-458c3-152 1-306 23-455c23-149 35-321 112-440c78-119 220-219 354-275c135-56 301-42 452-61c152-20 306-41 459-56c152-16 305-46 458-39c153 6 313 34 460 76c146 42 302 104 418 174c116 71 202 142 276 247c75 105 129 243 170 381c42 139 58 297 81 448c23 151 39 305 57 458c17 153 45 306 50 459z"/>
+    </clipPath>
+    <g id="kyn-marco-trazo" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#FFFFFF" stroke-width="70" d="M3700 2500c-4 153-4 305 16 459c20 153 79 305 103 463c24 158 70 324 39 487c-30 162-107 367-224 487c-117 121-321 189-479 235c-157 47-312 25-466 42c-154 18-307 46-460 62c-153 15-305 27-458 31c-154 3-304-1-464-9c-159-7-332 22-494-35c-162-57-376-170-477-307c-102-137-124-350-131-516c-6-166 67-324 92-480c26-157 63-307 61-460c-3-153-45-306-74-459c-29-153-82-305-100-459c-18-154-18-307-8-463c9-156 28-312 63-472c36-161 54-352 149-489c96-138 273-281 426-337c154-56 336-10 495 1c160 12 308 66 462 68c153 3 304-22 458-52c155-29 303-110 467-125c163-15 363-41 516 33c154 73 323 257 405 408c83 152 69 339 89 500c21 161 27 313 33 467c5 155 6 308 0 461c-6 153-35 306-39 459z"/>
+    <path stroke="#5562A4" stroke-width="50" d="M3842 2500c8 153-3 306-15 459c-12 153-36 307-57 462c-20 154-31 310-67 465c-35 155-55 335-144 465c-89 131-246 258-391 318c-144 60-321 44-477 42c-157-2-308-39-462-53c-153-15-305-34-458-33c-153 1-301 26-459 38c-158 11-326 72-489 31c-164-40-381-145-492-276c-112-131-156-345-178-511c-22-166 20-328 44-486c25-158 77-309 105-462c27-154 53-306 60-459c8-153-4-306-14-459c-11-153-40-305-47-460c-8-154-24-312 1-466c25-155 59-333 148-461c90-127 245-236 388-304c143-69 314-77 470-106c155-28 309-50 462-66c154-17 306-36 460-33c154 3 311 13 465 51c153 38 334 92 458 179c124 88 221 254 286 345c65 92 63 156 103 205c41 48 100 82 141 88c41 6 84-22 104-53c20-31 24-94 14-135c-11-41-46-93-78-111c-32-17-82-19-115 6c-32 25-68 76-77 146c-9 69 1 150 24 269c22 120 74 296 112 447c38 151 85 306 114 459c29 153 54 306 61 459z"/>
+    <path stroke="#8795D2" stroke-width="34" d="M3890 2500c13 153 15 306-13 459c-27 153-105 308-152 460c-48 152-100 299-134 451c-34 152-4 314-70 459c-66 145-190 327-327 413c-138 85-337 89-498 100c-160 11-312-30-466-34c-155-4-305 7-460 10c-154 4-309 34-466 10c-156-25-343-70-473-158c-129-88-234-282-302-371c-68-90-68-127-106-167c-39-39-92-64-127-69c-34-4-69 18-83 41c-14 24-14 71-3 99c11 29 42 64 68 72c26 8 66 1 88-26c23-27 47-74 46-136c-2-62-12-121-53-236c-40-115-145-302-191-455c-46-153-82-309-83-463c-2-153 48-306 75-459c27-153 72-306 87-459c15-153-2-306 4-461c5-155-8-317 30-469c37-151 101-319 196-441c94-122 234-210 372-290c138-80 302-141 456-193c154-52 311-108 465-118c154-10 306 22 460 58c153 35 309 110 461 157c152 46 308 58 452 120c144 61 310 131 410 248c99 118 151 302 185 457c34 154 9 315 20 471c10 155 21 308 43 461c23 153 77 306 89 459z"/>
+    <path stroke="#8795D2" stroke-width="22" d="M3758 2500c-27 153-45 306-48 459c-2 153 28 305 34 461c6 155 31 316 3 472c-29 157-76 342-173 469c-97 127-264 225-410 294c-147 70-315 84-471 124c-155 39-310 86-463 114c-154 27-305 55-460 51c-154-4-311-31-467-76c-157-44-335-102-474-191c-139-89-268-212-358-343c-90-132-139-295-181-447c-42-152-62-311-71-466c-9-155 10-309 18-462c7-154 31-306 27-459c-3-153-24-305-49-459c-26-154-83-305-103-465c-19-159-51-325-15-491c37-166 111-376 233-503c122-127 336-211 499-259c163-47 324-15 481-27c157-12 307-31 461-45c153-14 305-36 458-37c154-1 308 7 464 29c155 22 320 38 471 102c150 64 314 158 429 283c115 124 202 306 259 464c58 158 83 325 87 483c3 158-34 312-64 466c-31 154-90 306-117 459z"/>
+    <path stroke="#5562A4" stroke-width="17" d="M3779 2500c1 153-8 305-4 459c3 154 10 304 26 462c16 159 85 319 70 489c-15 171-44 403-160 533c-116 130-365 207-536 246c-170 39-328-28-486-12c-158 17-306 75-460 112c-153 37-304 95-459 109c-154 14-306-2-468-26c-161-25-345-40-499-120c-155-80-341-217-428-361c-87-144-78-341-94-503c-15-162 22-314 2-469c-20-155-80-307-120-460c-41-153-113-306-121-459c-7-153 38-306 76-459c39-153 122-306 153-460c31-155 17-304 35-466c19-161-8-357 75-503c82-145 266-291 420-369c154-78 341-76 502-99c162-23 313-45 467-40c155 5 306 36 460 70c153 34 304 104 460 133c155 29 306-2 472 42c166 44 402 100 525 223c122 123 186 346 209 514c23 168-50 333-72 492c-22 159-51 309-59 463c-7 154 12 306 14 459z"/>
+  </g>
+  </defs>
+</svg>
+<header class="w">
+  <nav class="barra" aria-label="Principal">
+    <a class="logo" href="#inicio">Kenna <span aria-hidden="true">♥</span></a>
+    <div><a href="#book">El book</a><a href="https://kynstudio.com.mx">Su marca</a></div>
+  </nav>
+  <div class="hero" id="inicio">
+    <div>
+      <div class="nombre">
+        <img class="asoma" src="img/asoma.webp" alt="" width="508" height="372">
+        <h1>Kenna</h1>
+      </div>
+      <p class="lema">La cara de <span class="spark">KYN</span>.</p>
+      <p class="sub">Border Collie, modelo de planta y musa de su propia marca.</p>
+      <div class="acc">
+        <a class="btn o" href="https://kynstudio.com.mx">Conoce su marca</a>
+        <a class="btn" href="#book">Ver su book</a>
+      </div>
+    </div>
+    <div class="marco"><img src="https://kynstudio.com.mx/cdn/shop/files/kyn-border-collie-acostada.jpg?width=900" alt="Kenna en sesión de estudio, echada con su correa KYN azul marino" style="object-position:45% 70%" fetchpriority=high><svg viewBox="0 0 4000 5000" preserveAspectRatio="none" aria-hidden="true"><use href="#kyn-marco-trazo"/></svg></div>
+  </div>
+</header>
+
+<main>
+<div class="cinta" aria-hidden="true"><div><span>modelo</span><i>♥</i><span>atleta</span><i>♥</i><span>diva</span><i>♥</i><span>swiftie</span><i>♥</i><span>nadadora</span><i>♥</i><span>jefa de marca</span><i>♥</i><span>modelo</span><i>♥</i><span>atleta</span><i>♥</i><span>diva</span><i>♥</i><span>swiftie</span><i>♥</i><span>nadadora</span><i>♥</i><span>jefa de marca</span><i>♥</i><span>modelo</span><i>♥</i><span>atleta</span><i>♥</i><span>diva</span><i>♥</i><span>swiftie</span><i>♥</i><span>nadadora</span><i>♥</i><span>jefa de marca</span><i>♥</i><span>modelo</span><i>♥</i><span>atleta</span><i>♥</i><span>diva</span><i>♥</i><span>swiftie</span><i>♥</i><span>nadadora</span><i>♥</i><span>jefa de marca</span><i>♥</i></div></div>
+<section class="sesion campana">
+  <div class="w">
+    <h2>Campaña <span class="spark">Urban</span></h2>
+    <p class="intro">Biothane impermeable, latón sólido y piezas hechas a mano. Ella no modela cualquier cosa.</p>
+    <div class="collage marcos">
+      <figure class="foto"><div class="marco"><img src="https://kynstudio.com.mx/cdn/shop/files/kyn-urban-crossbody-skyline-blue.jpg?width=900" alt="Kenna mirando a su humana, que lleva la crossbody KYN Skyline Blue" style="object-position:50% 40%" loading=lazy><svg viewBox="0 0 4000 5000" preserveAspectRatio="none" aria-hidden="true"><use href="#kyn-marco-trazo"/></svg></div><figcaption>la crossbody, en skyline blue</figcaption></figure>
+      <figure class="foto"><div class="marco tres"><img src="https://kynstudio.com.mx/cdn/shop/files/D5A2EBE3-89FD-4FA8-ABBE-DDC257223BCA.png?width=900" alt="Collar de Kenna con su nombre en letras coral" style="object-position:50% 55%" loading=lazy><svg viewBox="0 0 4000 5000" preserveAspectRatio="none" aria-hidden="true"><use href="#kyn-marco-trazo"/></svg></div><figcaption>con nombre propio</figcaption></figure>
+      <img class="pega p-der" src="img/trote.webp" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="caja">
+  <div class="w dos">
+    <div><div class="marco alta"><video src="img/caja.mp4" poster="img/caja-poster.jpg" muted loop playsinline preload="metadata" aria-label="Kenna abriendo una caja de KYN"></video><svg viewBox="0 0 4000 5000" preserveAspectRatio="none" aria-hidden="true"><use href="#kyn-marco-trazo"/></svg></div><button type="button" class="pausa" id="pausa">Pausar video</button></div>
+    <div>
+      <h2>Control de calidad<span class="spark">en persona</span></h2>
+      <p class="intro">Cada caja de KYN pasa por la nariz más exigente de la casa.</p>
+      <img class="trote" src="img/trote.webp" alt="Ilustración de Kenna volteando a ver" width="440" height="411" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sesion bebe">
+  <svg class="correa" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 70 C 240 -10, 480 130, 720 60 S 1200 0, 1460 70" fill="none" stroke="#5562A4" stroke-width="16" stroke-linecap="round"/><path d="M-20 70 C 240 -10, 480 130, 720 60 S 1200 0, 1460 70" fill="none" stroke="#AEB8E2" stroke-width="5" stroke-linecap="round"/><circle cx="360" cy="57" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="720" cy="60" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="1080" cy="45" r="15" fill="none" stroke="#D9A441" stroke-width="7"/></svg>
+  <div class="w">
+    <h2>Debut de <span class="spark">cachorra</span></h2>
+    <p class="intro">Antes de la marca ya traía olanes.</p>
+    <button type="button" class="juego fiesta" data-fiesta="🍼,🐾,🥹">Decir “awww”</button>
+    <div class="collage n2">
+      <figure class="foto"><button type="button"><img src="img/bebe-olanes.jpg" alt="Kenna cachorra con overol de mezclilla y mangas con olanes" width="724" height="1086" loading="lazy"></button><figcaption>su primer outfit</figcaption></figure><figure class="foto"><button type="button"><img src="img/bebe-pasto.jpg" alt="Kenna cachorra sentada en el pasto, con el hocico abierto" width="310" height="552" loading="lazy"></button><figcaption>primeras declaraciones</figcaption></figure>
+      <img class="pega p-der" src="img/humor-dormida.png" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sesion amor">
+  <svg class="correa" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 40 C 300 130, 520 -20, 760 60 S 1180 130, 1460 40" fill="none" stroke="#5562A4" stroke-width="16" stroke-linecap="round"/><path d="M-20 40 C 300 130, 520 -20, 760 60 S 1180 130, 1460 40" fill="none" stroke="#AEB8E2" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="54" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="760" cy="60" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="1130" cy="86" r="15" fill="none" stroke="#D9A441" stroke-width="7"/></svg>
+  <div class="w">
+    <h2>Edición <span class="spark">San Valentín</span></h2>
+    <p class="intro">Lentes de corazón, rosa al cuello y cero sonrisas: es alta costura.</p>
+    <button type="button" class="juego fiesta" data-fiesta="❤️,💘,🌹">Lluvia de amor</button>
+    <div class="collage n3">
+      <figure class="foto"><button type="button"><img src="img/amor-antenas.jpg" alt="Kenna con antenas de corazón, lentes rojos y pañoleta de leopardo" width="360" height="540" loading="lazy"></button><figcaption>leopardo</figcaption></figure><figure class="foto"><button type="button"><img src="img/amor-rosa.jpg" alt="Kenna con lentes de corazón y una gran rosa roja al cuello" width="724" height="1086" loading="lazy"></button><figcaption>la rosa</figcaption></figure><figure class="foto"><button type="button"><img src="img/amor-lentes.jpg" alt="Primer plano de Kenna con lentes de corazón" width="360" height="540" loading="lazy"></button><figcaption>sin comentarios</figcaption></figure>
+      
+    </div>
+  </div>
+</section>
+
+<section class="sesion swift">
+  <svg class="correa" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 70 C 240 -10, 480 130, 720 60 S 1200 0, 1460 70" fill="none" stroke="#5562A4" stroke-width="16" stroke-linecap="round"/><path d="M-20 70 C 240 -10, 480 130, 720 60 S 1200 0, 1460 70" fill="none" stroke="#AEB8E2" stroke-width="5" stroke-linecap="round"/><circle cx="360" cy="57" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="720" cy="60" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="1080" cy="45" r="15" fill="none" stroke="#D9A441" stroke-width="7"/></svg>
+  <div class="w">
+    <h2>En su era <span class="spark">Swiftie</span></h2>
+    <p class="intro">Playera, sombrero y actitud de gira mundial.</p>
+    <button type="button" class="juego fiesta" data-fiesta="✨,🎤,🪩,💜">¡Que empiece el concierto!</button>
+    <div class="collage n3">
+      <figure class="foto"><button type="button"><img src="img/swift-sombrero.jpg" alt="Kenna con sombrero negro, lentes de corazón y playera de Taylor Swift" width="310" height="552" loading="lazy"></button><figcaption>el look</figcaption></figure><figure class="foto"><button type="button"><img src="img/swift-diva.jpg" alt="Kenna alzando la nariz con su sombrero y lentes de corazón" width="310" height="552" loading="lazy"></button><figcaption>la actitud</figcaption></figure><figure class="foto"><button type="button"><img src="img/swift-saludo.jpg" alt="Kenna con playera de Taylor Swift levantando la pata" width="360" height="638" loading="lazy"></button><figcaption>hola, fans</figcaption></figure>
+      <img class="pega p-der" src="img/humor-audifonos.png" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sesion rio">
+  <svg class="correa" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 40 C 300 130, 520 -20, 760 60 S 1180 130, 1460 40" fill="none" stroke="#5562A4" stroke-width="16" stroke-linecap="round"/><path d="M-20 40 C 300 130, 520 -20, 760 60 S 1180 130, 1460 40" fill="none" stroke="#AEB8E2" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="54" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="760" cy="60" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="1130" cy="86" r="15" fill="none" stroke="#D9A441" stroke-width="7"/></svg>
+  <div class="w">
+    <h2>Modo <span class="spark">aventura</span></h2>
+    <p class="intro">También se mete al río. Con clase.</p>
+    <button type="button" class="juego fiesta" data-fiesta="💦,💧,🐟">¡Salpícame!</button>
+    <div class="collage n2">
+      <figure class="foto"><button type="button"><img src="img/rio-cascada.jpg" alt="Kenna cruzando el río frente a una cascada" width="360" height="540" loading="lazy"></button><figcaption>la entrada</figcaption></figure><figure class="foto"><button type="button"><img src="img/rio-chapuzon.jpg" alt="Kenna chapoteando en el río" width="360" height="530" loading="lazy"></button><figcaption>el chapuzón</figcaption></figure>
+      
+    </div>
+  </div>
+</section>
+
+<section class="sesion elenco">
+  <svg class="correa" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 70 C 240 -10, 480 130, 720 60 S 1200 0, 1460 70" fill="none" stroke="#5562A4" stroke-width="16" stroke-linecap="round"/><path d="M-20 70 C 240 -10, 480 130, 720 60 S 1200 0, 1460 70" fill="none" stroke="#AEB8E2" stroke-width="5" stroke-linecap="round"/><circle cx="360" cy="57" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="720" cy="60" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="1080" cy="45" r="15" fill="none" stroke="#D9A441" stroke-width="7"/></svg>
+  <div class="w">
+    <h2>El <span class="spark">elenco</span></h2>
+    <p class="intro">Toda estrella necesita coprotagonistas. Stitch tiene contrato fijo.</p>
+    <button type="button" class="juego fiesta" data-fiesta="👏,⭐,🧸">Aplausos para el elenco</button>
+    <div class="collage n7">
+      <figure class="foto"><button type="button"><img src="img/stitch-calcetas.jpg" alt="Kenna con suéter y calcetas navideñas junto a su peluche de Stitch" width="310" height="552" loading="lazy"></button><figcaption>su coestrella</figcaption></figure><figure class="foto"><button type="button"><img src="img/amigo-blanco.jpg" alt="Kenna bajo un perro blanco enorme en el jardín" width="360" height="624" loading="lazy"></button><figcaption>el guardaespaldas</figcaption></figure><figure class="foto"><button type="button"><img src="img/cachorro-pose.jpg" alt="Kenna y un cachorro border collie mirando hacia arriba" width="666" height="1182" loading="lazy"></button><figcaption>la nueva generación</figcaption></figure><figure class="foto"><button type="button"><img src="img/gato-elenco.jpg" alt="Kenna con lentes, moño y chamarra, con un gato al fondo y un peluche verde" width="360" height="540" loading="lazy"></button><figcaption>el crítico de atrás</figcaption></figure><figure class="foto"><button type="button"><img src="img/stitch-abrazo.jpg" alt="Kenna abrazando su peluche de Stitch" width="310" height="552" loading="lazy"></button><figcaption>contrato fijo</figcaption></figure><figure class="foto"><button type="button"><img src="img/amigo-lengua.jpg" alt="Kenna relamiéndose junto a su amigo blanco gigante" width="360" height="636" loading="lazy"></button><figcaption>detrás de cámaras</figcaption></figure><figure class="foto"><button type="button"><img src="img/cachorro-sofa.jpg" alt="Un cachorro sentado mientras Kenna lo mira desde el sillón" width="360" height="640" loading="lazy"></button><figcaption>la audición</figcaption></figure>
+      <img class="pega p-arriba" src="img/asoma.webp" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="book" class="pila-sec">
+  <div class="w">
+    <h2>Fuera de <span class="spark">cámara</span></h2>
+    <p class="intro">Aviéntale fotos como ella avienta su balón: toca, arrastra o usa el botón.</p>
+    <div class="mesa" id="mesa"><div class="carta" style="--f:url(img/balon-accion.jpg)"><img src="img/balon-accion.jpg" alt="Kenna trotando con su balón y la cola arriba" width="1086" height="724" loading="lazy"></div><div class="carta" style="--f:url(img/diva-chamarra.jpg)"><img src="img/diva-chamarra.jpg" alt="Kenna con lentes redondos, chamarra negra y cuello de leopardo" width="360" height="638" loading="lazy"></div><div class="carta" style="--f:url(img/hoodie-frisbee.jpg)"><img src="img/hoodie-frisbee.jpg" alt="Kenna con sudadera amarilla junto a su frisbee" width="310" height="552" loading="lazy"></div><div class="carta" style="--f:url(img/patitas-cruzadas.jpg)"><img src="img/patitas-cruzadas.jpg" alt="Kenna con las patitas cruzadas" width="768" height="1000" loading="lazy"></div><div class="carta" style="--f:url(img/lentes-patitas.jpg)"><img src="img/lentes-patitas.jpg" alt="Kenna con lentes oscuros" width="360" height="540" loading="lazy"></div><div class="carta" style="--f:url(img/balon-sonrisa.jpg)"><img src="img/balon-sonrisa.jpg" alt="Kenna sonriendo en el pasto con su balón" width="1182" height="664" loading="lazy"></div><div class="carta" style="--f:url(img/consultorio.jpg)"><img src="img/consultorio.jpg" alt="Kenna con sudadera amarilla, sonriendo en el consultorio" width="360" height="480" loading="lazy"></div><div class="carta" style="--f:url(img/mezclilla.jpg)"><img src="img/mezclilla.jpg" alt="Kenna sonriendo en el sillón con chamarra de mezclilla" width="603" height="1068" loading="lazy"></div><div class="carta" style="--f:url(img/balon-chamarra.jpg)"><img src="img/balon-chamarra.jpg" alt="Kenna con chamarra acolchada jugando con su balón" width="310" height="552" loading="lazy"></div><div class="carta" style="--f:url(img/opera.jpg)"><img src="img/opera.jpg" alt="Kenna con el hocico abierto, como cantando" width="768" height="1024" loading="lazy"></div><div class="carta" style="--f:url(img/contrapicado.jpg)"><img src="img/contrapicado.jpg" alt="Kenna caminando en el pasto, vista desde abajo" width="665" height="1182" loading="lazy"></div><div class="carta" style="--f:url(img/copiloto.jpg)"><img src="img/copiloto.jpg" alt="Kenna sonriendo dentro del coche" width="310" height="552" loading="lazy"></div><div class="carta" style="--f:url(img/cobija.jpg)"><img src="img/cobija.jpg" alt="Kenna bajo una cobija de cuadros rosas y rojos" width="360" height="630" loading="lazy"></div><div class="carta" style="--f:url(img/balon-parada.jpg)"><img src="img/balon-parada.jpg" alt="Kenna de pie junto a su balón" width="664" height="1182" loading="lazy"></div><div class="carta" style="--f:url(img/paseo-pasto.jpg)"><img src="img/paseo-pasto.jpg" alt="Kenna trotando en el pasto junto al río" width="310" height="552" loading="lazy"></div><div class="carta" style="--f:url(img/frisbee.jpg)"><img src="img/frisbee.jpg" alt="Kenna echada en el pasto junto a su frisbee" width="310" height="552" loading="lazy"></div><div class="carta" style="--f:url(img/patitas-piso.jpg)"><img src="img/patitas-piso.jpg" alt="Kenna echada en el piso con las patitas cruzadas" width="310" height="552" loading="lazy"></div><div class="carta" style="--f:url(img/lentes-portada.jpg)"><img src="img/lentes-portada.jpg" alt="Primer plano de Kenna con lentes oscuros" width="359" height="640" loading="lazy"></div><div class="carta" style="--f:url(img/balon-corriendo.jpg)"><img src="img/balon-corriendo.jpg" alt="Kenna corriendo de frente con su balón" width="359" height="640" loading="lazy"></div><div class="carta" style="--f:url(img/balon-perfil.jpg)"><img src="img/balon-perfil.jpg" alt="Kenna echada de perfil" width="640" height="359" loading="lazy"></div></div>
+    <p class="marcador" id="marcador" aria-live="polite">Foto 1 de 20</p>
+    <div class="mandos">
+      <button type="button" class="juego" id="lanza">🏈 ¡Lánzala!</button>
+      <button type="button" class="juego claro" id="zoom">Verla grande</button>
+    </div>
+  </div>
+</section>
+
+<section class="humor">
+  <div class="w">
+    <h2>¿De qué <span class="spark">humor</span> amaneció?</h2>
+    <div class="sticker"><img id="sticker" src="img/humor-feliz.png" alt="Kenna feliz"></div>
+    <p id="frase" aria-live="polite">Vio la correa. Hoy hay paseo.</p>
+    <div class="botones" id="humores"><button type="button" aria-pressed="true" data-h="feliz" data-t="Vio la correa. Hoy hay paseo.">Feliz</button>
+<button type="button" aria-pressed="false" data-h="atenta" data-t="Alguien dijo una palabra que rima con premio.">Atenta</button>
+<button type="button" aria-pressed="false" data-h="alerta" data-t="Hay algo afuera y es asunto suyo.">Alerta</button>
+<button type="button" aria-pressed="false" data-h="audifonos" data-t="No está disponible para autógrafos.">En su mundo</button>
+<button type="button" aria-pressed="false" data-h="dormida" data-t="Una diva necesita sus horas.">Dormida</button></div>
+  </div>
+</section>
+
+<section class="sesion gente">
+  <svg class="correa" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 40 C 300 130, 520 -20, 760 60 S 1180 130, 1460 40" fill="none" stroke="#5562A4" stroke-width="16" stroke-linecap="round"/><path d="M-20 40 C 300 130, 520 -20, 760 60 S 1180 130, 1460 40" fill="none" stroke="#AEB8E2" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="54" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="760" cy="60" r="15" fill="none" stroke="#D9A441" stroke-width="7"/><circle cx="1130" cy="86" r="15" fill="none" stroke="#D9A441" stroke-width="7"/></svg>
+  <div class="w">
+    <h2>Zona de <span class="spark">apapachos</span></h2>
+    <p class="intro">Acceso exclusivo: solo su gente.</p>
+    <button type="button" class="juego fiesta" data-fiesta="🤍,🫶,🐾">Mandar apapacho</button>
+    <div class="collage n2">
+      <figure class="foto"><button type="button"><img src="img/abrazo.jpg" alt="Kenna con moño rosa, abrazada y sonriendo" width="665" height="1182" loading="lazy"></button><figcaption>abrazo de fan</figcaption></figure><figure class="foto"><button type="button"><img src="img/selfie.jpg" alt="Kenna recargada en un hombro para la selfie" width="665" height="1182" loading="lazy"></button><figcaption>selfie oficial</figcaption></figure>
+      <img class="pega p-der" src="img/humor-feliz.png" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="noche">
+  <img src="img/noche.jpg" alt="Ilustración de Kenna y su humana viendo las estrellas" loading="lazy">
+  <div>
+    <h2>Vida privada</h2>
+    <p>Lejos de los reflectores: cobijita, estrellas y su persona favorita. Sin prensa.</p>
+    <span class="firma">paulette</span>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="w">
+    <h2>Vístete como <span class="spark">Kenna</span></h2>
+    <div class="acc">
+      <a class="btn" href="https://kynstudio.com.mx">Ir a KYN Studio</a>
+      <a class="btn o" href="../../index.html#contact">Contactar a su representante</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><a href="../../index.html">paulettecb.com</a></footer>
+
+<dialog id="visor" aria-label="Foto en grande">
+  <img id="grande" src="" alt="">
+  <div class="controles">
+    <button type="button" data-paso="-1" aria-label="Foto anterior">←</button>
+    <button type="button" data-cerrar>Cerrar</button>
+    <button type="button" data-paso="1" aria-label="Foto siguiente">→</button>
+  </div>
+</dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const fotos = [...document.querySelectorAll('main button img, .carta img')];
+const visor = $('#visor'), grande = $('#grande');
+let actual = 0;
+const mostrar = (i) => { actual = (i + fotos.length) % fotos.length; grande.src = fotos[actual].src; grande.alt = fotos[actual].alt; };
+fotos.forEach((img, i) => img.closest('button')?.addEventListener('click', () => { mostrar(i); visor.showModal(); }));
+const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function chispas(emojis, x, y, n = 28) {
+  if (calma) return;
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('span');
+    c.className = 'chispa'; c.setAttribute('aria-hidden', 'true');
+    c.textContent = emojis[i % emojis.length];
+    c.style.setProperty('--t', `${18 + Math.random() * 26}px`);
+    document.body.append(c);
+    const dx = (Math.random() - 0.5) * 520, sube = 120 + Math.random() * 260;
+    c.animate([
+      { transform: `translate(${x}px,${y}px) scale(.3)`, opacity: 1 },
+      { transform: `translate(${x + dx * 0.6}px,${y - sube}px) scale(1) rotate(${dx / 3}deg)`, opacity: 1, offset: 0.4 },
+      { transform: `translate(${x + dx}px,${y + 240}px) rotate(${dx}deg)`, opacity: 0 },
+    ], { duration: 1100 + Math.random() * 800, easing: 'cubic-bezier(.25,.6,.5,1)' }).onfinish = () => c.remove();
+  }
+}
+document.addEventListener('click', (e) => {
+  const f = e.target.closest('[data-fiesta]');
+  if (f) { const r = f.getBoundingClientRect(); return chispas(f.dataset.fiesta.split(','), r.x + r.width / 2, r.y); }
+  if (e.target.closest('.pega')) return chispas(['🐾', '🤍'], e.clientX, e.clientY, 14);
+  if (!e.target.closest('a,button,dialog,.carta')) chispas(['🐾'], e.clientX, e.clientY, 3);
+});
+
+const cartas = [...document.querySelectorAll('.carta')];
+let arriba = 0, ocupada = false;
+const acomodar = () => cartas.forEach((c, i) => {
+  const k = (i - arriba + cartas.length) % cartas.length;
+  c.style.zIndex = cartas.length - k;
+  c.style.setProperty('--r', `${k ? ((i * 37) % 11) - 5 : 0}deg`);
+  c.style.visibility = k < 5 ? 'visible' : 'hidden';
+  c.inert = k > 0;
+});
+function lanzar(lado = Math.random() < 0.5 ? -1 : 1) {
+  if (ocupada) return;
+  ocupada = true;
+  const c = cartas[arriba];
+  c.style.translate = `${lado * innerWidth}px -60px`; c.style.rotate = `${lado * 28}deg`; c.style.opacity = 0;
+  setTimeout(() => {
+    c.style.transition = 'none'; c.style.translate = c.style.rotate = c.style.opacity = '';
+    arriba = (arriba + 1) % cartas.length; acomodar();
+    $('#marcador').textContent = arriba ? `Foto ${arriba + 1} de ${cartas.length}` : '¡Las viste todas! Kenna pide premio 🏆';
+    if (!arriba) chispas(['🏈', '🏆', '🐾'], innerWidth / 2, innerHeight / 2);
+    requestAnimationFrame(() => { c.style.transition = ''; ocupada = false; });
+  }, calma ? 0 : 420);
+}
+const verGrande = () => { mostrar(fotos.indexOf(cartas[arriba].firstElementChild)); visor.showModal(); };
+$('#lanza').addEventListener('click', () => lanzar());
+$('#zoom').addEventListener('click', verGrande);
+let x0 = null;
+$('#mesa').addEventListener('pointerdown', (e) => { x0 = e.clientX; e.target.closest('.carta')?.setPointerCapture(e.pointerId); });
+$('#mesa').addEventListener('pointermove', (e) => { if (x0 !== null && !ocupada) cartas[arriba].style.translate = `${e.clientX - x0}px 0`; });
+$('#mesa').addEventListener('pointercancel', () => { x0 = null; cartas[arriba].style.translate = ''; });
+$('#mesa').addEventListener('pointerup', (e) => {
+  if (x0 === null) return;
+  const d = e.clientX - x0; x0 = null;
+  if (Math.abs(d) > 70 || Math.abs(d) < 6) lanzar(d < -6 ? -1 : 1);
+  else cartas[arriba].style.translate = '';
+});
+acomodar();
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const entra = new IntersectionObserver((es) => es.filter((x) => x.isIntersecting).forEach((x, i) => {
+    setTimeout(() => x.target.classList.remove('por-entrar'), i * 120);
+    entra.unobserve(x.target);
+  }), { rootMargin: '0px 0px -60px' });
+  document.querySelectorAll('.foto').forEach((f) => { if (f.getBoundingClientRect().top > innerHeight) { f.classList.add('por-entrar'); entra.observe(f); } });
+}
+visor.addEventListener('click', (e) => {
+  const paso = e.target.closest('[data-paso]');
+  if (paso) return mostrar(actual + Number(paso.dataset.paso));
+  if (e.target === visor || e.target.closest('[data-cerrar]')) visor.close();
+});
+visor.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') mostrar(actual + 1);
+  if (e.key === 'ArrowLeft') mostrar(actual - 1);
+});
+
+$('#humores').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  for (const x of e.currentTarget.children) x.setAttribute('aria-pressed', x === b);
+  const nuevo = $('#sticker').cloneNode();
+  nuevo.src = `img/humor-${b.dataset.h}.png`;
+  nuevo.alt = `Kenna ${b.textContent.toLowerCase()}`;
+  $('#sticker').replaceWith(nuevo);
+  $('#frase').textContent = b.dataset.t;
+});
+
+const video = $('video'), pausa = $('#pausa');
+video.addEventListener('play', () => (pausa.textContent = 'Pausar video'));
+video.addEventListener('pause', () => (pausa.textContent = 'Reproducir video'));
+pausa.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) pausa.textContent = 'Reproducir video';
+else new IntersectionObserver(([x]) => (x.isIntersecting ? video.play().catch(() => {}) : video.pause()), { threshold: 0.3 }).observe(video);
+</script>
+<script defer src="/visitas.js"></script>
+</body>
+</html>

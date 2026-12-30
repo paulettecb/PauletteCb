@@ -55,6 +55,17 @@
     },
     "type": "Research"
   },
+  "kenna": {
+    "title": "Kenna · Perrita famosa",
+    "description": {
+      "en": "Kenna, the face of KYN.",
+      "es": "Kenna, musa y cara de KYN.",
+      "fr": "Kenna, le visage de KYN.",
+      "pt": "Kenna, o rosto da KYN.",
+      "de": "Kenna, das Gesicht von KYN."
+    },
+    "type": "Portfolio"
+  },
   "kyn-studio": {
     "title": "KYN Studio",
     "description": {
