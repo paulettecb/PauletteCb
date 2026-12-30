@@ -259,10 +259,10 @@ html{overflow-x:clip}
 
 <section class="caja">
   <div class="w dos">
-    <div><div class="marco alta"><video src="img/caja.mp4" poster="img/caja-poster.jpg" muted loop playsinline preload="metadata" aria-label="Kenna abriendo una caja de KYN"></video><svg viewBox="0 0 4000 5000" preserveAspectRatio="none" aria-hidden="true"><use href="#kyn-marco-trazo"/></svg></div><button type="button" class="pausa" id="pausa">Pausar video</button></div>
+    <div><div class="marco alta"><img src="img/diva-chamarra.jpg" alt="Kenna con lentes redondos revisando con toda la seriedad" style="object-position:50% 30%" loading="lazy"><svg viewBox="0 0 4000 5000" preserveAspectRatio="none" aria-hidden="true"><use href="#kyn-marco-trazo"/></svg></div></div>
     <div>
       <h2>Control de calidad<span class="spark">en persona</span></h2>
-      <p class="intro">Cada caja de KYN pasa por la nariz más exigente de la casa.</p>
+      <p class="intro">Cada pieza de KYN pasa por la nariz más exigente de la casa.</p>
       <img class="trote" src="img/trote.webp" alt="Ilustración de Kenna volteando a ver" width="440" height="411" loading="lazy">
     </div>
   </div>
@@ -498,13 +498,6 @@ $('#humores').addEventListener('click', (e) => {
   $('#sticker').replaceWith(nuevo);
   $('#frase').textContent = b.dataset.t;
 });
-
-const video = $('video'), pausa = $('#pausa');
-video.addEventListener('play', () => (pausa.textContent = 'Pausar video'));
-video.addEventListener('pause', () => (pausa.textContent = 'Reproducir video'));
-pausa.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) pausa.textContent = 'Reproducir video';
-else new IntersectionObserver(([x]) => (x.isIntersecting ? video.play().catch(() => {}) : video.pause()), { threshold: 0.3 }).observe(video);
 </script>
 <script defer src="/visitas.js"></script>
 </body>
