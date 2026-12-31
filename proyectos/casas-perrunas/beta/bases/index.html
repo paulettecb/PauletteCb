@@ -1,11 +1,39 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mi manada · KYN</title><style>
-*{box-sizing:border-box}body{margin:0;background:#171b37;color:#fff;font:16px system-ui}main{margin:auto;max-width:860px;padding:18px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}a{color:#fbbcd9}small{letter-spacing:2px;font-weight:bold}h1{font-size:28px;margin:20px 0 8px;letter-spacing:-1px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:18px 0}canvas{border-radius:24px;background:#f2e8ff;width:100%;height:clamp(260px,43svh,460px);object-fit:contain}button{border:1px solid #8185a4;border-radius:15px;min-height:44px;padding:8px 12px;font:inherit;color:inherit;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#ffbada;color:#171b37;font-weight:700}div{display:flex;flex-wrap:wrap;gap:6px}h3{margin:10px 0;font-size:16px}p{color:#d6dafa;line-height:1.4;font-size:14px}img{width:100%;border-radius:16px}#next{margin-top:18px;background:#aeb9ff;color:#171b37;width:100%}@media(max-width:650px){section{display:block;margin:10px 0}button{font-size:14px;padding:7px 9px}h1{font-size:23px;margin-top:12px}canvas{height:34svh}#next{margin-top:12px}}
-</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><button id="next">Comparar con el cuerpo base</button><p>Una pose, cinco complexiones. Todos los mantos usan el mismo tono miel para comparar la textura.</p></aside></section><h3 id="all"></h3><img id="row" alt="Comparación de los cinco tamaños"></main>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mi lomito · KYN Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;background:#171b37;color:#fcf8ff;font:16px system-ui;padding:0 18px 36px}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:22px 0;letter-spacing:2px}a{color:#ffcadc;font-size:14px;letter-spacing:0}main{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}article{position:sticky;top:0;background:#171b37;padding:8px 0;z-index:1}figure{margin:0;background:#f2eaff;border-radius:28px;color:#202447;text-align:center;overflow:hidden}canvas{display:block;width:100%;height:min(52vh,465px);object-fit:contain}figcaption{font-size:15px;font-weight:700;padding:6px 0 18px}h1{font-size:29px;margin:2px 0 12px}h2{font-size:16px;margin:16px 0 9px}section{padding-bottom:14px}button{font:inherit;font-size:14px;cursor:pointer;min-height:42px;background:#242947;color:inherit;border:1px solid #575e85;border-radius:14px;padding:9px 13px}button:hover{border-color:#fff}button[aria-pressed=true],#save{color:#171b37;background:#ffc3d9;font-weight:700;border-color:transparent}.group{display:flex;gap:7px;flex-wrap:wrap}.bar{margin-top:10px}.bar button{flex:1;font-weight:700}#random{background:#b7c3ff;color:#171b37}small{display:block;color:#c7cae4;margin-top:9px}footer{border-top:1px solid #373e60;padding-top:18px;margin-top:22px}button:disabled{opacity:.5}
+@media(max-width:745px){main{display:block}header{padding:14px 0}canvas{height:clamp(165px,31svh,315px)}figcaption{padding:0 0 9px;font-size:13px}h1{font-size:22px}article{padding:4px 0 8px}button{padding:8px 11px}figure{border-radius:20px}.bar{margin-top:6px}}
+@media(max-height:520px){article{position:static}}
+</style>
+<header><b>KYN ✦ BETA 03</b><a href="../../">Volver al test</a></header>
+<main><article><figure><canvas width="600" height="600" id="dog" aria-label="Vista previa de tu perro"></canvas><figcaption aria-live="polite" id="caption">Preparando a Kenna…</figcaption></figure><div class="bar"><button id="random">✦ Sorpréndeme</button><button id="save" disabled>Guardar PNG ↓</button></div></article>
+<section><div class="bar"><h1>Arma tu lomito</h1><button id="reset">Ver a Kenna</button></div><div id="panel"></div>
+<small>Las combinaciones de pelaje están en prueba. Kenna tiene las orejas integradas. Al cambiarlas se usa la base de border collie.</small></section></main>
+<footer><a href="anterior.html">Comparar mantos · Beta 02</a><span>KYN Studio</span></footer>
 <script>
-const $=k=>document.getElementById(k),a=['Mini','Pequeño','Mediano','Grande','Gigante'],b=['Pelón','Lacio','Ondulado','Chino','Duro'],ctx=$('view').getContext('2d'),imgs=b.map((_,i)=>{let im=new Image();im.onload=()=>paint();im.src=i+'.webp';return im});let s=2,t=0,last=2;
-function paint(){let im=imgs[t];$('name').textContent=a[s]+' · '+b[t];$('all').textContent=b[t]+' en los cinco cuerpos';$('next').textContent=t?'Ver sin pelo':'Probar pelo '+b[last].toLowerCase();$('view').setAttribute('aria-label',$('name').textContent);if($('row').src!==im.src)$('row').src=im.src;
-for(let [k,v] of [['size',s],['coat',t]])Array.from($(k).children).forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
-ctx.clearRect(0,0,510,630);if(!im.naturalWidth)return;
-let x=[178,474,800,1171,1555][s],w=[256,302,320,340,420][s];ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);ctx.drawImage(im,x-w/2,0,w,600,255-w/2,15,w,600)}
-for(const [k,v] of [['size',a],['coat',b]])v.forEach((n,i)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=i;else{t=i;if(t)last=t}paint()};$(k).append(x)});$('next').onclick=()=>{t=t?0:last;paint()};paint()
+const $=id=>document.getElementById(id),cv=$('dog'),ctx=cv.getContext('2d'),tmp=document.createElement('canvas');tmp.width=tmp.height=600
+const c=tmp.getContext('2d',{willReadFrequently:true}),sizes=['Mini','Pequeño','Mediano','Grande','Gigante'],coats=['Corto liso','Medio lacio','Largo lacio','Medio chino','Largo ondulado','Largo chino','Esponjado','Kenna','Border collie','Merle','Merle esponjado','Puntos fuego','Atigrado','Máscara oscura','Pecas','Chato','Barbudo'],ears=['En punta','Punta doblada','Labrador','Cocker','Galgo','Bulldog francés'],tails=['Con flecos','Delgada','Muñón','Rizada','Enroscada','Husky'],houses=['Sin capa','Gryffindor','Hufflepuff','Ravenclaw','Slytherin']
+let state=[2,7,0,0,0],version=0,im,loaded=-1
+const groups=[['Tamaño del cuerpo',sizes,0],['Largo y textura',coats.slice(0,7),1],['Patrones y caras',coats.slice(7),1,7],['Orejas',ears,2],['Cola',tails,3],['Casa',houses,4]]
+for(const [title,options,k,start=0] of groups){
+let g=document.createElement('div');g.className='group';$('panel').insertAdjacentHTML('beforeend','<h2>'+title+'</h2>');$('panel').append(g)
+options.forEach((label,i)=>{let b=document.createElement('button'),v=start+i;b.textContent=label;b.dataset.k=k;b.dataset.v=v;b.onclick=()=>{if(k===2&&state[1]===7)state[1]=8;if(k===1&&v===7)state[2]=0;state[k]=v;paint()};g.append(b)})}
+function layer(n,color){
+c.clearRect(0,0,600,600);c.drawImage(im,n%6*600,Math.floor(n/6)*600,600,600,0,0,600,600)
+if(color){let p=c.getImageData(0,0,600,600),d=p.data
+for(let j=0;j<d.length;j+=4){if(!d[j+3])continue
+let r=d[j],g=d[j+1],b=d[j+2],t=(.35*r+.65*g)/202
+let pink=n<23&&g>115&&r-g>30&&b>g-20&&[16,-16,9600,-9600].every(o=>d[j+o+3])
+if(!pink)for(let z=0;z<3;z++)d[j+z]=color[z]*t*t+Math.max(0,t-1)*80}
+c.putImageData(p,0,0)}ctx.drawImage(tmp,0,0)}
+async function paint(){
+const [s,b,e,t,h]=state,v=++version
+document.querySelectorAll('[data-k]').forEach(btn=>btn.setAttribute('aria-pressed',state[btn.dataset.k]==btn.dataset.v))
+$('save').disabled=true
+if(s!==loaded){$('caption').textContent='Cargando…';let a=new Image();a.src='kyn3-'+s+'.webp';try{await a.decode()}catch{if(v===version)$('caption').textContent='No se pudo cargar. Toca el tamaño para reintentar.';return}if(v!==version)return;im=a;loaded=s}
+let black=[24,22,30],color=({7:black,8:black,9:[94,98,116],10:[82,87,108],11:black,12:[100,56,32],13:[52,32,24],14:black})[b]
+ctx.clearRect(0,0,600,600);layer(23+t,color);layer(b);if(b!==7&&e!==3)layer(17+e,color);if(h)layer(28+h);if(e===3&&b!==7)layer(20,color)
+$('caption').textContent=[sizes[s],coats[b],h?houses[h]:''].filter(Boolean).join(' · ');$('save').disabled=false}
+$('save').onclick=()=>{let a=document.createElement('a');a.download='KYN-'+coats[state[1]]+'.png';a.href=cv.toDataURL();a.click()}
+$('reset').onclick=()=>{state=[2,7,0,0,0];paint()}
+$('random').onclick=()=>{state=[5,17,6,6,5].map(n=>Math.floor(Math.random()*n));if(state[1]===7)state[2]=0;paint()};paint()
 </script></html>
