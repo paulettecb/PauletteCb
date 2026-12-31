@@ -1,81 +1,11 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mi manada · KYN</title><style>
 *{box-sizing:border-box}body{margin:0;background:#171b37;color:#fff;font:16px system-ui}main{margin:auto;max-width:860px;padding:18px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}a{color:#fbbcd9}small{letter-spacing:2px;font-weight:bold}h1{font-size:28px;margin:20px 0 8px;letter-spacing:-1px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:18px 0}canvas{border-radius:24px;background:#f2e8ff;width:100%;height:clamp(260px,43svh,460px);object-fit:contain}button{border:1px solid #8185a4;border-radius:15px;min-height:44px;padding:8px 12px;font:inherit;color:inherit;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#ffbada;color:#171b37;font-weight:700}div{display:flex;flex-wrap:wrap;gap:6px}h3{margin:10px 0;font-size:16px}p{color:#d6dafa;line-height:1.4;font-size:14px}img{width:100%;border-radius:16px}#next{margin-top:18px;background:#aeb9ff;color:#171b37;width:100%}@media(max-width:650px){section{display:block;margin:10px 0}button{font-size:14px;padding:7px 9px}h1{font-size:23px;margin-top:12px}canvas{height:34svh}#next{margin-top:12px}}
-#row{height:auto;display:block}#ears button{display:flex;align-items:center;gap:5px;padding:4px 8px}#ears canvas{height:39px;width:39px;border-radius:11px}#view{position:sticky;top:4px;z-index:1}aside{min-width:0}main{padding-bottom:40px}button:focus-visible{outline:3px solid white}</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><h3 id="earTitle"></h3><div id="ears"></div><p id="note"></p><button id="next">Comparar con el cuerpo base</button></aside></section><h3 id="all"></h3><canvas id="row" width="2420" height="744"></canvas></main>
-
+</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><button id="next">Comparar con el cuerpo base</button><p>Una pose, cinco complexiones. Todos los mantos usan el mismo tono miel para comparar la textura.</p></aside></section><h3 id="all"></h3><img id="row" alt="Comparación de los cinco tamaños"></main>
 <script>
-const $=id=>document.getElementById(id)
-const sizes=['Mini','Pequeño','Mediano','Grande','Gigante']
-const coats=['Pelón','Corto liso','Medio lacio','Largo lacio','Ondulado','Chino','Duro']
-const sources=[0,'corto','medio','largo',2,'chino',4]
-const ears=['En punta','Punta doblada','Labrador','Cocker','Galgo','Bulldog francés']
-const offsets=[280,240,144,64,16],positions=[-92,318,785,1280,1824]
-let size=2,coat=2,ear=0,last=2,active=null,revision=0
-function controls(id,items,value,onSelect){
- $(id).replaceChildren()
- items.forEach((name,i)=>{
-  const button=document.createElement('button')
-  button.textContent=name
-  button.setAttribute('aria-pressed',i===value)
-  button.onclick=()=>onSelect(i)
-  $(id).append(button)
- })
-}
-function dog(ctx,im,i,e,x,y){
- ctx.drawImage(im,576*i,0,576,744,x,y,576,744)
- ctx.drawImage(im,576*i,744+480*e,576,480,x,y+offsets[i]-16,576,480)
-}
-function selectCoat(i){coat=i;if(i)last=i;paint()}
-async function paint(){
- const rev=++revision,src=sources[coat],modular=typeof src==='string',file=modular?src+'-v4.webp':src+'.webp'
- const title=sizes[size]+' · '+coats[coat]
- $('name').textContent=title
- $('all').textContent=coats[coat]+' en los cinco cuerpos'
- $('next').textContent=coat?'Ver sin pelo':'Volver a '+coats[last].toLowerCase()
- for(const [id,k] of [['size',size],['coat',coat]])Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',k===i))
- $('earTitle').hidden=!modular
- $('earTitle').textContent='3. Orejas · '+coats[coat].toLowerCase()
- const view=$('view'),row=$('row'),ctx=view.getContext('2d'),all=row.getContext('2d')
- if(active?.file!==file){
-  $('ears').replaceChildren()
-  $('note').textContent='Cargando…'
-  ctx.clearRect(0,0,view.width,view.height)
-  all.clearRect(0,0,row.width,row.height)
-  const im=new Image()
-  im.src=file
-  try{await im.decode()}catch{if(rev===revision)$('note').textContent='Toca el pelaje para volver a cargarlo.';return}
-  if(rev!==revision)return
-  active={file,im}
- }
- const im=active.im
- view.width=modular?600:510
- view.height=modular?744:630
- row.width=modular?2420:im.naturalWidth
- row.height=modular?744:im.naturalHeight
- view.setAttribute('aria-label',title+(modular?' · '+ears[ear]:''))
- row.setAttribute('aria-label',$('all').textContent)
- if(modular){
-  dog(ctx,im,size,ear,[68,51,48,34,12][size],0)
-  positions.forEach((x,i)=>dog(all,im,i,ear,x,0))
-  if(!$('ears').children.length)controls('ears',ears,ear,i=>{ear=i;paint()})
-  Array.from($('ears').children).forEach((button,i)=>{
-   button.setAttribute('aria-pressed',ear===i)
-   const icon=button.querySelector('canvas')||document.createElement('canvas')
-   icon.width=icon.height=110
-   icon.setAttribute('aria-hidden','true')
-   icon.getContext('2d').drawImage(im,576*2+96,744+i*480,338,338,0,0,110,110)
-   button.prepend(icon)
-  })
-  $('note').textContent='Al cambiar de pelaje, la cabeza se adapta y conserva la forma de las orejas.'
- }else{
-  $('ears').replaceChildren()
-  $('note').textContent='Esta base tiene orejas fijas.'
-  const x=[178,474,800,1171,1555][size],w=[256,302,320,340,420][size]
-  ctx.drawImage(im,x-w/2,0,w,600,255-w/2,15,w,600)
-  all.drawImage(im,0,0)
- }
-}
-controls('size',sizes,size,i=>{size=i;paint()})
-controls('coat',coats,coat,selectCoat)
-$('next').onclick=()=>selectCoat(coat?0:last)
-paint()
+const $=k=>document.getElementById(k),a=['Mini','Pequeño','Mediano','Grande','Gigante'],b=['Pelón','Lacio','Ondulado','Chino','Duro'],ctx=$('view').getContext('2d'),imgs=b.map((_,i)=>{let im=new Image();im.onload=()=>paint();im.src=i+'.webp';return im});let s=2,t=0,last=2;
+function paint(){let im=imgs[t];$('name').textContent=a[s]+' · '+b[t];$('all').textContent=b[t]+' en los cinco cuerpos';$('next').textContent=t?'Ver sin pelo':'Probar pelo '+b[last].toLowerCase();$('view').setAttribute('aria-label',$('name').textContent);if($('row').src!==im.src)$('row').src=im.src;
+for(let [k,v] of [['size',s],['coat',t]])Array.from($(k).children).forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
+ctx.clearRect(0,0,510,630);if(!im.naturalWidth)return;
+let x=[178,474,800,1171,1555][s],w=[256,302,320,340,420][s];ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);ctx.drawImage(im,x-w/2,0,w,600,255-w/2,15,w,600)}
+for(const [k,v] of [['size',a],['coat',b]])v.forEach((n,i)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=i;else{t=i;if(t)last=t}paint()};$(k).append(x)});$('next').onclick=()=>{t=t?0:last;paint()};paint()
 </script></html>
