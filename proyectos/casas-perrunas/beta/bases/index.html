@@ -1,11 +1,116 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mi manada · KYN</title><style>
-*{box-sizing:border-box}body{margin:0;background:#171b37;color:#fff;font:16px system-ui}main{margin:auto;max-width:860px;padding:18px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}a{color:#fbbcd9}small{letter-spacing:2px;font-weight:bold}h1{font-size:28px;margin:20px 0 8px;letter-spacing:-1px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:18px 0}canvas{border-radius:24px;background:#f2e8ff;width:100%;height:clamp(260px,43svh,460px);object-fit:contain}button{border:1px solid #8185a4;border-radius:15px;min-height:44px;padding:8px 12px;font:inherit;color:inherit;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#ffbada;color:#171b37;font-weight:700}div{display:flex;flex-wrap:wrap;gap:6px}h3{margin:10px 0;font-size:16px}p{color:#d6dafa;line-height:1.4;font-size:14px}img{width:100%;border-radius:16px}#next{margin-top:18px;background:#aeb9ff;color:#171b37;width:100%}@media(max-width:650px){section{display:block;margin:10px 0}button{font-size:14px;padding:7px 9px}h1{font-size:23px;margin-top:12px}canvas{height:34svh}#next{margin-top:12px}}
-</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><button id="next">Comparar con el cuerpo base</button><p>Una pose, cinco complexiones. Todos los mantos usan el mismo tono miel para comparar la textura.</p></aside></section><h3 id="all"></h3><img id="row" alt="Comparación de los cinco tamaños"></main>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Construye a tu lomito · Beta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Grenze+Gotisch:wght@800&display=swap">
+<style>
+:root{--noche:#0c3537;--hondo:#072628;--luna:#f3f8f7;--rosa:#ff8db4;--tinta:#0a2324}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--noche);color:var(--luna);font:17px/1.5 Figtree,system-ui,sans-serif;color-scheme:dark}
+main{max-width:1080px;margin:auto;padding:18px 18px 48px}
+h1{font:800 clamp(36px,8vw,60px)/1.02 "Grenze Gotisch",Georgia,serif;margin:10px 0 14px}
+a{color:var(--rosa)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.vista{position:sticky;top:0;z-index:2;background:var(--noche);padding:8px 0 10px}
+canvas{display:block;width:100%;height:46svh;object-fit:contain;border-radius:28px;background:#f0e7fd;transition:background .4s}
+.acciones{display:flex;gap:8px;margin-top:10px}
+.acciones button{flex:1;min-height:50px;border-radius:14px;border:2px solid currentColor;background:none;font-weight:600;padding:8px 10px}
+.acciones .go{background:var(--rosa);color:var(--tinta);border-color:var(--rosa);font-weight:800}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:800;padding:0;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{min-height:46px;padding:8px 15px;border-radius:14px;border:2px solid #2f6063;background:var(--hondo);display:flex;align-items:center;gap:8px}
+.ops button[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa);color:var(--tinta);font-weight:600}
+.ops i{width:20px;height:20px;border-radius:50%;border:2px solid #ffffff80;flex:none}
+#nombre{width:100%;min-height:52px;border-radius:14px;border:2px solid #2f6063;background:var(--hondo);padding:10px 16px}
+#aviso{min-height:1.5em;margin:6px 0 0;font-size:15px}
+@media(min-width:760px){.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}canvas{height:66vh}.vista{top:10px}fieldset:first-of-type{margin-top:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<a href="../../">Ir al test</a>
+<h1>Construye a tu lomito</h1>
+<div class="duo">
+<div class="vista"><canvas id="v" width="1080" height="1080" role="img"></canvas>
+<div class="acciones"><button class="go" id="azar">Sorpréndeme</button><button id="guarda">Guardar imagen</button></div><p id="aviso" role="status"></p></div>
+<form id="f" onsubmit="return false"></form>
+</div>
+</main>
 <script>
-const $=k=>document.getElementById(k),a=['Mini','Pequeño','Mediano','Grande','Gigante'],b=['Pelón','Lacio','Ondulado','Chino','Duro'],ctx=$('view').getContext('2d'),imgs=b.map((_,i)=>{let im=new Image();im.onload=()=>paint();im.src=i+'.webp';return im});let s=2,t=0,last=2;
-function paint(){let im=imgs[t];$('name').textContent=a[s]+' · '+b[t];$('all').textContent=b[t]+' en los cinco cuerpos';$('next').textContent=t?'Ver sin pelo':'Probar pelo '+b[last].toLowerCase();$('view').setAttribute('aria-label',$('name').textContent);if($('row').src!==im.src)$('row').src=im.src;
-for(let [k,v] of [['size',s],['coat',t]])Array.from($(k).children).forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
-ctx.clearRect(0,0,510,630);if(!im.naturalWidth)return;
-let x=[178,474,800,1171,1555][s],w=[256,302,320,340,420][s];ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);ctx.drawImage(im,x-w/2,0,w,600,255-w/2,15,w,600)}
-for(const [k,v] of [['size',a],['coat',b]])v.forEach((n,i)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=i;else{t=i;if(t)last=t}paint()};$(k).append(x)});$('next').onclick=()=>{t=t?0:last;paint()};paint()
-</script></html>
+const $=i=>document.getElementById(i),W=768,N=1080;
+// Piezas en p/ (768 px, ya alineadas): c=cuerpo, o=orejas, q=cola, f=patrón, k=capa.
+// Cuerpo, orejas y cola traen 3 paneles: color | qué es pelo | luz y textura.
+const COL={miel:[233,184,118],crema:[243,224,192],blanco:[246,241,234],canela:[205,142,82],cobrizo:[178,88,44],chocolate:[104,66,46],gris:[142,143,152],azul:[98,106,126],negro:[46,43,49]};
+// p: qué parte del patrón cambia de color · o/c: color de orejas y cola cuando no se elige otro
+const PAT={border:{o:[44,41,47],c:[44,41,47],p:l=>(.5-l)/.2,b:.16},merle:{o:[104,108,122],c:[104,108,122],p:l=>(.84-l)/.14,b:.55},fuego:{o:[44,39,42],c:[44,39,42],p:l=>(.42-l)/.16,b:.16},mascara:{o:[82,60,46],c:[214,158,86],p:l=>(l-.3)/.15,b:.66},pecas:{o:[44,41,47],c:[240,235,228],p:l=>(.5-l)/.2,b:.16},atigrado:{o:[124,78,48],c:[124,78,48],p:l=>(.7-l)/.14,b:.4}};
+const CAB=[[326.5,430,129],[327,335,150],[327,236,154],[328,149,168],[324.5,94,203]]; // centro, coronilla y ancho de la cabeza por tamaño
+const OJO={cafe:null,azul:[96,176,232],verde:[128,172,92],ambar:[236,170,48]};
+const FONDO={'':'#f0e7fd',gryffindor:'#a8291d',hufflepuff:'#f2c42e',ravenclaw:'#1d4aa5',slytherin:'#15603b'};
+const OPS=[
+['raza','Empieza con una raza',[['border','Border collie'],['aussie','Pastor australiano'],['malinois','Malinois'],['golden','Golden'],['pomerania','Pomerania'],['poodle','Poodle'],['cocker','Cocker'],['rott','Rottweiler'],['dalmata','Dálmata'],['frances','Bulldog francés'],['schnauzer','Schnauzer'],['boxer','Bóxer']]],
+['t','Tamaño',[[0,'Mini'],[1,'Pequeño'],[2,'Mediano'],[3,'Grande'],[4,'Gigante']]],
+['pelo','Pelo',[['miel','Corto'],['esponjado','Esponjado'],['chino','Chino'],['ondulado','Largo ondulado'],['rizado','Largo rizado'],['barba','Con barba'],['chato','Corto y chato']]],
+['mancha','Manchas',[['','Liso'],['border','Border collie'],['merle','Merle'],['fuego','Puntos fuego'],['mascara','Máscara oscura'],['pecas','Dálmata'],['atigrado','Atigrado']]],
+['color','Color',[['','Original'],['miel','Miel'],['crema','Crema'],['blanco','Blanco'],['canela','Canela'],['cobrizo','Cobrizo'],['chocolate','Chocolate'],['gris','Gris'],['azul','Azul'],['negro','Negro']]],
+['oreja','Orejas',[['punta','Paradas'],['doblada','Punta doblada'],['lab','Caídas'],['cocker','Largas'],['galgo','Hacia atrás'],['frances','De murciélago']]],
+['cola','Cola',[['punta','Con flecos'],['doblada','Delgada'],['frances','Esponjada'],['cocker','Con rizos'],['galgo','Enroscada'],['lab','Cortita']]],
+['ojos','Ojos',[['cafe','Café'],['ambar','Ámbar'],['azul','Azules'],['verde','Verdes'],['uno','Uno y uno']]],
+['casa','Capa',[['','Sin capa'],['gryffindor','Gryffindor'],['hufflepuff','Hufflepuff'],['ravenclaw','Ravenclaw'],['slytherin','Slytherin']]]];
+const R=(t,pelo,mancha,color,oreja,cola,ojos='cafe')=>({t,pelo,mancha,color,oreja,cola,ojos});
+const RAZA={border:R(2,'ondulado','border','','punta','punta'),aussie:R(2,'ondulado','merle','','doblada','punta','uno'),malinois:R(3,'miel','mascara','','punta','punta'),golden:R(3,'ondulado','','miel','lab','punta'),pomerania:R(0,'esponjado','','canela','punta','frances'),poodle:R(2,'chino','','blanco','cocker','cocker'),cocker:R(1,'ondulado','','canela','cocker','cocker'),rott:R(4,'miel','fuego','','lab','lab'),dalmata:R(3,'miel','pecas','','lab','doblada'),frances:R(1,'chato','border','','frances','lab'),schnauzer:R(1,'barba','','gris','doblada','lab'),boxer:R(3,'chato','atigrado','','lab','lab')};
+let S={...RAZA.border,casa:'',nombre:'',raza:'border'};
+try{const g=JSON.parse(localStorage.getItem('lomito-beta')||'{}');for(const[k,,o]of OPS)if(o.some(x=>x[0]===g[k]))S[k]=g[k];if('raza'in g)S.raza=RAZA[g.raza]?g.raza:'';if(typeof g.nombre=='string')S.nombre=g.nombre.slice(0,24)}catch{}
+
+const f=$('f');
+for(const[k,t,o]of OPS){const s=document.createElement('fieldset');s.innerHTML=`<legend>${t}</legend><div class="ops"></div>`;for(const[v,n]of o){const b=document.createElement('button');b.type='button';b.dataset.v=v;if(k=='color'&&v)b.innerHTML=`<i style="background:rgb(${COL[v]})"></i>`;b.append(n);b.onclick=()=>pon(k,v);s.lastChild.append(b)}s.dataset.k=k;f.append(s)}
+f.insertAdjacentHTML('beforeend','<fieldset><legend><label for="nombre">¿Cómo se llama?</label></legend><input id="nombre" maxlength="24" autocomplete="off" placeholder="Sale en la imagen que guardes"></fieldset>');
+$('nombre').value=S.nombre;$('nombre').oninput=e=>{S.nombre=e.target.value;guardaS()};
+const guardaS=()=>{try{localStorage.setItem('lomito-beta',JSON.stringify(S))}catch{}};
+function pon(k,v){if(k=='raza')S={...S,...RAZA[v],raza:v};else{S[k]=v;if(k!='casa'&&k!='ojos')S.raza='';if(k=='mancha')S.color=''}pinta()}
+
+const cache=new Map();
+function img(n){if(!cache.has(n))cache.set(n,new Promise((si,no)=>{const i=new Image;i.onload=()=>si(i);i.onerror=()=>{cache.delete(n);no(n)};i.src=`p/${n}.webp`}));return cache.get(n)}
+const lienzo=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function px(i,w,h){const c=lienzo(w,h),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(i,0,0,w,h);return x.getImageData(0,0,w,h).data}
+const lum=(r,g,b)=>(.3*r+.59*g+.11*b)/255,u=x=>x<0?0:x>1?1:x;
+// tiñe una pieza: campo = color por pixel (función) → conserva ojos, nariz, lengua y el rosa de las orejas
+function tine(i,campo,ojos){const d=px(i,W*3,W),c=lienzo(W),x=c.getContext('2d'),o=x.createImageData(W,W),q=o.data,C=[0,0,0];
+ for(let y=0;y<W;y++)for(let z=0;z<W;z++){const s=(y*W*3+z)*4,a=d[s+3];if(!a)continue;const p=(y*W+z)*4,m=d[s+W*4]/255,k=d[s+W*8]/127;let r=d[s],g=d[s+1],b=d[s+2];
+  if(ojos&&m<.9){const e=ojos(z,y);if(e){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),w=u(((mx-mn)/(mx||1)-.6)/.15)*u((mx-60)/40)*u((r-b-40)/40);if(w){const l=mx/200;r+=(e[0]*l-r)*w;g+=(e[1]*l-g)*w;b+=(e[2]*l-b)*w}}}
+  if(m){campo(z,y,C);const claro=lum(...C),e=claro>.85?Math.pow(Math.min(k,1.05),.9):Math.pow(k,1.3),br=k>1?(k-1)*30:0;r+=(C[0]*e+br-r)*m;g+=(C[1]*e+br-g)*m;b+=(C[2]*e+br-b)*m}
+  q[p]=r;q[p+1]=g;q[p+2]=b;q[p+3]=a}
+ x.putImageData(o,0,0);return c}
+const liso=c=>(x,y,C)=>{C[0]=c[0];C[1]=c[1];C[2]=c[2]};
+async function arma(S){const{t}=S,P=PAT[S.mancha],c=COL[S.color],n=[`q-${S.cola}-${t}`,`c-${S.pelo}-${t}`,`o-${S.oreja}-${t}`,P&&`f-${S.mancha}-${t}`,S.casa&&`k-${S.casa}-${t}`];
+ const[qi,ci,oi,fi,ki]=await Promise.all(n.map(x=>x&&img(x)));let campo=liso(c||COL.miel);
+ if(P){const F=px(fi,W,W);campo=(x,y,C)=>{const s=(y*W+x)*4;C[0]=F[s];C[1]=F[s+1];C[2]=F[s+2];if(c){const l=lum(C[0],C[1],C[2]),w=u(P.p(l)),k=P.b<.2?.75+.25*Math.min(l/P.b,2):Math.min(l/P.b,1.5);if(w)for(let i=0;i<3;i++)C[i]+=(c[i]*k-C[i])*w}}}
+ const[cx,cy,cw]=CAB[t],uno=S.ojos=='uno',e1=OJO[uno?'azul':S.ojos],e2=uno?null:e1;
+ const ojos=(e1||e2)&&((x,y)=>{const a=(x-cx)/cw,b=(y-cy)/cw;return ((a+.13)/.15)**2+((b-.5)/.17)**2<1?e1:((a-.265)/.15)**2+((b-.445)/.17)**2<1?e2:null});
+ const col=c||(P?P.o:COL.miel),cc=S.mancha=='pecas'?P.c:c||(P?P.c:COL.miel);let campoCola=liso(cc);
+ if(S.mancha=='border'&&S.cola!='lab'&&S.cola!='galgo'){const a=px(qi,W*3,W);let y0=W,y1=0;for(let y=0;y<W;y+=2)for(let x=0;x<W;x+=2)if(a[(y*W*3+x)*4+3]>120){y0=Math.min(y0,y);y1=y;break}const cor=y0+(y1-y0)*.27,b=COL.blanco;campoCola=(x,y,C)=>{const w=u((cor-y+Math.sin(x*.5)*5+Math.sin(x*.19)*5)/14+.5);for(let i=0;i<3;i++)C[i]=cc[i]+(b[i]-cc[i])*w}}
+ const capas=[tine(qi,campoCola),tine(ci,campo,ojos)],o=tine(oi,liso(S.mancha=='mascara'?P.o:col));
+ if(S.oreja=='cocker')capas.push(ki,o);else capas.push(o,ki);
+ const r=lienzo(W),x=r.getContext('2d');for(const i of capas)if(i)x.drawImage(i,0,0);return r}
+const ZOOM=[1.62,1.36,1.18,1.06,1];
+function dibuja(x,p,S,al){const z=N/W*ZOOM[S.t]*al,l=W*z;x.imageSmoothingQuality='high';x.save();x.translate(N/2,N*al+(al<1?18:-24));x.save();x.translate(-24*z,-6);x.scale(1,.1);const R=CAB[S.t][2]*z*1.25,s=x.createRadialGradient(0,0,R*.4,0,0,R);s.addColorStop(0,'#0005');s.addColorStop(1,'#0000');x.fillStyle=s;x.fillRect(-R,-R,2*R,2*R);x.restore();x.drawImage(p,-350*z,-738*z,l,l);x.restore()}
+let turno=0;
+async function pinta(){const mio=++turno;for(const s of f.querySelectorAll('[data-k]'))for(const b of s.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===String(S[s.dataset.k]));guardaS();
+ try{const p=await arma({...S});if(mio!=turno)return;const v=$('v'),x=v.getContext('2d');x.clearRect(0,0,N,N);dibuja(x,p,S,1);v.style.background=FONDO[S.casa];v.setAttribute('aria-label','Tu lomito: '+OPS.slice(1).map(([k,,o])=>o.find(q=>q[0]===S[k])?.[1]).filter(Boolean).join(', '));v.dataset.listo=mio;$('aviso').textContent=''}catch(e){if(mio==turno)$('aviso').textContent='No cargó una pieza. Revisa tu internet y toca la opción otra vez.'}}
+$('azar').onclick=()=>{for(const[k,,o]of OPS)if(k!='raza')S[k]=o[Math.random()*o.length|0][0];if(Math.random()<.5&&S.mancha)S.color='';S.raza='';pinta()};
+$('guarda').onclick=async()=>{const b=$('guarda');b.disabled=true;try{const p=await arma({...S}),c=lienzo(N),x=c.getContext('2d'),n=S.nombre.trim();x.fillStyle=FONDO[S.casa];x.fillRect(0,0,N,N);dibuja(x,p,S,n?.86:1);
+ if(n){await document.fonts.load('800 90px "Grenze Gotisch"').catch(()=>{});x.fillStyle=S.casa&&S.casa!='hufflepuff'?'#f3f8f7':'#0a2324';x.textAlign='center';let z=96;do x.font=`800 ${z}px "Grenze Gotisch",serif`;while(x.measureText(n).width>N-120&&(z-=6)>30);x.fillText(n,N/2,N-32)}
+ const g=await new Promise(r=>c.toBlob(r,'image/png')),a=new File([g],(n||'mi-lomito').replace(/[^\p{L}\p{N}]+/gu,'-')+'.png',{type:'image/png'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[a]}))await navigator.share({files:[a]});else{const l=document.createElement('a');l.href=URL.createObjectURL(g);l.download=a.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9e3)}}
+ catch(e){if(e?.name!='AbortError')$('aviso').textContent='No se pudo guardar. Inténtalo otra vez.'}b.disabled=false};
+pinta();
+</script>
+</body>
+</html>
