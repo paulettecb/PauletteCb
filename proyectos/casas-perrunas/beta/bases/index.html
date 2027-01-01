@@ -1,13 +1,13 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mi manada · KYN</title><style>
 *{box-sizing:border-box}body{margin:0;background:#171b37;color:#fff;font:16px system-ui}main{margin:auto;max-width:860px;padding:18px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}a{color:#fbbcd9}small{letter-spacing:2px;font-weight:bold}h1{font-size:28px;margin:20px 0 8px;letter-spacing:-1px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:18px 0}canvas{border-radius:24px;background:#f2e8ff;width:100%;height:clamp(260px,43svh,460px);object-fit:contain}button{border:1px solid #8185a4;border-radius:15px;min-height:44px;padding:8px 12px;font:inherit;color:inherit;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#ffbada;color:#171b37;font-weight:700}div{display:flex;flex-wrap:wrap;gap:6px}h3{margin:10px 0;font-size:16px}p{color:#d6dafa;line-height:1.4;font-size:14px}img{width:100%;border-radius:16px}#next{margin-top:18px;background:#aeb9ff;color:#171b37;width:100%}@media(max-width:650px){section{display:block;margin:10px 0}button{font-size:14px;padding:7px 9px}h1{font-size:23px;margin-top:12px}canvas{height:34svh}#next{margin-top:12px}}
-:is(#colors,#spots,#thirds){gap:5px}:is(#colors,#spots,#thirds) button{border-radius:50%;width:36px;min-height:36px;padding:0;border:2px solid #ffffff55}:is(#colors,#spots,#thirds) button[aria-pressed=true]{outline:2px solid #ffbada;outline-offset:1px}:is(#colors,#spots,#thirds) button:focus-visible{outline:3px solid white}#personal{align-items:center;margin-top:9px}#custom{width:44px;height:40px;background:none;border:0;padding:1px;cursor:pointer}#tone{color:#ffbfdf}#pal{margin-top:16px}#pal[hidden]{display:none}@media(max-width:650px){:is(#colors,#spots,#thirds){display:grid;grid-template-columns:repeat(6,1fr)}:is(#colors,#spots,#thirds) button{width:40px;min-height:40px}}#accentBox{align-items:center;gap:9px;margin-top:8px}#accent,#third{width:44px;height:40px;padding:1px;background:none;border:0}#patterns button:disabled{opacity:.55;cursor:default}@media(min-width:651px){#view{position:sticky;top:20px;align-self:start}}@media(max-width:650px){#view{position:sticky;top:0;z-index:2;height:30svh}}@media(max-height:460px){#view{position:static}}</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><section id="variants" style="display:block;margin:0"><h3>3. Elige las orejas</h3><div id="ears"></div></section><article id="pal"><h3>4. Color base · <span id="tone"></span></h3><div id="colors"></div><div id="personal"><input id="custom" type="color" value="#8877cc" aria-label="Elige otro color"><button id="useCustom">Personalizado</button></div><h3>5. Patrón</h3><div id="patterns"></div><article id="accentBox"><h3>6. Color de las manchas · <span id="spotName" style="color:#ffbfdf"></span></h3><div id="spots"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="accent">Personalizar manchas</label></article><article id="thirdBox"><h3>7. Cejas, mejillas y patas · <span id="thirdName" style="color:#ffbfdf"></span></h3><div id="thirds"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="third">Personalizar tercer color</label></article></article><button id="next">Comparar con el cuerpo base</button></aside></section><h3 id="all"></h3><canvas id="row" width="1800" height="600" style="height:auto" aria-label="Comparación de los cinco tamaños"></canvas></main>
+:is(#colors,#spots,#thirds){gap:5px}:is(#colors,#spots,#thirds) button{border-radius:50%;width:36px;min-height:36px;padding:0;border:2px solid #ffffff55}:is(#colors,#spots,#thirds) button[aria-pressed=true]{outline:2px solid #ffbada;outline-offset:1px}:is(#colors,#spots,#thirds) button:focus-visible{outline:3px solid white}#personal{align-items:center;margin-top:9px}#custom{width:44px;height:40px;background:none;border:0;padding:1px;cursor:pointer}#tone{color:#ffbfdf}#pal{margin-top:16px}#pal[hidden]{display:none}@media(max-width:650px){:is(#colors,#spots,#thirds){display:grid;grid-template-columns:repeat(6,1fr)}:is(#colors,#spots,#thirds) button{width:40px;min-height:40px}}#accentBox{align-items:center;gap:9px;margin-top:8px}#accent,#third{width:44px;height:40px;padding:1px;background:none;border:0}#patterns button:disabled{opacity:.55;cursor:default}@media(min-width:651px){#view{position:sticky;top:20px;align-self:start}}@media(max-width:650px){#view{position:sticky;top:0;z-index:2;height:30svh}}@media(max-height:460px){#view{position:static}}#shuffle{width:100%;margin-top:12px;background:#aeb9ff;color:#171b37;font-weight:700}</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><section id="variants" style="display:block;margin:0"><h3>3. Elige las orejas</h3><div id="ears"></div></section><article id="pal"><h3>4. Color base · <span id="tone"></span></h3><div id="colors"></div><div id="personal"><input id="custom" type="color" value="#8877cc" aria-label="Elige otro color"><button id="useCustom">Personalizado</button></div><h3>5. Patrón</h3><div id="patterns"></div><article id="complejo" hidden><h3>Ideas rápidas</h3><div id="quick"></div><button id="shuffle">🎲 Redistribuir manchas</button><h3>Cantidad</h3><div id="cant"></div><h3>Tamaño</h3><div id="tam"></div><h3>Combínalo con</h3><div id="extra"></div></article><article id="accentBox"><h3>6. Color de las manchas · <span id="spotName" style="color:#ffbfdf"></span></h3><div id="spots"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="accent">Personalizar manchas</label></article><article id="thirdBox"><h3>7. Cejas, mejillas y patas · <span id="thirdName" style="color:#ffbfdf"></span></h3><div id="thirds"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="third">Personalizar tercer color</label></article></article><button id="next">Comparar con el cuerpo base</button></aside></section><h3 id="all"></h3><canvas id="row" width="1800" height="600" style="height:auto" aria-label="Comparación de los cinco tamaños"></canvas></main>
 <script>
 const $=k=>document.getElementById(k),sizes=['Mini','Pequeño','Mediano','Grande','Gigante'],coats=["Pelón","Corto liso","Duro","Medio lacio","Medio chino","Largo lacio","Largo ondulado","Largo chino","Esponjado"],ears=['Erguidas en punta','Punta doblada','Caídas cortas','Caídas largas','Hacia atrás (en rosa)','Erguidas redondeadas']
 const names=["","corto","duro","medio","chino","largo","ondas","rizos","nube"],bounds={"corto":[[[175,169],[472,222],[799,225],[1162,270],[1553,354]],[[175,179],[466,231],[793,237],[1163,274],[1554,355]],[[173,175],[471,228],[794,244],[1160,281],[1551,360]],[[173,177],[470,225],[794,245],[1162,275],[1556,361]],[[174,171],[473,220],[800,232],[1165,274],[1558,358]],[[172,175],[470,220],[794,232],[1160,272],[1552,356]]],"duro":[[[179,196],[481,249],[808,254],[1175,303],[1564,394]],[[175,205],[477,254],[801,265],[1175,301],[1564,391]],[[176,201],[473,260],[805,257],[1175,301],[1564,393]],[[173,208],[474,261],[800,270],[1170,310],[1564,393]],[[182,194],[481,249],[809,252],[1174,301],[1564,393]],[[181,192],[480,248],[808,252],[1174,302],[1564,393]]],"medio":[[[179,188],[481,241],[807,248],[1173,298],[1563,385]],[[177,193],[481,242],[803,257],[1173,298],[1562,384]],[[177,194],[479,244],[805,252],[1175,297],[1565,385]],[[174,198],[473,252],[797,266],[1171,297],[1563,386]],[[180,187],[480,240],[809,245],[1173,296],[1563,386]],[[179,188],[481,241],[809,245],[1173,297],[1563,385]]],"chino":[[[178,193],[479,246],[806,252],[1172,304],[1560,392]],[[174,200],[478,247],[800,265],[1172,302],[1560,393]],[[175,197],[473,255],[800,264],[1173,301],[1562,393]],[[170,206],[472,260],[795,274],[1173,303],[1562,395]],[[181,185],[479,245],[807,251],[1172,303],[1560,392]],[[175,197],[479,244],[805,253],[1171,301],[1560,393]]],"largo":[[[180,198],[474,267],[802,286],[1162,335],[1555,419]],[[178,204],[471,266],[802,286],[1165,334],[1557,421]],[[177,192],[474,262],[799,278],[1165,327],[1558,411]],[[174,207],[475,266],[799,284],[1167,328],[1559,412]],[[182,193],[474,263],[803,280],[1164,327],[1556,411]],[[180,194],[472,260],[804,282],[1166,333],[1558,417]]],"ondas":[[[177,199],[476,249],[809,265],[1170,313],[1562,407]],[[174,202],[472,254],[802,276],[1169,314],[1562,407]],[[174,202],[473,255],[800,283],[1169,317],[1562,406]],[[172,207],[470,259],[801,277],[1172,321],[1564,405]],[[181,188],[476,249],[809,262],[1193,320],[1588,407]],[[181,188],[476,249],[808,264],[1170,314],[1561,406]]],"rizos":[[[176,186],[463,249],[793,268],[1156,309],[1548,398]],[[180,187],[472,252],[798,262],[1165,309],[1555,395]],[[173,189],[466,243],[793,267],[1160,304],[1551,392]],[[172,190],[468,246],[795,262],[1166,300],[1568,383]],[[177,177],[467,245],[798,257],[1164,301],[1557,384]],[[178,183],[469,247],[797,259],[1160,301],[1551,386]]],"nube":[[[183,210],[478,268],[804,302],[1167,350],[1563,424]],[[188,212],[479,274],[813,312],[1170,346],[1569,430]],[[186,215],[480,274],[815,306],[1181,351],[1570,427]],[[182,233],[476,289],[805,325],[1176,349],[1560,415]],[[188,208],[482,272],[816,297],[1184,352],[1577,429]],[[188,211],[481,269],[808,301],[1168,348],[1559,415]]]}
 let s=2,t=1,e=0,last=1
 const imgs={}
 const tones=[['Miel','#efbb79'],['Blanco','#f4f3f1'],['Crema','#f0d9b1'],['Arena','#cca578'],['Canela','#b86833'],['Cobrizo','#994627'],['Café chocolate','#633b2b'],['Café oscuro','#39241e'],['Gris plata','#acaeb4'],['Azul grisáceo','#606978'],['Carbón','#404044'],['Negro','#201f24']]
-let color=0,custom='#8877cc',cache={},lastDraw=''
+let job=0,only=-1,color=0,custom='#8877cc',cache={},lastDraw=''
 function pick(j){color=j;paint()}
 tones.forEach(([name,hex],j)=>{
  const b=document.createElement('button')
@@ -82,8 +82,10 @@ function prepare(row,id){
  return {id,pixels,mask,shade,original,under}
 }
 const anchors={"corto":[[[145,373,175,395,189,367],[435,304,469,329,484,297],[756,228,793,256,809,221],[1120,163,1161,192,1177,155],[1502,123,1548,156,1568,114]],[[145,373,175,396,188,368],[430,305,465,330,478,298],[753,227,790,256,806,221],[1121,161,1162,192,1180,154],[1503,122,1549,157,1571,114]],[[146,374,176,397,188,368],[434,304,470,329,484,296],[755,228,794,257,809,220],[1113,159,1157,191,1174,150],[1486,121,1536,155,1556,111]],[[146,375,176,398,190,369],[435,305,470,331,486,298],[758,228,795,258,812,221],[1122,159,1165,191,1183,152],[1502,122,1551,156,1572,113]],[[145,374,176,397,189,368],[434,304,471,329,485,296],[757,228,797,257,813,221],[1119,160,1163,192,1180,152],[1502,120,1552,154,1572,111]],[[143,376,172,398,187,370],[431,308,466,333,481,302],[753,234,789,262,807,227],[1116,168,1156,199,1175,160],[1501,130,1549,164,1571,122]]],"medio":[[[147,374,176,398,192,369],[437,304,471,331,488,298],[759,228,795,258,813,222],[1124,160,1163,193,1182,154],[1506,122,1551,156,1573,114]],[[146,375,175,399,189,370],[436,304,470,332,485,298],[758,228,793,259,810,223],[1123,160,1162,193,1180,154],[1505,121,1550,157,1571,114]],[[147,375,176,397,190,369],[437,305,471,330,485,298],[759,229,796,258,812,222],[1142,160,1183,192,1200,154],[1514,122,1558,156,1580,116]],[[146,375,175,398,190,370],[437,304,471,330,486,298],[756,228,792,258,809,222],[1123,160,1162,192,1180,153],[1510,121,1554,156,1575,114]],[[147,374,176,398,191,369],[437,305,470,331,486,298],[758,229,792,258,810,223],[1124,160,1163,192,1181,154],[1511,123,1553,157,1575,115]],[[147,374,175,398,191,369],[437,305,470,330,486,298],[759,229,794,258,812,223],[1124,160,1163,192,1182,154],[1507,121,1551,155,1573,114]]],"nube":[[[142,371,171,393,183,364],[428,301,463,327,475,294],[746,229,784,258,799,221],[1105,166,1147,198,1163,157],[1482,125,1532,160,1551,114]],[[144,374,173,398,184,369],[429,305,463,332,476,300],[751,227,788,256,802,219],[1110,159,1151,192,1167,152],[1500,118,1549,154,1569,109]],[[146,372,176,396,189,367],[432,302,469,329,481,296],[755,226,792,257,808,221],[1116,159,1158,191,1173,152],[1499,120,1548,155,1566,113]],[[144,370,174,394,187,365],[430,301,465,328,480,295],[749,226,787,257,804,220],[1115,159,1156,191,1172,152],[1493,119,1539,155,1559,112]],[[145,373,173,396,186,368],[435,303,470,330,482,297],[759,228,795,258,811,222],[1123,160,1163,192,1179,153],[1508,119,1554,154,1573,111]],[[144,374,173,396,184,369],[430,304,465,331,479,299],[748,232,786,261,803,225],[1105,168,1145,198,1162,161],[1481,129,1527,161,1545,120]]],"duro":[[[147,375,175,398,191,369],[436,305,470,331,486,298],[759,229,795,257,812,223],[1124,161,1163,193,1182,154],[1507,122,1551,156,1573,115]],[[146,374,175,397,190,369],[435,305,469,330,484,298],[758,229,793,256,809,222],[1124,161,1163,192,1181,155],[1507,122,1551,155,1574,115]],[[146,375,175,397,190,370],[426,305,459,330,473,298],[759,228,794,256,811,222],[1124,160,1163,192,1181,156],[1509,122,1552,156,1574,115]],[[147,375,175,397,191,369],[436,305,470,331,486,298],[761,229,795,258,812,223],[1124,161,1163,192,1182,155],[1506,122,1551,156,1573,115]],[[146,375,175,397,190,369],[435,305,470,330,485,299],[759,229,795,257,812,223],[1124,161,1163,192,1182,155],[1506,122,1551,155,1573,115]],[[147,375,175,397,191,369],[436,305,470,331,486,299],[758,229,794,258,812,224],[1125,161,1163,192,1182,155],[1507,123,1551,156,1573,116]]],"largo":[[[143,373,172,396,186,367],[431,303,465,329,479,296],[750,226,786,257,803,220],[1109,158,1150,190,1168,151],[1487,118,1533,153,1552,110]],[[144,373,173,398,187,368],[429,303,464,330,478,296],[751,227,788,258,803,220],[1112,159,1153,192,1169,152],[1494,116,1541,153,1560,108]],[[146,373,175,397,187,367],[435,303,469,329,482,297],[757,227,792,257,807,221],[1120,159,1160,191,1175,153],[1501,118,1548,154,1563,111]],[[147,372,176,396,188,367],[436,303,470,330,484,297],[759,226,794,257,809,221],[1123,159,1162,192,1178,153],[1502,119,1548,156,1566,112]],[[148,373,177,397,189,368],[437,303,470,330,483,297],[759,226,795,257,810,220],[1120,158,1160,191,1175,151],[1493,116,1540,153,1557,108]],[[145,374,174,397,186,368],[433,304,468,331,482,297],[755,229,791,259,807,222],[1111,161,1153,192,1170,153],[1492,120,1539,155,1557,112]]],"chino":[[[146,375,175,398,192,369],[436,305,470,331,487,298],[758,229,794,258,813,223],[1122,161,1160,192,1180,154],[1505,122,1549,156,1572,114]],[[146,374,175,398,191,369],[436,304,470,331,486,298],[758,229,794,259,812,223],[1122,160,1160,192,1179,154],[1504,122,1548,157,1571,114]],[[144,375,174,397,188,369],[421,305,456,331,471,298],[755,229,791,258,809,223],[1122,161,1161,192,1179,154],[1505,123,1550,156,1572,115]],[[144,376,173,398,186,369],[429,305,464,331,479,297],[756,229,792,258,810,223],[1129,161,1167,193,1187,155],[1506,122,1550,157,1574,114]],[[146,374,175,398,190,369],[436,304,470,331,485,298],[759,228,794,259,812,223],[1122,160,1160,192,1180,154],[1506,121,1550,156,1573,114]],[[146,374,175,398,191,369],[436,304,470,331,486,298],[758,228,793,258,812,223],[1122,160,1160,192,1179,154],[1505,122,1549,156,1572,114]]],"ondas":[[[147,374,176,398,192,368],[436,304,471,331,487,298],[760,228,795,258,814,222],[1124,160,1163,193,1182,154],[1506,122,1551,156,1572,114]],[[146,374,175,398,191,368],[435,304,469,331,485,297],[758,228,794,259,812,222],[1123,160,1163,193,1181,154],[1506,121,1551,157,1573,114]],[[147,374,176,398,192,369],[435,302,469,329,485,295],[759,229,796,259,813,223],[1121,160,1163,193,1180,153],[1501,120,1549,156,1569,113]],[[146,374,176,396,190,369],[434,305,469,331,483,298],[761,229,798,257,814,223],[1146,161,1187,191,1202,154],[1507,123,1553,156,1574,114]],[[147,374,176,397,192,368],[436,304,470,331,486,298],[761,229,797,259,814,223],[1150,160,1190,193,1208,154],[1533,122,1578,156,1599,114]],[[147,374,176,396,192,368],[436,304,471,331,487,298],[759,229,795,258,813,223],[1124,161,1164,193,1182,154],[1506,122,1551,156,1573,114]]],"rizos":[[[143,373,172,397,184,368],[421,303,456,329,469,297],[750,227,787,258,802,222],[1114,161,1155,194,1170,156],[1498,123,1545,158,1563,116]],[[149,374,177,397,188,369],[434,304,470,331,482,299],[757,229,794,259,807,223],[1119,162,1161,195,1175,156],[1501,123,1549,158,1566,115]],[[147,375,177,398,188,369],[432,304,470,330,481,297],[754,228,795,258,806,221],[1118,161,1164,193,1176,153],[1492,122,1545,158,1561,111]],[[150,373,178,397,189,369],[436,303,471,330,483,298],[763,227,800,258,813,223],[1137,160,1178,194,1193,155],[1527,121,1575,158,1592,114]],[[145,373,173,396,185,368],[425,303,460,329,472,297],[759,227,796,257,810,222],[1126,160,1166,193,1182,155],[1509,122,1557,157,1575,115]],[[149,372,177,396,189,368],[436,303,470,329,484,297],[759,227,794,257,809,222],[1123,162,1163,194,1177,156],[1504,123,1550,158,1569,116]]]}
-const styles=['Sólido','Bicolor','Puntos fuego','Máscara oscura','Tricolor','Silla de montar']
-let pattern=0,accent=['',tones[1][1],tones[4][1],tones[11][1],tones[1][1],tones[11][1]],third=tones[4][1]
+const styles=['Sólido','Bicolor','Puntos fuego','Máscara oscura','Tricolor','Silla de montar','Merle','Atigrado','Dálmata','Moteado']
+let pattern=0,accent=['',tones[1][1],tones[4][1],tones[11][1],tones[1][1],tones[11][1],tones[11][1],tones[7][1],tones[11][1],tones[11][1]],third=tones[4][1]
+// Patrones complejos (6 a 9): semilla = reparto de manchas; tam y cant van de 0 a 2; extra: 0 nada, 1 pecho blanco, 2 pecho blanco y fuego
+let seed=7,tam=1,cant=1,extra=0
 styles.forEach((label,j)=>{
  const b=document.createElement('button');b.textContent=label
  b.onclick=()=>{
@@ -102,6 +104,23 @@ tones.forEach(([name,hex])=>{
  b.title=name;b.setAttribute('aria-label','Manchas · '+name);b.style.backgroundColor=hex
  b.onclick=()=>{accent[pattern]=hex;paint()};$('spots').append(b)
 })
+const quick={6:[['Blue merle',8,11],['Red merle',3,5]],7:[['Café',4,7],['Dorado',0,6],['Gris',9,11]],8:[['Negro',1,11],['Chocolate',1,6]],9:[['Pecas negras',1,10],['Pecas chocolate',1,6],['Pecas rojas',1,5]]}
+for(const [k,v,set] of [['cant',['Poquitas','Normal','Muchas'],j=>cant=j],['tam',['Chicas','Medianas','Grandes'],j=>tam=j],['extra',['Nada','Pecho blanco','Pecho blanco y fuego'],j=>extra=j]])v.forEach((n,j)=>{
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>{set(j);paint()};$(k).append(b)
+})
+$('shuffle').onclick=()=>{seed=1+Math.floor(Math.random()*999999);paint()}
+// El perrito se guarda en este dispositivo para que siempre sea el mismo
+const save=()=>{try{localStorage.setItem('kyn-beta02',JSON.stringify({s,t,e,last,color,custom,pattern,accent,third,seed,tam,cant,extra}))}catch{}}
+function restore(){
+ let g;try{g=JSON.parse(localStorage.getItem('kyn-beta02'))}catch{}
+ if(!g)return
+ const ok=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,hex=v=>/^#[0-9a-f]{6}$/i.test(v)
+ if(ok(g.s,0,4))s=g.s;if(ok(g.t,0,8))t=g.t;if(ok(g.e,0,5))e=g.e;if(ok(g.last,1,8))last=g.last
+ if(ok(g.color,-1,11))color=g.color;if(hex(g.custom))custom=g.custom;if(ok(g.pattern,0,9))pattern=g.pattern
+ if(Array.isArray(g.accent))accent=accent.map((v,j)=>hex(g.accent[j])?g.accent[j]:v);if(hex(g.third))third=g.third
+ if(ok(g.seed,1,999999))seed=g.seed;if(ok(g.tam,0,2))tam=g.tam;if(ok(g.cant,0,2))cant=g.cant;if(ok(g.extra,0,2))extra=g.extra
+ $('custom').value=custom
+}
 $('accent').oninput=()=>{accent[pattern]=$('accent').value;paint()}
 tones.forEach(([name,hex])=>{
  const b=document.createElement('button')
@@ -109,11 +128,147 @@ tones.forEach(([name,hex])=>{
  b.onclick=()=>{third=hex;paint()};$('thirds').append(b)
 })
 $('third').oninput=()=>{third=$('third').value;paint()}
+const hash=(x,y,k)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(k+seed*101,1274126177);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296}
+const noise=(x,y,k)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,p=u*u*(3-2*u),q=v*v*(3-2*v),l=hash(a,b,k),m=hash(a,b+1,k);const t=l+(hash(a+1,b,k)-l)*p;return t+(m+(hash(a+1,b+1,k)-m)*p-t)*q}
+// Lunares uno por uno, como en los dibujados a mano: óvalos sueltos a lo largo del pelo, unos grandes
+// y otros chicos, sin encimarse y dejando limpios ojos, hocico y patitas.
+function spots(map,key,i,j,freckles){
+ const [lx,ly,nx,ny,rx,ry]=anchors[key][i][j],[cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2
+ const {dx,dy}=cache.coat,W=1800,size=[.74,1,1.32][tam],list=[],top=Math.max(0,eye-2.2*D),tries=freckles?2600:1100
+ const gap=(freckles?[.17,.1,.055]:[.42,.28,.15])[cant]*D
+ for(let n=0;n<tries;n++){
+  const x=cx+(hash(n,j,1)-.5)*w,y=top+hash(n,j,2)*(590-top),p=(y|0)*W+(x|0)
+  if(cache.mask[p]<250||cache.coat.soft[p]<118)continue // ni afuera ni en los pliegues entre patas
+  const h=hash(n,j,3),part=n/tries
+  let R=D*size*(freckles?.028+.05*h*h:part<.05?.2+.05*h:part<.3?.125+.05*h:.065+.045*h)
+  const head=Math.hypot(x-mid,(y-eye)*.9)/D
+  if(head<1.15&&!freckles)R*=.72
+  if(Math.min(Math.hypot(x-lx,y-ly),Math.hypot(x-rx,y-ry))<.33*D+R)continue
+  if(!freckles&&Math.hypot((x-nx)/.75,(y-ny-.3*D)/.68)<D+R)continue // ni barbita
+  if(Math.hypot((x-nx)/.62,(y-ny-.12*D)/.46)<D+R&&(!freckles||hash(n,j,4)<.7))continue
+  if(!freckles&&y>583-.27*D)continue
+  const v=(y-ny)/(583-ny)
+  if(v>.12&&v<.72&&Math.abs(x-mid)<.42*D&&hash(n,j,5)<.62)continue
+  if(freckles&&noise(x/D*1.1,y/D*1.1,91)*.8+.28*Math.max(0,v*1.5-.7)+(head<1.2?.12:0)<[.5,.4,.27][cant]+.2*hash(n,j,6))continue
+  if(list.some(o=>Math.hypot(o[0]-x,o[1]-y)<o[2]+R+gap*(.6+.8*hash(n,j,7))))continue
+  list.push([x,y,R])
+  const edge=Math.min(D*(key==='nube'?.13:.08),R) // orilla degradada, proporcional al perro
+  const q=(y>>1)*900+(x>>1),c=dx[q],d=dy[q],long=1.12+.3*hash(n,j,8),a=hash(n,j,9)*6.28,B=R*1.7+5
+  for(let Y=Math.max(0,Math.floor(y-B));Y<Math.min(600,y+B);Y++)for(let X=Math.floor(x-B);X<x+B;X++){
+   const z=Y*W+X;if(!cache.mask[z])continue
+   const u=((X+.5-x)*c+(Y+.5-y)*d)/long,t=(Y+.5-y)*c-(X+.5-x)*d,g=Math.atan2(t,u)
+   const f=.5+(R*(1+.06*Math.sin(2*g+a)+.05*Math.sin(3*g-a))-Math.hypot(u,t))/edge,g2=Math.min(1,f)
+   if(f>0)map[z]=Math.max(map[z],255*g2*g2*(3-2*g2)*(freckles?.72+.24*hash(n,j,10):1))
+  }
+ }
+}
+// Dirección del pelo en cada punto (leída del dibujo) y mechones: con eso las manchas se peinan
+// y la orilla queda de pelitos, no de calcomanía.
+function coat(shade,mask){
+ const W=1800,H=600,w=900,h=300,N=w*h,half=new Float32Array(N)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=y*2*W+x*2;half[y*w+x]=(shade[p]+shade[p+1]+shade[p+W]+shade[p+W+1])/4}
+ const blur=(src,w,h,R)=>{const mid=new Float32Array(w*h),out=new Float32Array(w*h),n=2*R+1
+  for(let y=0;y<h;y++){let t=0;const o=y*w;for(let x=-R;x<=R;x++)t+=src[o+Math.max(0,x)];for(let x=0;x<w;x++){mid[o+x]=t/n;t+=src[o+Math.min(w-1,x+R+1)]-src[o+Math.max(0,x-R)]}}
+  for(let x=0;x<w;x++){let t=0;for(let y=-R;y<=R;y++)t+=mid[Math.max(0,y)*w+x];for(let y=0;y<h;y++){out[y*w+x]=t/n;t+=mid[Math.min(h-1,y+R+1)*w+x]-mid[Math.max(0,y-R)*w+x]}}
+  return out}
+ let a=new Float32Array(N),b=new Float32Array(N)
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const q=y*w+x;if(mask[y*2*W+x*2]<200)continue
+  const u=Math.max(-30,Math.min(30,half[q+1]-half[q-1])),v=Math.max(-30,Math.min(30,half[q+w]-half[q-w]));a[q]=u*u-v*v+5;b[q]=2*u*v}
+ a=blur(a,w,h,3);b=blur(b,w,h,3)
+ const dx=new Float32Array(N),dy=new Float32Array(N)
+ for(let q=0;q<N;q++){const t=.5*Math.atan2(b[q],a[q])+Math.PI/2;let x=Math.cos(t),y=Math.sin(t);if(y<0){x=-x;y=-y}dx[q]=x;dy[q]=y}
+ const at=(x,y)=>(y>>1)*w+(x>>1),rnd=new Uint8Array(W*H);let g=12345
+ for(let p=0;p<rnd.length;p++){g=Math.imul(g^g>>>15,2246822519)+p|0;rnd[p]=(g^g>>>13)&255}
+ const lock=new Float32Array(W*H)
+ for(let p=0;p<lock.length;p++){if(!mask[p])continue
+  let t=0,n=0
+  for(const way of[1,-1]){let x=p%W,y=p/W|0;for(let k=0;k<12;k++){
+   const X=Math.max(0,Math.min(W-2,x|0)),Y=Math.max(0,Math.min(H-2,y|0)),u=x-X,v=y-Y,z=Y*W+X
+   t+=(rnd[z]*(1-u)+rnd[z+1]*u)*(1-v)+(rnd[z+W]*(1-u)+rnd[z+W+1]*u)*v;n++
+   const q=at(X,Y);x+=dx[q]*way;y+=dy[q]*way;if(x<0||y<0||x>=W||y>=H)break}}
+  lock[p]=Math.max(-1,Math.min(1,(t/n-127.5)/34))
+ }
+ const soft=blur(shade,W,H,3)
+ return{dx,dy,lock,soft}
+}
+// El pelo cae en una sola dirección: cada punto toma el color de donde NACE su pelito, un poco más arriba.
+// Así los pelos claros entran por arriba de la mancha y los oscuros salen en punta por abajo.
+function comb(map,key,i,much,tuft){
+ const {dx,dy,lock}=cache.coat,W=1800,out=new Uint8Array(map.length)
+ const long={corto:7,medio:12,duro:13,largo:20,ondas:18,chino:8,rizos:14,nube:19}[key]
+ anchors[key][i].forEach(([lx,,,,rx],j)=>{
+  if(only>=0&&j!==only)return
+  const [cx,w]=bounds[key][i][j],L=long*much*(rx-lx)/56
+  for(let y=0;y<600;y++)for(let X=Math.max(0,Math.floor(cx-w/2));X<Math.min(W,cx+w/2);X++){
+   const p=y*W+X;if(!cache.mask[p])continue
+   const end=L*Math.pow(.5+.5*lock[p],tuft);let x=X,Y=y,t=0,n=0
+   for(let k=0;;k++){
+    const a=x|0,b=Y|0,u=x-a,v=Y-b,z=b*W+a
+    if(k>=end-2){
+     const c=(cache.mask[z]?map[z]:map[p])*(1-u)*(1-v)+(cache.mask[z+1]?map[z+1]:map[p])*u*(1-v)+(cache.mask[z+W]?map[z+W]:map[p])*(1-u)*v+(cache.mask[z+W+1]?map[z+W+1]:map[p])*u*v
+     const g=k<=end?1:Math.max(0,1-k+end);t+=c*g;n+=g
+    }
+    if(k>=end)break
+    const q=(b>>1)*900+(a>>1),sx=x-dx[q],sy=Y-dy[q]
+    if(sx<0||sy<0||sx>=W-1||sy>=598||!cache.mask[(sy|0)*W+(sx|0)]){if(!n){t=map[z];n=1}break}
+    x=sx;Y=sy
+   }
+   out[p]=n?t/n:map[p]
+  }
+ })
+ return out
+}
+function complex(key,i,mode){
+ const map=new Uint8Array(1080000),spread=({corto:1,medio:1.1,nube:1.33,largo:1.22,ondas:1.16,chino:1.08,rizos:1.22,duro:1.09})[key]
+ const limit=v=>Math.min(1,Math.max(0,v)),size=[.72,1,1.4][tam]
+ anchors[key][i].forEach(([lx,ly,nx,ny,rx,ry],j)=>{
+  if(only>=0&&j!==only)return
+  if(mode>7)return spots(map,key,i,j,mode===9)
+  const [cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
+  // Merle: manchas rotas de varios tamaños. near = qué tan cargada está la zona; se descuenta para que no se junten todas
+  const merle=(X,Y)=>{
+   const q=2.1/[.72,1.1,1.6][tam],U=X+.34*(noise(X*3.2,Y*3.2,61)-.5),V=(Y+.34*(noise(X*3.2,Y*3.2,62)-.5))*.86
+   const wide=noise(U*q,V*q,63)
+   return[wide*.52+noise(U*q*2.1,V*q*2.1,64)*.31+noise(U*q*4.7,V*q*4.7,65)*.17,(wide+noise(U*q+.7,V*q,63)+noise(U*q-.7,V*q,63)+noise(U*q,V*q+.7,63)+noise(U*q,V*q-.7,63))/5]
+  }
+  let level=0
+  if(mode===6){ // el corte se calcula por perro: siempre la misma proporción de manchas, caiga como caiga el azar
+   const all=[];for(let y=Math.max(0,Math.floor(eye-2.2*D));y<600;y+=4)for(let x=Math.floor(cx-w/2);x<cx+w/2;x+=4)if(cache.mask[y*1800+x]>200){const [v,near]=merle((x-mid)/D,(y-eye)/D);all.push(v-.55*(near-.5))}
+   all.sort((a,b)=>b-a);level=all[Math.floor(all.length*[.17,.28,.4][cant])]||1
+  }
+  for(let y=Math.max(0,Math.floor(eye-2.2*D));y<600;y++)for(let x=Math.floor(cx-w/2);x<cx+w/2;x++){
+   const p=y*1800+x;if(!cache.mask[p])continue
+   const h=(y-eye+(x-mid)*tilt)/D,turn=limit(h/.62),fat=1+(spread-1)*turn // la cara gira con la nariz y el cuerpo crece con el pelaje
+   const X=(x-mid-(nx-mid)*turn)/D/fat,Y=h/fat
+   // orilla de pelitos: más despeinada mientras más largo el pelo
+   const hair=(noise(X*17,Y*6,50)-.5)*(spread-.8)*.34
+   const muzzle=limit(1.25-Math.hypot((x-nx)/D/.62,((y-ny)/D-.12)/.5)),head=limit(1.9-Math.hypot(X,Y)*1.25)
+   let f
+   if(mode===6){
+    const [v,near]=merle(X,Y),cutoff=level+.1*muzzle+.55*(near-.5)
+    const g=limit(.5+(v-cutoff)/(key==='nube'?.12:.075)),patch=g*g*(3-2*g)
+    // entre mancha y mancha el gris sube y baja, como en el pelo merle de verdad
+    const haze=limit((noise(X*3.4,Y*3.4,66)*.55+noise(X*8,Y*8,67)*.45-.47)*3)*.36*(1-.6*muzzle)
+    f=Math.max(patch*.96,haze)
+   }else if(mode===7){
+    // pinceladas cortas que bajan hacia los lados, como en un bóxer: ruido estirado a lo largo de la raya
+    const q=[1.4,1,.72][tam],a=Math.sqrt((X+.05)**2+.04)
+    const along=X*1.5*q,cross=(Y+a*(.62-.9*head)+.34*(noise(X*1.7,Y*1.7,71)-.5)+.07*(noise(X*6,Y*6,72)-.5))*q+hair*.16
+    const line=noise(cross*8.5,along*1.5,73)*.66+noise(cross*19+40,along*3.2,74)*.24+noise(X*26,Y*11,75)*.1
+    const zone=.1*(noise(X*1.5,Y*1.5,76)-.5)
+    f=limit((line-[.56,.5,.44][cant]+zone)/.17)*.86*(1-.85*muzzle)
+   }
+   map[p]=255*f
+  }
+ })
+ return map
+}
 function marks(key,i,mode){
  const map=new Uint8Array(1080000),fluff=key==='nube',spread=({corto:1,medio:1.1,nube:1.33,largo:1.22,ondas:1.16,chino:1.08,rizos:1.22,duro:1.09})[key]
  const ellipse=(x,y,a,b)=>1-Math.sqrt((x/a)**2+(y/b)**2)
  const limit=v=>Math.min(1,Math.max(0,v))
  anchors[key][i].forEach(([lx,ly,nx,ny,rx,ry],j)=>{
+  if(only>=0&&j!==only)return
   const [cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
   const bottom=583,body=bottom-ny,axis=mid-D*.06,scale=D*spread
   for(let y=Math.max(0,Math.floor(eye-1.7*D));y<600;y++){
@@ -199,14 +354,37 @@ function tint(row,hex,key,i,mode){
   }
  }
  return lut}
- const copper=mode===4?ramp(third):null,lut=ramp(hex),other=mode?ramp(accent[mode]):null
- if(mode&&cache.mode!==mode){cache.tri=mode===4?new Uint8Array(mask.length):null;cache.map=marks(key,i,mode);cache.mode=mode}
- for(let p=0;p<mask.length;p++){
+ const mixed=mode>5,copper=mode===4||mixed&&extra===2?ramp(third):null,white=mixed&&extra?ramp(tones[1][1]):null,lut=ramp(hex),other=mode?ramp(accent[mode]):null
+ if(mixed){
+  const d5=only,put=(k,part)=>{const all=cache[k]=cache[k]||new Uint8Array(mask.length),[cx,w]=bounds[key][i][d5];for(let y=0;y<600;y++)for(let x=Math.max(0,Math.floor(cx-w/2));x<Math.min(1800,cx+w/2);x++){const p=y*1800+x;all[p]=part[p]}}
+  cache.coat=cache.coat||coat(shade,mask);cache.mode='';cache.ready=cache.ready||{}
+  const main=[mode,seed,tam,cant].join()
+  // los lunares quedan redondos con una que otra puntita; merle y rayas caen en mechones largos
+  if(cache.ready['m'+d5]!==main){put('map',comb(complex(key,i,mode),key,i,mode===8?.34:mode===9?.16:1.25,mode===8?1.8:1.3));cache.ready['m'+d5]=main}
+  // pecho y fuego no dependen del dado: se calculan una sola vez
+  if(extra&&cache.ready['e'+d5]!==extra){
+   cache.tri=extra===2?new Uint8Array(mask.length):null
+   put('over2',comb(marks(key,i,extra===2?4:1),key,i,1,1.3));if(extra===2)put('tri2',comb(cache.tri,key,i,1,1.3));cache.ready['e'+d5]=extra
+  }
+ }else if(mode&&cache.mode!==mode){
+  cache.tri=mode===4?new Uint8Array(mask.length):null;cache.map=marks(key,i,mode);cache.mode=mode;cache.ready={}
+ }
+ const tri=mixed?cache.tri2:cache.tri,over=cache.over2,[cx,w]=mixed?bounds[key][i][only]:[0,0],from=mixed?Math.max(0,Math.floor(cx-w/2)):0,to=mixed?Math.min(1800,cx+w/2):1800
+ for(let y=0;y<600;y++)for(let x=from;x<to;x++){
+  const p=y*1800+x
   if(!mask[p])continue
   const f=mask[p]/255,k=4*p,a=3*shade[p]
   const m=mode?cache.map[p]/255:0
   for(let j=0;j<3;j++){
-   let base=color===0?original[k+j]:lut[a+j];if(mode===4)base+=(copper[a+j]-base)*cache.tri[p]/255
+   let base=color===0?original[k+j]:lut[a+j]
+   if(mixed){
+    base+=(other[a+j]-base)*m
+    if(copper)base+=(copper[a+j]-base)*tri[p]/255
+    if(white)base+=(white[a+j]-base)*over[p]/255
+    d[k+j]=under[k+j]*(1-f)+base*f
+    continue
+   }
+   if(mode===4)base+=(copper[a+j]-base)*cache.tri[p]/255
    d[k+j]=under[k+j]*(1-f)+(m?base*(1-m)+other[a+j]*m:base)*f
   }
  }
@@ -216,7 +394,14 @@ function tint(row,hex,key,i,mode){
 function paint(){
 const ok=!!anchors[names[t]]
 if(!ok&&pattern){pattern=0;$('custom').value=custom}
-$('thirdBox').style.display=pattern===4?'block':'none'
+$('thirdBox').style.display=pattern===4||pattern>5&&extra===2?'block':'none'
+$('complejo').hidden=pattern<6
+if(pattern>5)for(const [k,v] of [['tam',tam],['cant',cant],['extra',extra]])Array.from($(k).children).forEach((b,j)=>b.setAttribute('aria-pressed',j===v))
+$('quick').replaceChildren(...(quick[pattern]||[]).map(([name,base,spot])=>{
+ const b=document.createElement('button');b.type='button';b.textContent=name
+ b.setAttribute('aria-pressed',color===base&&accent[pattern]===tones[spot][1]);b.onclick=()=>{color=base;accent[pattern]=tones[spot][1];paint()}
+ return b}))
+save()
 $('third').value=third
 $('thirdName').textContent=tones.find(v=>v[1]===third)?.[0]||third.toUpperCase()
 Array.from($('thirds').children).forEach((b,j)=>b.setAttribute('aria-pressed',tones[j][1]===third))
@@ -244,19 +429,29 @@ const ctx=$('view').getContext('2d'),row=$('row').getContext('2d')
 ctx.clearRect(0,0,510,630);
 let im=imgs[src]
 if(!im){if(Object.keys(imgs).length>=3)delete imgs[Object.keys(imgs)[0]];im=imgs[src]=new Image();im.onload=()=>{if(names[t]===key)paint()};im.onerror=()=>{delete imgs[src];if(key===names[t])$('all').textContent='No se pudo cargar la fila. Vuelve a elegir el pelaje.'};im.src=src}
-if(!im.naturalWidth){lastDraw='';row.clearRect(0,0,1800,600);$('all').textContent='Cargando…';return}
-let [x,w]=multi?bounds[key][i][s]:[[178,256],[474,302],[800,320],[1171,340],[1555,420]][s]
-const id=src+':'+i,draw=id+':'+(multi?color+hex+pattern+accent[pattern]+(pattern===4?third:''):'')
+if(!im.naturalWidth){job++;lastDraw='';row.clearRect(0,0,1800,600);$('all').textContent='Cargando…';return}
+const id=src+':'+i,draw=id+':'+(multi?color+hex+pattern+accent[pattern]+(pattern===4||pattern>5?third:'')+(pattern>5?[seed,tam,cant,extra]:''):'')
 if(draw!==lastDraw){
+ job++;delete $('row').dataset.ready
  if(!multi||!color||cache.id!==id)row.drawImage(im,0,i*600,1800,600,0,0,1800,600)
  if(multi&&(color||pattern)){
   if(cache.id!==id)cache=prepare(row,id)
-  tint(row,hex,key,i,pattern)
+  if(pattern<6)tint(row,hex,key,i,pattern)
+  else{ // primero el perro elegido, para que responda luego luego; los otros cuatro van llegando
+   const queue=[s,...[0,1,2,3,4].filter(j=>j!==s)],mine=job
+   const step=()=>{only=queue.shift();try{tint(row,hex,key,i,pattern)}finally{only=-1}}
+   const rest=()=>{if(mine!==job)return;step();show();if(queue.length)setTimeout(rest);else $('row').dataset.ready=draw}
+   step();setTimeout(rest,30)
+  }
  }
  lastDraw=draw
 }
+show()
+}
+function show(){
+const key=names[t],b=bounds[key],[x,w]=b?b[e][s]:[[178,256],[474,302],[800,320],[1171,340],[1555,420]][s],ctx=$('view').getContext('2d')
 ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);ctx.drawImage($('row'),x-w/2,0,w,600,255-w/2,15,w,600)
 }
 for(const [k,v] of [['size',sizes],['coat',coats],['ears',ears]])v.forEach((n,j)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=j;else if(k==='ears')e=j;else{t=j;if(t)last=t}paint()};$(k).append(x)})
-$('next').onclick=()=>{t=t?0:last;paint()};paint()
+$('next').onclick=()=>{t=t?0:last;paint()};restore();paint()
 </script></html>
