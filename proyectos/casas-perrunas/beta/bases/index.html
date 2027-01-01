@@ -101,7 +101,7 @@ function prepare(row,id){
   shade[p]=Math.round(.29*r+.57*g+.14*b)
  }
  const original=d.slice(),under=d.slice()
- edges(d,mask,shade,features,original,under,{nube:12,rizos:9,largo:9,ondas:8}[id.split('-')[0]]||5) // ancho del difuminado de cada pelaje
+ edges(d,mask,shade,features,original,under,{nube:12,rizos:9,largo:9,ondas:8,barba:8,sedoso:9}[id.split('-')[0]]||5) // ancho del difuminado de cada pelaje
  return {id,pixels,mask,shade,original,under,clean:d.slice()}
 }
 const anchors={"corto":[[[145,373,175,395,189,367],[435,304,469,329,484,297],[756,228,793,256,809,221],[1120,163,1161,192,1177,155],[1502,123,1548,156,1568,114]],[[145,373,175,396,188,368],[430,305,465,330,478,298],[753,227,790,256,806,221],[1121,161,1162,192,1180,154],[1503,122,1549,157,1571,114]],[[146,374,176,397,188,368],[434,304,470,329,484,296],[755,228,794,257,809,220],[1113,159,1157,191,1174,150],[1486,121,1536,155,1556,111]],[[146,375,176,398,190,369],[435,305,470,331,486,298],[758,228,795,258,812,221],[1122,159,1165,191,1183,152],[1502,122,1551,156,1572,113]],[[145,374,176,397,189,368],[434,304,471,329,485,296],[757,228,797,257,813,221],[1119,160,1163,192,1180,152],[1502,120,1552,154,1572,111]],[[143,376,172,398,187,370],[431,308,466,333,481,302],[753,234,789,262,807,227],[1116,168,1156,199,1175,160],[1501,130,1549,164,1571,122]]],"medio":[[[147,374,176,398,192,369],[437,304,471,331,488,298],[759,228,795,258,813,222],[1124,160,1163,193,1182,154],[1506,122,1551,156,1573,114]],[[146,375,175,399,189,370],[436,304,470,332,485,298],[758,228,793,259,810,223],[1123,160,1162,193,1180,154],[1505,121,1550,157,1571,114]],[[147,375,176,397,190,369],[437,305,471,330,485,298],[759,229,796,258,812,222],[1142,160,1183,192,1200,154],[1514,122,1558,156,1580,116]],[[146,375,175,398,190,370],[437,304,471,330,486,298],[756,228,792,258,809,222],[1123,160,1162,192,1180,153],[1510,121,1554,156,1575,114]],[[147,374,176,398,191,369],[437,305,470,331,486,298],[758,229,792,258,810,223],[1124,160,1163,192,1181,154],[1511,123,1553,157,1575,115]],[[147,374,175,398,191,369],[437,305,470,330,486,298],[759,229,794,258,812,223],[1124,160,1163,192,1182,154],[1507,121,1551,155,1573,114]]],"nube":[[[142,371,171,393,183,364],[428,301,463,327,475,294],[746,229,784,258,799,221],[1105,166,1147,198,1163,157],[1482,125,1532,160,1551,114]],[[144,374,173,398,184,369],[429,305,463,332,476,300],[751,227,788,256,802,219],[1110,159,1151,192,1167,152],[1500,118,1549,154,1569,109]],[[146,372,176,396,189,367],[432,302,469,329,481,296],[755,226,792,257,808,221],[1116,159,1158,191,1173,152],[1499,120,1548,155,1566,113]],[[144,370,174,394,187,365],[430,301,465,328,480,295],[749,226,787,257,804,220],[1115,159,1156,191,1172,152],[1493,119,1539,155,1559,112]],[[145,373,173,396,186,368],[435,303,470,330,482,297],[759,228,795,258,811,222],[1123,160,1163,192,1179,153],[1508,119,1554,154,1573,111]],[[144,374,173,396,184,369],[430,304,465,331,479,299],[748,232,786,261,803,225],[1105,168,1145,198,1162,161],[1481,129,1527,161,1545,120]]],"duro":[[[147,375,175,398,191,369],[436,305,470,331,486,298],[759,229,795,257,812,223],[1124,161,1163,193,1182,154],[1507,122,1551,156,1573,115]],[[146,374,175,397,190,369],[435,305,469,330,484,298],[758,229,793,256,809,222],[1124,161,1163,192,1181,155],[1507,122,1551,155,1574,115]],[[146,375,175,397,190,370],[426,305,459,330,473,298],[759,228,794,256,811,222],[1124,160,1163,192,1181,156],[1509,122,1552,156,1574,115]],[[147,375,175,397,191,369],[436,305,470,331,486,298],[761,229,795,258,812,223],[1124,161,1163,192,1182,155],[1506,122,1551,156,1573,115]],[[146,375,175,397,190,369],[435,305,470,330,485,299],[759,229,795,257,812,223],[1124,161,1163,192,1182,155],[1506,122,1551,155,1573,115]],[[147,375,175,397,191,369],[436,305,470,331,486,299],[758,229,794,258,812,224],[1125,161,1163,192,1182,155],[1507,123,1551,156,1573,116]]],"largo":[[[143,373,172,396,186,367],[431,303,465,329,479,296],[750,226,786,257,803,220],[1109,158,1150,190,1168,151],[1487,118,1533,153,1552,110]],[[144,373,173,398,187,368],[429,303,464,330,478,296],[751,227,788,258,803,220],[1112,159,1153,192,1169,152],[1494,116,1541,153,1560,108]],[[146,373,175,397,187,367],[435,303,469,329,482,297],[757,227,792,257,807,221],[1120,159,1160,191,1175,153],[1501,118,1548,154,1563,111]],[[147,372,176,396,188,367],[436,303,470,330,484,297],[759,226,794,257,809,221],[1123,159,1162,192,1178,153],[1502,119,1548,156,1566,112]],[[148,373,177,397,189,368],[437,303,470,330,483,297],[759,226,795,257,810,220],[1120,158,1160,191,1175,151],[1493,116,1540,153,1557,108]],[[145,374,174,397,186,368],[433,304,468,331,482,297],[755,229,791,259,807,222],[1111,161,1153,192,1170,153],[1492,120,1539,155,1557,112]]],"chino":[[[146,375,175,398,192,369],[436,305,470,331,487,298],[758,229,794,258,813,223],[1122,161,1160,192,1180,154],[1505,122,1549,156,1572,114]],[[146,374,175,398,191,369],[436,304,470,331,486,298],[758,229,794,259,812,223],[1122,160,1160,192,1179,154],[1504,122,1548,157,1571,114]],[[144,375,174,397,188,369],[421,305,456,331,471,298],[755,229,791,258,809,223],[1122,161,1161,192,1179,154],[1505,123,1550,156,1572,115]],[[144,376,173,398,186,369],[429,305,464,331,479,297],[756,229,792,258,810,223],[1129,161,1167,193,1187,155],[1506,122,1550,157,1574,114]],[[146,374,175,398,190,369],[436,304,470,331,485,298],[759,228,794,259,812,223],[1122,160,1160,192,1180,154],[1506,121,1550,156,1573,114]],[[146,374,175,398,191,369],[436,304,470,331,486,298],[758,228,793,258,812,223],[1122,160,1160,192,1179,154],[1505,122,1549,156,1572,114]]],"ondas":[[[147,374,176,398,192,368],[436,304,471,331,487,298],[760,228,795,258,814,222],[1124,160,1163,193,1182,154],[1506,122,1551,156,1572,114]],[[146,374,175,398,191,368],[435,304,469,331,485,297],[758,228,794,259,812,222],[1123,160,1163,193,1181,154],[1506,121,1551,157,1573,114]],[[147,374,176,398,192,369],[435,302,469,329,485,295],[759,229,796,259,813,223],[1121,160,1163,193,1180,153],[1501,120,1549,156,1569,113]],[[146,374,176,396,190,369],[434,305,469,331,483,298],[761,229,798,257,814,223],[1146,161,1187,191,1202,154],[1507,123,1553,156,1574,114]],[[147,374,176,397,192,368],[436,304,470,331,486,298],[761,229,797,259,814,223],[1150,160,1190,193,1208,154],[1533,122,1578,156,1599,114]],[[147,374,176,396,192,368],[436,304,471,331,487,298],[759,229,795,258,813,223],[1124,161,1164,193,1182,154],[1506,122,1551,156,1573,114]]],"rizos":[[[143,373,172,397,184,368],[421,303,456,329,469,297],[750,227,787,258,802,222],[1114,161,1155,194,1170,156],[1498,123,1545,158,1563,116]],[[149,374,177,397,188,369],[434,304,470,331,482,299],[757,229,794,259,807,223],[1119,162,1161,195,1175,156],[1501,123,1549,158,1566,115]],[[147,375,177,398,188,369],[432,304,470,330,481,297],[754,228,795,258,806,221],[1118,161,1164,193,1176,153],[1492,122,1545,158,1561,111]],[[150,373,178,397,189,369],[436,303,471,330,483,298],[763,227,800,258,813,223],[1137,160,1178,194,1193,155],[1527,121,1575,158,1592,114]],[[145,373,173,396,185,368],[425,303,460,329,472,297],[759,227,796,257,810,222],[1126,160,1166,193,1182,155],[1509,122,1557,157,1575,115]],[[149,372,177,396,189,368],[436,303,470,329,484,297],[759,227,794,257,809,222],[1123,162,1163,194,1177,156],[1504,123,1550,158,1569,116]]]}
@@ -331,6 +331,8 @@ function complex(key,i,mode){
  })
  return map
 }
+// qué tan alborotada queda la orilla de los patrones: depende del pelo, no del ancho del cuerpo
+const SUAVE={bajito:1,esbelto:1,fuerte:1,robusto:1,compacto:1,atleta:1,chato:1,fino:1,barba:1.09,sedoso:1.22}
 function marks(key,i,mode){
  const map=new Uint8Array(1080000),fluff=key==='nube',spread=({corto:1,medio:1.1,nube:1.33,largo:1.22,ondas:1.16,chino:1.08,rizos:1.22,duro:1.09,bajito:1.15,esbelto:.94,fuerte:1.8,robusto:1.48,compacto:1.59,sedoso:1.39,atleta:1.52,chato:.91,barba:1.09,fino:1.1})[key]
  const ellipse=(x,y,a,b)=>1-Math.sqrt((x/a)**2+(y/b)**2)
@@ -338,6 +340,7 @@ function marks(key,i,mode){
  anchors[key][i].forEach(([lx,ly,nx,ny,rx,ry],j)=>{
   if(only>=0&&j!==only)return
   const [cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
+  const oreja=key==='bajito'&&mode!==5?forma({z:'orejaD'},medidas(key,i,j),i,key)[0]:null
   const bottom=583,body=bottom-ny,axis=patasEspeciales[key]?(patasEspeciales[key][j][0]+patasEspeciales[key][j][1])/2:mid-D*.06,scale=D*spread
   for(let y=Math.max(0,Math.floor(eye-1.7*D));y<600;y++){
    const v=(y-ny)/body
@@ -345,7 +348,7 @@ function marks(key,i,mode){
     const p=y*1800+x
     if(cache.mask[p]===0)continue
     const h=(y-eye+(x-mid)*tilt)/D
-    const wiggle=(Math.sin(x*1.27+y*.13)+.5*Math.sin(x*.43-y*.05)+.4*Math.sin(x*2+y*.31))*(spread-0.87)*.041
+    const wiggle=(Math.sin(x*1.27+y*.13)+.5*Math.sin(x*.43-y*.05)+.4*Math.sin(x*2+y*.31))*((SUAVE[key]||spread)-0.87)*.041
     const X=(x-mid-(nx-mid)*limit(h/.62))/D+wiggle
     const U=(x-axis)/scale+wiggle,A=Math.abs(U)
     const M=(x-nx)/D+wiggle,H=(y-ny+(x-nx)*tilt)/D
@@ -356,7 +359,7 @@ function marks(key,i,mode){
      const bib=Math.min(.56+.23*Math.sin(v*8)-A,(H-.39-.23*A+.14*Math.sin(U*4))*.7,(.66-v-.3*A)*3+wiggle*2)
      const socks=Math.min(.87-A,(v-(mode===4?(U<0?.746:.82):(U<0?.64:.82))-.024*Math.sin(9*U)+.008*Math.sin(21*U))*3+wiggle*1.6)
      const R=cx+w/2-x-7
-     const tail=key==='sedoso'?Math.min(.21-R/w,v-.46)*3:fluff?Math.min((w*.19-R)/D+(.49-v)*.24,(.44-v)*3+.23*(U-1.7)+wiggle*3,(v-.018)*5):Math.min((w*.083-R)/D+(.92-v)*.89,(v-[.69,.705,.72,.74,.76][j])*6)
+     const tail=key==='sedoso'?Math.min(.19+.17*limit((v-.55)*2.4)**1.5-R/w+.012*Math.sin(v*40),v-.46)*3:fluff?Math.min((w*.19-R)/D+(.49-v)*.24,(.44-v)*3+.23*(U-1.7)+wiggle*3,(v-.018)*5):Math.min((w*.083-R)/D+(.92-v)*.89,(v-[.69,.705,.72,.74,.76][j])*6)
      d=Math.max(blaze,face,bib,socks,tail)
      if(mode===4){
       const brow=ellipse(Math.abs(X)-.51,h+.40,.205,.119)*.18
@@ -403,6 +406,7 @@ function marks(key,i,mode){
     }else{
      d=Math.max(ellipse(M,H-.14,.73,.59),ellipse(Math.abs(X)-.5,h-.015,.36,.44),ellipse(X,h-.28,.36,.59))
     }
+    if(oreja&&x>mid&&y<ny+1.2*D){const q=-oreja(x,y)-.16;d=Math.min(d,q);if(cache.tri&&mode===4)cache.tri[p]*=limit(.5+q/.08)}
     const f=limit(.5+d/(mode===3?.46:fluff?.145:.082))
     map[p]=255*f*f*(3-2*f)
    }
@@ -477,9 +481,10 @@ function forma(o,m,i,key){
   return[(x,y)=>{const sube=clamp((565-y)/(h*.45)),lado=sg*(x-c),ancho=h*(1-sube*(lado>0?(izq?.2:.3):.08))+(lado>0&&izq?h*.05:0),punta=y>573?(y-573)*.25:0;return Math.min(ancho-punta-Math.abs(lado)+1,y-top-h*.07*Math.sin((x-c)/h*5))/D*1.6},c-h-3,c+h+4,top-h*.5,589]
  }
  if(z==='cola'&&key==='compacto')return[(x,y)=>Math.min((x-Z+m.w*.085)/D,(.12-Math.abs((y-m.ny)/m.body-.5))*3),Z-m.w*.12,Z,m.ny,600]
- if(z==='cola'&&key==='sedoso')return[(x,y)=>Math.min((x-Z+m.w*.206)/D,((y-m.ny)/m.body-.55)*3),Z-m.w*.24,Z,m.ny,600]
+ if(z==='cola'&&key==='sedoso')return[(x,y)=>{const v=(y-m.ny)/m.body;return Math.min((x-Z+m.w*(.19+.17*clamp((v-.55)*2.4)**1.5))/D,(v-.5)*3)},Z-m.w*.4,Z,m.ny,600]
  if(z==='cola')return[(x,y)=>{const v=(y-m.ny)/m.body,R=Z-x-7,U=(x-m.mid)/D;return key==='nube'?Math.min((m.w*.19-R)/D+(.49-v)*.24,(.5-v)*3+.23*(U-1.7),(v-.018)*5):Math.min((m.w*.1-R)/D+(.92-v)*.89,(v-.64)*6)},m.mid+D,Z,m.ny,600]
- const R=.5;return[(x,y)=>heart((x-m.mid-.02*D)/D/R,(y-m.ny-.3*m.body)/D/R)*R,m.mid-D,m.mid+D,m.ny+.05*m.body,m.ny+.6*m.body]
+ const pies=patasEspeciales[key]?.[m.j],R=key==='compacto'?.4:.5,X=pies?(pies[0]+pies[1])/2:m.mid+.02*D,V={compacto:.56,sedoso:.43}[key]||.3
+ return[(x,y)=>heart((x-X)/D/R,(y-m.ny-V*m.body)/D/R)*R,X-D,X+D,m.ny+.05*m.body,m.ny+.85*m.body]
 }
 function manchas(d,key,i,j){
  const m=medidas(key,i,j),{mask,shade,under,coat:c}=cache,W=1800,D=m.D,ancho=key==='nube'?.17:.1
@@ -504,7 +509,28 @@ const rgb=c=>[1,3,5].map(k=>parseInt(c.slice(k,k+2),16))
 const conOjos=()=>nariz||ojos.some(o=>o.c||o.p)
 // el iris es lo único muy naranja junto al ojo: se reconoce por su color, no por un círculo fijo
 // el borde de la nariz es mezcla de nariz y pelo: se separan para que el pelo de alrededor tome su color completo
-function contorno(key,i){if(key==='fino'||patasEspeciales[key])return
+// ojos de las caritas y cuerpos especiales: [izquierda, derecha, arriba, abajo] en distancias entre ojos, desde el centro
+const OJO={chato:[[-.78,-.28,-.115,.325],[.316,.78,-.275,.165]],barba:[[-.79,-.27,-.06,.325],[.33,.765,-.3,.137]],fino:[[-.81,-.231,-.07,.36],[.386,.757,-.41,.16]],bajito:[[-.79,-.228,-.098,.368],[.332,.714,-.307,.192]],esbelto:[[-.806,-.203,-.098,.348],[.388,.741,-.402,.168]],fuerte:[[-.705,-.321,-.105,.208],[.353,.692,-.157,.15]],robusto:[[-.747,-.303,-.127,.235],[.343,.727,-.182,.18]],compacto:[[-.808,-.284,-.167,.258],[.311,.801,-.205,.21]],sedoso:[[-.816,-.284,-.155,.281],[.3,.809,-.228,.206]],atleta:[[-.802,-.24,-.09,.35],[.347,.757,-.269,.19]]}
+function caja(key,i,j,e){const A=anchors[key][i][j],D=A[4]-A[0],[a,b,c,d]=OJO[key][e];return{x:(A[0]+A[4])/2+(a+b)/2*D,y:(A[1]+A[5])/2+(c+d)/2*D,w:(b-a)*D,h:(d-c)*D}}
+// todo lo cálido que no sea iris, lengua ni oreja rosa es pelo: toma el color completo y no deja orillas naranjas
+function limpia(key,i){
+ const {mask,original:o,under}=cache
+ bounds[key][i].forEach(([cx,w],j)=>{
+  const E=[0,1].map(e=>caja(key,i,j,e)),[lx,,nx,ny,rx]=anchors[key][i][j],D=rx-lx
+  for(let y=0;y<600;y++)for(let x=Math.max(0,Math.floor(cx-w/2));x<Math.min(1800,cx+w/2);x++){
+   const p=y*1800+x,k=4*p;if(under[k+2]>under[k]+4)continue
+   const R=o[k],G=o[k+1],B=o[k+2],rg=R-G,l=.3*R+.59*G+.11*B
+   if(E.some(m=>Math.hypot((x-m.x)/m.w*2.1,(y-m.y)/m.h*2.1)<1)){ // el ojo no se pinta; el cachete que lo tapa sí
+    mask[p]=R-B>45&&l>115&&rg<G-B?255:0;continue
+   }
+   if(mask[p]>=250||R-B<12||l<90&&R-B<32&&Math.hypot((x-nx)/.3,(y-ny)/.2)<D)continue
+   const rosa=R>185&&rg>10&&G-B<.5*rg?1:clamp((rg-(G-B)*1.48-7)/14)*clamp((rg-19)/15)*clamp((R-105)/50)
+   const f=Math.round(255*clamp((R-B-12)/16)*(1-rosa))
+   if(f>mask[p]){mask[p]=f;if(!rosa){under[k]=32;under[k+1]=27;under[k+2]=28}}
+  }
+ })
+}
+function contorno(key,i){if(OJO[key]){if(!cache.nariz){cache.nariz=true;limpia(key,i)}return}
  const {mask,original:o,under}=cache;if(cache.nariz)return;cache.nariz=true
  for(const A of anchors[key][i]){
   const nx=A[2],ny=A[3],D=A[4]-A[0],W=.6*D,H=.44*D
@@ -539,7 +565,7 @@ function contorno(key,i){if(key==='fino'||patasEspeciales[key])return
 function iris(o,x,y){const k=4*(y*1800+x),r=o[k],g=o[k+1],b=o[k+2];return clamp(((r-g)/(r+1)-.3)/.1)*clamp((r-26)/22)*clamp((r-b-10)/18)}
 function mira(key,i,j){ // dónde cae cada iris: se parte de su lugar normal y se ajusta al dibujo
  const A=anchors[key][i][j],D=A[4]-A[0],o=cache.original,mx=(A[0]+A[4])/2,my=(A[1]+A[5])/2
- return (baseCoat[key]?[[-.49,(A[1]-my)/D,.19],[.49,(A[5]-my)/D,key==="fino"?.15:.185]]:[[-.44,.1,.215],[.495,-.005,.2]]).map(([u,v,w])=>{
+ return [[-.44,.1,.215],[.495,-.005,.2]].map(([u,v,w])=>{
   const rx=w*D,ry=.235*D,X=mx+u*D,Y=my+v*D,pts=[]
   for(let y=Math.round(Y-ry*1.7);y<=Y+ry*1.7;y++)for(let x=Math.round(X-rx*1.7);x<=X+rx*1.7;x++){const q=iris(o,x,y);if(q>.3)pts.push(x,y,q)}
   let best=-1e9,m
@@ -555,8 +581,10 @@ const pintados=()=>ojos.some(o=>o.c||o.p)
 // los ojos van dibujados con curvas, no pixel por pixel: quedan lisos a cualquier tamaño
 function dibujaOjos(g,key,i,j){
  const A=anchors[key][i][j],D=A[4]-A[0];cache.mira=cache.mira||{}
- const M=cache.mira[j]=cache.mira[j]||mira(key,i,j)
+ const M=OJO[key]?[0,1].map(e=>({x:(e?-1:1)*.042*D,y:0,rx:.2*D,ry:.235*D})):cache.mira[j]=cache.mira[j]||mira(key,i,j)
  M.forEach((m,e)=>{
+  g.save()
+  if(OJO[key]){const c=caja(key,i,j,e);g.translate(c.x,c.y+.062*c.h);g.scale(c.w/D/.5,c.h/D/.455)} // el mismo ojo, a la medida de esta carita
   const v=ojos[e],tono=(c,f,l=0)=>'rgb('+c.map(h=>Math.round(Math.min(255,h*f+l)))+')',base=rgb(v.c||'#b0581c'),otro=rgb(v.d)
   const disco=c=>{const q=g.createRadialGradient(0,.5,.05,0,.06,1.02);q.addColorStop(0,tono(c,1.12,26));q.addColorStop(.5,tono(c,1));q.addColorStop(.8,tono(c,.72));q.addColorStop(.93,tono(c,.42));q.addColorStop(1,tono(c,.18));return q}
   const sg=e?1:-1,cx=m.x+sg*.042*D,cy=m.y,E=(x,y,a,b,t=0)=>{g.beginPath();g.ellipse(x,y,a*D,b*D,t,0,7)}
@@ -576,12 +604,12 @@ function dibujaOjos(g,key,i,j){
   g.beginPath();g.arc(0,-.04,.6,0,7);g.fillStyle='#0d0809';g.fill()
   g.restore();g.restore()
   g.beginPath();g.arc(m.x+(e?.0:.055)*D,m.y-.065*D,.052*D,0,7);g.fillStyle='#fff';g.fill()
-  g.beginPath();g.arc(m.x-(e?.07:.03)*D,m.y+.1*D,.018*D,0,7);g.fillStyle='rgba(255,255,255,.55)';g.fill()
+  g.beginPath();g.arc(m.x-(e?.07:.03)*D,m.y+.1*D,.018*D,0,7);g.fillStyle='rgba(255,255,255,.55)';g.fill();g.restore()
  })
 }
 function cara(d,key,i,j){
  const o=cache.original,A=anchors[key][i][j],D=A[4]-A[0]
- if(ojos.some(v=>v.c||v.p))mira(key,i,j).forEach((m,e)=>{
+ if(!OJO[key]&&ojos.some(v=>v.c||v.p))mira(key,i,j).forEach((m,e)=>{
   const v=ojos[e];if(!v.c&&!v.p)return
   const uno=v.c?rgb(v.c):null,dos=v.p?rgb(v.d):null,giro=(e?.58:.42)*Math.PI // el cuartito va abajo: arriba lo taparía el párpado
   for(let y=Math.floor(m.y-m.ry*1.2);y<=m.y+m.ry*1.2;y++)for(let x=Math.floor(m.x-m.rx*1.2);x<=m.x+m.rx*1.2;x++){
@@ -744,7 +772,7 @@ const key=names[t],b=bounds[key],[x,w]=b?b[e][s]:[[178,256],[474,302],[800,320],
 // se pinta al doble para que en pantallas finas no se vean cuadritos
 ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingQuality='high'
 ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);ctx.drawImage($('row'),x-w/2,0,w,600,255-w/2,15,w,600)
-if(b&&!baseCoat[key]&&pintados()&&cache.id===key+'-integrado.webp:'+e){ctx.translate(255-x,15);dibujaOjos(ctx,key,e,s)}
+if(b&&pintados()&&cache.id===key+'-integrado.webp:'+e){ctx.translate(255-x,15);dibujaOjos(ctx,key,e,s)}
 }
 for(const [k,v] of [['size',sizes],['coat',coats],['ears',ears]])v.forEach((n,j)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=j;else if(k==='ears')e=j;else{if(j&&j<9&&(t||last)>=9)e=classicEar;t=j;if(t)last=t}paint()};if(k==='coat'&&j>=12){$('builds').append(x)}else if(k==='coat'&&j>=9){x.textContent=n.split(' · ')[0];$('faces').append(x)}else $(k).append(x)})
 $('next').onclick=()=>{t=t?0:last;paint()};queueMicrotask(()=>{restore();paint()})
