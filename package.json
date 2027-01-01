@@ -11,7 +11,6 @@
     "lab": "npm run dev",
     "test:visitas": "node --test --experimental-test-module-mocks netlify/functions/tests/visitas.test.mjs",
     "test:motionlab": "node --test proyectos/mediapipe-lab/tests/*.test.mjs",
-    "test:ideas": "node --test proyectos/mapa-ideas/tests/*.test.mjs",
     "test:recibo": "node --test proyectos/recibo-musical/tests/*.test.mjs"
   },
   "dependencies": {

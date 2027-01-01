@@ -149,6 +149,15 @@
     "type": "Tool"
   },
   "mapa-ideas": {
-    "hidden": true
+    "title": "Mapa de ideas",
+    "description": {
+      "en": "Private map of my ideas and where they stand.",
+      "es": "Mapa privado de mis ideas y dónde se quedaron. Solo lo abre Paulette.",
+      "fr": "Carte privée de mes idées et de leur état.",
+      "pt": "Mapa privado das minhas ideias e onde pararam.",
+      "de": "Private Karte meiner Ideen und ihres Stands."
+    },
+    "type": "Private",
+    "url": "https://claude.ai/artifact/SkLAw36txwMnf8pFgcsr7A"
   }
 }
