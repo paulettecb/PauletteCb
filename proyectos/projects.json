@@ -131,6 +131,19 @@
       "url": "proyectos/mediapipe-lab/index.html"
     },
     {
+      "slug": "recibo-musical",
+      "title": "Recibo musical",
+      "description": {
+        "en": "Your Apple Music listening history as a shareable receipt. Processed in your browser.",
+        "es": "Tu historial de Apple Music convertido en un ticket para compartir. Todo se procesa en tu navegador.",
+        "fr": "Votre historique Apple Music en ticket de caisse à partager. Traité dans votre navigateur.",
+        "pt": "Seu histórico do Apple Music em um recibo para compartilhar. Processado no navegador.",
+        "de": "Dein Apple-Music-Verlauf als teilbarer Kassenbon. Verarbeitet im Browser."
+      },
+      "type": "Tool",
+      "url": "proyectos/recibo-musical/index.html"
+    },
+    {
       "slug": "medicina-funcional",
       "title": "Tu cuerpo es una casa",
       "description": {

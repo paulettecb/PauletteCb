@@ -127,6 +127,10 @@ copy(path.join(root, 'proyectos/corpus-penitencia'), path.join(dist, 'proyectos/
 copy(path.join(root, 'proyectos/packages/lector-kyn'), path.join(dist, 'proyectos/packages/lector-kyn'));
 // Mi cielo: carpeta completa. La carta natal NO está aquí, vive en el navegador de Paulette.
 copy(path.join(root, 'proyectos/mi-cielo'), path.join(dist, 'proyectos/mi-cielo'));
+// Recibo musical: solo la página y sus módulos (sin los tests).
+for (const f of ['index.html', 'app.js', 'datos.js']) {
+  copy(path.join(root, 'proyectos/recibo-musical', f), path.join(dist, 'proyectos/recibo-musical', f));
+}
 copy(path.join(root, 'proyectos/projects.json'), path.join(dist, 'proyectos/projects.json'));
 
 console.log('✅ dist/ unificado listo (Netlify y GitHub Pages sirven el mismo contenido).');

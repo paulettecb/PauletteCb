@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibo musical · tu Apple Music en un ticket</title>
+<meta name="description" content="Convierte tu historial de Apple Music en un recibo para compartir. Todo se procesa en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/otf" href="../KYN%20Design%20System/assets/fonts/Friendship-Medium.otf" crossorigin>
+<link rel="preload" as="font" type="font/otf" href="../KYN%20Design%20System/assets/fonts/Farmhouse.otf" crossorigin>
+<style>
+@font-face { font-family: 'Friendship'; src: url('../KYN%20Design%20System/assets/fonts/Friendship-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Farmhouse'; src: url('../KYN%20Design%20System/assets/fonts/Farmhouse.otf') format('opentype'); font-weight: 400; font-display: swap; }
+:root {
+  --periwinkle-50: #F0F2FB; --periwinkle-200: #C9D0ED; --periwinkle-700: #5562A4; --periwinkle-900: #2F3658;
+  --white: #FFFFFF; --paper: #FBFAF7; --ink-900: #2A2933; --ink-700: #4A4955; --pop-magenta: #E85DA0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink-900); font: 16px/1.5 'Hanken Grotesk', system-ui, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+header { text-align: center; margin-bottom: 32px; }
+h1 { font: 500 clamp(44px, 10vw, 72px)/1.1 'Friendship', cursive; color: var(--periwinkle-700); margin: 0; }
+header p { font: 400 22px 'Farmhouse', serif; color: var(--ink-700); margin: 4px 0 0; }
+h2 { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start; }
+.tarjeta { background: var(--white); border: 1px solid var(--periwinkle-200); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+input, select, textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--periwinkle-200); border-radius: 10px; background: var(--white); color: var(--ink-900); }
+fieldset { border: 0; padding: 0; margin: 0; }
+fieldset:disabled { opacity: .45; }
+details summary { cursor: pointer; font-weight: 600; margin-top: 10px; }
+button { width: 100%; font: inherit; font-weight: 900; text-transform: uppercase; padding: 14px; border: 0; border-radius: 999px; background: var(--periwinkle-700); color: var(--white); cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pop-magenta); outline-offset: 2px; }
+#aviso { font-weight: 600; color: var(--periwinkle-900); margin: 8px 0 0; }
+canvas { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto 16px; box-shadow: 0 8px 24px rgba(47, 54, 88, .12); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Recibo musical</h1>
+    <p>tu Apple Music, en un ticket</p>
+  </header>
+  <div class="columnas">
+    <div>
+      <section class="tarjeta">
+        <h2>Opción rápida: pega tu lista</h2>
+        <label for="pegado">Una canción por renglón: Canción - Artista x12</label>
+        <textarea id="pegado" rows="6" placeholder="Canción - Artista x12"></textarea>
+      </section>
+      <section class="tarjeta">
+        <h2>Opción completa: tu historial</h2>
+        <label for="archivo">Archivo CSV de Apple Music</label>
+        <input id="archivo" type="file" accept=".csv,text/csv">
+        <p id="aviso" role="status"></p>
+        <details>
+          <summary>¿Cómo consigo el archivo?</summary>
+          <ol>
+            <li>Entra a <a href="https://privacy.apple.com" rel="noopener">privacy.apple.com</a> con tu Apple ID.</li>
+            <li>Pide una copia de tus datos y marca <strong>Apple Media Services</strong>.</li>
+            <li>Apple te avisa por correo cuando esté lista (puede tardar varios días).</li>
+            <li>Descomprime y busca <strong>Apple Music - Play History Daily Tracks.csv</strong>.</li>
+          </ol>
+          <p>El archivo no se sube a ningún lado: se lee aquí, en tu navegador.</p>
+        </details>
+        <fieldset id="filtros" disabled>
+          <label for="periodo">Periodo</label>
+          <select id="periodo">
+            <option value="30">Últimos 30 días</option>
+            <option value="180">Últimos 6 meses</option>
+            <option value="365">Último año</option>
+            <option value="0">Desde siempre</option>
+          </select>
+          <label for="por">Top de</label>
+          <select id="por">
+            <option value="canciones">Canciones</option>
+            <option value="artistas">Artistas</option>
+          </select>
+        </fieldset>
+      </section>
+      <section class="tarjeta">
+        <h2>Detalles del ticket</h2>
+        <label for="nombre">Nombre del cliente</label>
+        <input id="nombre" maxlength="24" autocomplete="off">
+        <label for="cuantos">Cuántos renglones</label>
+        <select id="cuantos"><option>5</option><option selected>10</option><option>20</option></select>
+      </section>
+    </div>
+    <div>
+      <canvas id="recibo" role="img"></canvas>
+      <button id="descargar" type="button">Descargar imagen</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
+<script defer src="/visitas.js"></script>
+</body>
+</html>
