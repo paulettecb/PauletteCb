@@ -228,6 +228,14 @@ function composeTails(key,i){
   const pos=510*j+dx
   dest.fillStyle='#f2e8ff';dest.fillRect(j*510,0,510,600)
   dest.drawImage(tailBuffer,0,0,W,H,pos+X,Y,W,H)
+  // Retira el halo lila del borde solo donde la cola pasa por detrás.
+  for(let y=0;y<H;y++)for(let u=0;u<W&&X+u<w;u++){
+   const q=4*((Y+y)*w+X+u),z=4*(y*W+u)
+   if(!d[q+3]||p[z+3]<45||d[q+1]<65)continue
+   const srcQ=4*((Y+y)*1800+left+X+u),warm=tailSource[srcQ]-tailSource[srcQ+2]
+   const matte=clamp((warm-24)/60)
+   d[q+3]=Math.round(d[q+3]*matte)
+  }
   buf.clearRect(0,0,510,600);buf.putImageData(patch,0,0);dest.drawImage(tailBuffer,pos,0)
  }
 }
