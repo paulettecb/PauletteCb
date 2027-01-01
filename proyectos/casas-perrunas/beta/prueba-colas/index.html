@@ -1,0 +1,860 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mi manada · KYN</title><style>
+*{box-sizing:border-box}body{margin:0;background:#171b37;color:#fff;font:16px system-ui}main{margin:auto;max-width:860px;padding:18px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}a{color:#fbbcd9}small{letter-spacing:2px;font-weight:bold}h1{font-size:28px;margin:20px 0 8px;letter-spacing:-1px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:18px 0}canvas{border-radius:24px;background:#f2e8ff;width:100%;height:clamp(260px,43svh,460px);object-fit:contain}button{border:1px solid #8185a4;border-radius:15px;min-height:44px;padding:8px 12px;font:inherit;color:inherit;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#ffbada;color:#171b37;font-weight:700}div{display:flex;flex-wrap:wrap;gap:6px}h3{margin:10px 0;font-size:16px}p{color:#d6dafa;line-height:1.4;font-size:14px}img{width:100%;border-radius:16px}#next{margin-top:18px;background:#aeb9ff;color:#171b37;width:100%}@media(max-width:650px){section{display:block;margin:10px 0}button{font-size:14px;padding:7px 9px}h1{font-size:23px;margin-top:12px}canvas{height:34svh}#next{margin-top:12px}}
+:is(#colors,#spots,#thirds,#pinceles){gap:5px}:is(#colors,#spots,#thirds,#pinceles) button{border-radius:50%;width:36px;min-height:36px;padding:0;border:2px solid #ffffff55}:is(#colors,#spots,#thirds,#pinceles) button[aria-pressed=true]{outline:2px solid #ffbada;outline-offset:1px}:is(#colors,#spots,#thirds,#pinceles) button:focus-visible{outline:3px solid white}#personal{align-items:center;margin-top:9px}#custom{width:44px;height:40px;background:none;border:0;padding:1px;cursor:pointer}#tone{color:#ffbfdf}#pal{margin-top:16px}#pal[hidden]{display:none}@media(max-width:650px){:is(#colors,#spots,#thirds,#pinceles){display:grid;grid-template-columns:repeat(6,1fr)}:is(#colors,#spots,#thirds,#pinceles) button{width:40px;min-height:40px}}#accentBox{align-items:center;gap:9px;margin-top:8px}#accent,#third{width:44px;height:40px;padding:1px;background:none;border:0}#patterns button:disabled{opacity:.55;cursor:default}@media(min-width:651px){#view{position:sticky;top:20px;align-self:start}}@media(max-width:650px){#view{position:sticky;top:0;z-index:2;height:30svh}}@media(max-height:460px){#view{position:static}}#mirada{margin-top:22px;border-top:1px solid #8185a455;padding-top:6px}:is(#iris,#iris2,#nariz) button{display:flex;align-items:center;gap:7px}:is(#iris,#iris2,#nariz) i{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff88}#unoauno{margin-top:22px;border-top:1px solid #8185a455;padding-top:6px}#pincel{width:44px;height:40px;padding:1px;background:none;border:0}#poner{width:100%;margin-top:12px;font-weight:700}#view.poner{cursor:crosshair;outline:3px dashed #ffbada;outline-offset:-3px}button:disabled{opacity:.5;cursor:default}#shuffle{width:100%;margin-top:12px;background:#aeb9ff;color:#171b37;font-weight:700}</style><main><header><small>KYN · PRUEBA DE COLAS</small><a href="../bases/">Volver al constructor</a></header><h1 id="name"></h1><section><canvas width="1020" height="1260" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><h3>O elige una carita especial</h3><div id="faces"></div><small>Cada carita incluye su pelaje. Para volver, elige un pelaje arriba.</small><h3>Complexiones especiales</h3><div id="builds"></div><small>El cuerpo ya incluye el pelaje y las orejas compatibles. Para un gigante peludo, elige Gigante y Esponjado.</small><section id="variants" style="display:block;margin:0"><h3>3. Elige las orejas</h3><div id="ears"></div><h3>Elige la cola</h3><div id="tails"></div><p id="tailNote" aria-live="polite"></p></section><article id="pal"><h3>4. Color base · <span id="tone"></span></h3><div id="colors"></div><div id="personal"><input id="custom" type="color" value="#8877cc" aria-label="Elige otro color"><button id="useCustom">Personalizado</button></div><h3>5. Patrón</h3><div id="patterns"></div><article id="complejo" hidden><h3>Ideas rápidas</h3><div id="quick"></div><button id="shuffle">🎲 Redistribuir manchas</button><h3>Cantidad</h3><div id="cant"></div><h3>Tamaño</h3><div id="tam"></div><h3>Combínalo con</h3><div id="extra"></div></article><article id="accentBox"><h3>6. Color de las manchas · <span id="spotName" style="color:#ffbfdf"></span></h3><div id="spots"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="accent">Personalizar manchas</label></article><article id="thirdBox"><h3>7. Cejas, mejillas y patas · <span id="thirdName" style="color:#ffbfdf"></span></h3><div id="thirds"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="third">Personalizar tercer color</label></article><article id="mirada"><h3>👀 Ojos</h3><div id="cual"></div><h3 id="irisT">Color</h3><div id="iris"></div><h3>Pedacito de otro color</h3><div id="pedazo"></div><div id="iris2" style="margin-top:8px"></div><h3>Ideas rápidas</h3><div id="miradas"></div><h3>Nariz</h3><div id="nariz"></div></article><article id="unoauno"><h3>✨ Manchas una por una · <span id="pincelName" style="color:#ffbfdf"></span></h3><p style="margin:0 0 8px">Elige un color y luego la zona. Izquierda y derecha son como tú lo ves.</p><div id="pinceles"></div><label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px"><input type="color" id="pincel">Otro color</label><p id="limite" role="status" hidden>Ya tienes 40 manchas. Quita una para agregar otra.</p><div id="zonas"></div><button id="poner" aria-pressed="false">👆 Poner manchas picándole al perrito</button><article id="dedo" hidden><h3>Forma</h3><div id="figura"></div><h3>Tamaño de la mancha</h3><div id="grueso"></div></article><div style="margin-top:10px"><button id="sorpresa">🎲 Sorpréndeme</button><button id="deshacer">↩️ Quitar la última</button><button id="limpia">🧹 Borrar todas</button></div></article></article><button id="next">Comparar con el cuerpo base</button></aside></section><h3 id="all"></h3><canvas id="tailRow" hidden width="2550" height="600" style="height:auto" aria-label="Comparación con cola personalizada"></canvas><canvas id="row" width="1800" height="600" style="height:auto" aria-label="Comparación de los cinco tamaños"></canvas></main>
+<script>
+const $=k=>document.getElementById(k),sizes=['Mini','Pequeño','Mediano','Grande','Gigante'],coats=["Pelón","Corto liso","Duro","Medio lacio","Medio chino","Largo lacio","Largo ondulado","Largo chino","Esponjado"],ears=['Erguidas en punta','Punta doblada','Caídas cortas','Caídas largas','Hacia atrás (en rosa)','Erguidas redondeadas']
+const names=["","corto","duro","medio","chino","largo","ondas","rizos","nube"],bounds={"corto":[[[175,169],[472,222],[799,225],[1162,270],[1553,354]],[[175,179],[466,231],[793,237],[1163,274],[1554,355]],[[173,175],[471,228],[794,244],[1160,281],[1551,360]],[[173,177],[470,225],[794,245],[1162,275],[1556,361]],[[174,171],[473,220],[800,232],[1165,274],[1558,358]],[[172,175],[470,220],[794,232],[1160,272],[1552,356]]],"duro":[[[179,196],[481,249],[808,254],[1175,303],[1564,394]],[[175,205],[477,254],[801,265],[1175,301],[1564,391]],[[176,201],[473,260],[805,257],[1175,301],[1564,393]],[[173,208],[474,261],[800,270],[1170,310],[1564,393]],[[182,194],[481,249],[809,252],[1174,301],[1564,393]],[[181,192],[480,248],[808,252],[1174,302],[1564,393]]],"medio":[[[179,188],[481,241],[807,248],[1173,298],[1563,385]],[[177,193],[481,242],[803,257],[1173,298],[1562,384]],[[177,194],[479,244],[805,252],[1175,297],[1565,385]],[[174,198],[473,252],[797,266],[1171,297],[1563,386]],[[180,187],[480,240],[809,245],[1173,296],[1563,386]],[[179,188],[481,241],[809,245],[1173,297],[1563,385]]],"chino":[[[178,193],[479,246],[806,252],[1172,304],[1560,392]],[[174,200],[478,247],[800,265],[1172,302],[1560,393]],[[175,197],[473,255],[800,264],[1173,301],[1562,393]],[[170,206],[472,260],[795,274],[1173,303],[1562,395]],[[181,185],[479,245],[807,251],[1172,303],[1560,392]],[[175,197],[479,244],[805,253],[1171,301],[1560,393]]],"largo":[[[180,198],[474,267],[802,286],[1162,335],[1555,419]],[[178,204],[471,266],[802,286],[1165,334],[1557,421]],[[177,192],[474,262],[799,278],[1165,327],[1558,411]],[[174,207],[475,266],[799,284],[1167,328],[1559,412]],[[182,193],[474,263],[803,280],[1164,327],[1556,411]],[[180,194],[472,260],[804,282],[1166,333],[1558,417]]],"ondas":[[[177,199],[476,249],[809,265],[1170,313],[1562,407]],[[174,202],[472,254],[802,276],[1169,314],[1562,407]],[[174,202],[473,255],[800,283],[1169,317],[1562,406]],[[172,207],[470,259],[801,277],[1172,321],[1564,405]],[[181,188],[476,249],[809,262],[1193,320],[1588,407]],[[181,188],[476,249],[808,264],[1170,314],[1561,406]]],"rizos":[[[176,186],[463,249],[793,268],[1156,309],[1548,398]],[[180,187],[472,252],[798,262],[1165,309],[1555,395]],[[173,189],[466,243],[793,267],[1160,304],[1551,392]],[[172,190],[468,246],[795,262],[1166,300],[1568,383]],[[177,177],[467,245],[798,257],[1164,301],[1557,384]],[[178,183],[469,247],[797,259],[1160,301],[1551,386]]],"nube":[[[183,210],[478,268],[804,302],[1167,350],[1563,424]],[[188,212],[479,274],[813,312],[1170,346],[1569,430]],[[186,215],[480,274],[815,306],[1181,351],[1570,427]],[[182,233],[476,289],[805,325],[1176,349],[1560,415]],[[188,208],[482,272],[816,297],[1184,352],[1577,429]],[[188,211],[481,269],[808,301],[1168,348],[1559,415]]]}
+names.push('chato','barba','fino')
+coats.push('Hocico chato · Corto liso','Barba y cejas · Duro','Hocico alargado · Corto liso')
+Object.assign(bounds,{"chato":[[[170,188],[466,233],[797,246],[1160,285],[1550,374]],[[170,188],[466,233],[797,246],[1160,285],[1550,374]]],"barba":[[[170,222],[466,267],[797,280],[1160,319],[1550,408]],[[170,222],[466,267],[797,280],[1160,319],[1550,408]]],"fino":[[[170,188],[466,233],[797,246],[1160,285],[1550,374]]]})
+const baseCoat={chato:'corto',barba:'duro',fino:'corto'}
+
+const tipos={
+ bajito:[3],esbelto:[4],fuerte:[4],robusto:[2],compacto:[5],sedoso:[3],atleta:[0,2],fino:[4],chato:[0,1],barba:[0,1]
+}
+const earType=(key,row)=>tipos[key]?.[row]??row
+names.push(...["bajito","esbelto","fuerte","robusto","compacto","sedoso","atleta"])
+coats.push('Alargado y bajito · Salchicha','Esbelto · Galgo','Pecho ancho · Pitbull','Robusto · Rottweiler','Compacto y chato · Bulldog francés','Bajito y peludo · Shih tzu','Atlético · Dóberman')
+Object.assign(bounds,{"bajito":[[[130,258],[411,296],[735,344],[1113.5,405],[1558.5,477]]],"esbelto":[[[130,150],[411,178],[734.5,205],[1113,228],[1558,264]]],"fuerte":[[[129.5,215],[411,280],[735,308],[1113,360],[1558,424]]],"robusto":[[[130,208],[411,272],[735,306],[1113,344],[1558,414]]],"compacto":[[[129.5,207],[411,260],[734.5,301],[1113.5,347],[1558.5,401]]],"sedoso":[[[129.5,239],[411,288],[735,330],[1113.5,383],[1558.5,439]]],"atleta":[[[129.5,159],[410.5,193],[734.5,221],[1113,246],[1558.5,283]],[[129.5,157],[410.5,191],[735,220],[1113.5,245],[1558,280]]]})
+Object.assign(baseCoat,{bajito:'corto',esbelto:'corto',fuerte:'corto',robusto:'corto',compacto:'corto',sedoso:'largo',atleta:'corto'})
+const patasEspeciales={
+ bajito:[[70,112,17],[341,390,19],[651,711,22],[1019,1085,26],[1440,1524,31]],
+ esbelto:[[101,124,11],[376,403,13],[701,729,15],[1073,1106,17],[1505,1544,19]],
+ fuerte:[[70,164,23],[333,457,29],[650,785,32],[1014,1180,36],[1438,1645,41]],
+ robusto:[[84,156,29],[349,444,34],[670,775,39],[1041,1164,43],[1465,1614,51]],
+ compacto:[[72,181,26],[345,479,30],[654,818,34],[1020,1209,38],[1448,1671,43]],
+ sedoso:[[80,134,26],[350,422,32],[667,744,36],[1036,1123,40],[1468,1571,45]],
+ atleta:[[97,145,18],[370,430,22],[691,758,24],[1060,1140,26],[1496,1596,28]]
+}
+let classicEar=0
+let s=2,t=1,e=0,last=1
+const imgs={}
+const tones=[['Miel','#efbb79'],['Blanco','#f4f3f1'],['Crema','#f0d9b1'],['Arena','#cca578'],['Canela','#b86833'],['Cobrizo','#994627'],['Café chocolate','#633b2b'],['Café oscuro','#39241e'],['Gris plata','#acaeb4'],['Azul grisáceo','#606978'],['Carbón','#404044'],['Negro','#201f24']]
+let ojos=[{c:'',p:0,d:'#a9dcff'},{c:'',p:0,d:'#a9dcff'}],cual=2,nariz='',propias=[],pincel='#201f24',figura=0,grueso=1,poner=false,job=0,only=-1,color=0,custom='#8877cc',cache={},lastDraw=''
+function pick(j){color=j;paint()}
+tones.forEach(([name,hex],j)=>{
+ const b=document.createElement('button')
+ b.title=name;b.setAttribute('aria-label',name);b.style.backgroundColor=hex;b.onclick=()=>pick(j);$('colors').append(b)
+})
+$('custom').oninput=()=>{custom=$('custom').value;pick(-1)}
+$('useCustom').onclick=()=>pick(-1)
+const clamp=x=>Math.max(0,Math.min(1,x))
+// Orilla limpia: cada pixel del borde es mezcla de pelo y fondo. Se separan los dos
+// (cuánto hay de pelo, color del pelo y color del fondo) para teñir solo el pelo.
+function edges(d,mask,shade,features,original,under,R){
+ const W=1800,N=mask.length,queue=new Int32Array(N),seen=new Uint8Array(N),near=[-1,1,-W,W]
+ const lilac=p=>d[4*p+2]-d[4*p]>4
+ // 1 = fondo: lo que toca la orilla de la imagen y los huecos grandes (entre cola y cuerpo)
+ for(let q=0;q<N;q++){
+  if(seen[q]||!lilac(q))continue
+  let a=0,b=0,face=0,light=0
+  queue[b++]=q;seen[q]=1
+  while(a<b){const p=queue[a++];if(features[p])face++;if(d[4*p+1]>205)light++
+   for(const o of near){const z=p+o;if(z>=0&&z<N&&!seen[z]&&lilac(z)){seen[z]=1;queue[b++]=z}}}
+  if(b<3000&&(b<30||face||light<b*.6))for(let j=0;j<b;j++)seen[queue[j]]=2
+ }
+ const dist=new Uint8Array(N),back=new Int32Array(N),fur=new Int32Array(N).fill(-1)
+ let a=0,b=0
+ for(let p=W;p<N-W;p++)if(seen[p]===1&&near.some(o=>seen[p+o]!==1)){
+  // color de fondo un poco más afuera, donde ya no hay pelo mezclado
+  let z=p
+  for(const o of near)for(let k=3;k>0;k--){const y=p+o*k;if(y>=0&&y<N&&seen[y]===1&&d[4*y+1]>d[4*z+1]){z=y;break}}
+  back[p]=z;queue[b++]=p
+ }
+ while(a<b){const p=queue[a++];if(dist[p]===R)continue
+  for(const o of near){const z=p+o;if(z>=0&&z<N&&seen[z]!==1&&!dist[z]){dist[z]=dist[p]+1;back[z]=back[p];queue[b++]=z}}}
+ const band=b
+ a=0;const inner=new Int32Array(band);let m=0
+ for(let j=0;j<band;j++)if(dist[queue[j]]===R&&mask[queue[j]]>=200){fur[queue[j]]=queue[j];inner[m++]=queue[j]}
+ while(a<m){const p=inner[a++];for(const o of near){const z=p+o;if(z>=0&&z<N&&dist[z]&&dist[z]<=R&&fur[z]<0){fur[z]=fur[p];inner[m++]=z}}}
+ const was=mask.slice()
+ for(let j=0;j<m;j++){
+  const p=inner[j],f=fur[p];if(f===p)continue
+  const k=4*p,u=4*f,g=4*back[p];let dot=0,len=0
+  for(let c=0;c<3;c++){const v=d[u+c]-d[g+c];dot+=(d[k+c]-d[g+c])*v;len+=v*v}
+  const mix=clamp(dot/(len||1))
+  if(d[g+1]+(d[u+1]-d[g+1])*mix-d[k+1]>16&&was[p]<200)continue // rosa de la oreja: no es orilla
+  const part=clamp(mix*1.2),own=clamp((part-.8)/.2)
+  mask[p]=Math.round(part*was[f])
+  shade[p]=Math.round(shade[f]+(shade[p]-shade[f])*own)
+  for(let c=0;c<3;c++){original[k+c]=d[u+c]+(d[k+c]-d[u+c])*own;under[k+c]=d[g+c]}
+ }
+}
+function prepare(row,id){
+ const pixels=row.getImageData(0,0,1800,600),d=pixels.data,N=d.length/4
+ const mask=new Uint8Array(N),shade=new Uint8Array(N),features=new Uint8Array(N)
+ for(let p=0;p<N;p++){
+  const k=4*p,r=d[k],g=d[k+1],b=d[k+2]
+  if(r<56&&g<46&&b<48&&p<1800*485){
+   for(let y=Math.max(0,p-7200);y<=p+7200;y+=1800)for(let z=y-5;z<=y+5;z++)features[z]++
+  }
+ }
+ for(let p=0;p<N;p++){
+  const k=4*p,r=d[k],g=d[k+1],b=d[k+2]
+  if(b-r>4)continue
+  const rg=r-g,gb=g-b
+  let strength=clamp((r-b+3)/32)
+  if(r>231&&g>220&&b>185&&g>=b-1)strength=1
+  const detail=features[p]>0?Math.max(clamp((features[p]-16)/18),Math.max(clamp((113-r)/50),clamp((b-155)/65)*clamp((27-rg)/22),clamp((160-r)/32)*clamp((rg-25)/12))):0
+  const pink=clamp((rg-gb*1.48-5)/15)*clamp((rg-19)/15)
+  mask[p]=Math.round(255*strength*(1-pink)*(1-detail))
+  shade[p]=Math.round(.29*r+.57*g+.14*b)
+ }
+ const original=d.slice(),under=d.slice()
+ edges(d,mask,shade,features,original,under,{nube:12,rizos:9,largo:9,ondas:8}[id.split('-')[0]]||5) // ancho del difuminado de cada pelaje
+ return {id,pixels,mask,shade,original,under,clean:d.slice()}
+}
+const anchors={"corto":[[[145,373,175,395,189,367],[435,304,469,329,484,297],[756,228,793,256,809,221],[1120,163,1161,192,1177,155],[1502,123,1548,156,1568,114]],[[145,373,175,396,188,368],[430,305,465,330,478,298],[753,227,790,256,806,221],[1121,161,1162,192,1180,154],[1503,122,1549,157,1571,114]],[[146,374,176,397,188,368],[434,304,470,329,484,296],[755,228,794,257,809,220],[1113,159,1157,191,1174,150],[1486,121,1536,155,1556,111]],[[146,375,176,398,190,369],[435,305,470,331,486,298],[758,228,795,258,812,221],[1122,159,1165,191,1183,152],[1502,122,1551,156,1572,113]],[[145,374,176,397,189,368],[434,304,471,329,485,296],[757,228,797,257,813,221],[1119,160,1163,192,1180,152],[1502,120,1552,154,1572,111]],[[143,376,172,398,187,370],[431,308,466,333,481,302],[753,234,789,262,807,227],[1116,168,1156,199,1175,160],[1501,130,1549,164,1571,122]]],"medio":[[[147,374,176,398,192,369],[437,304,471,331,488,298],[759,228,795,258,813,222],[1124,160,1163,193,1182,154],[1506,122,1551,156,1573,114]],[[146,375,175,399,189,370],[436,304,470,332,485,298],[758,228,793,259,810,223],[1123,160,1162,193,1180,154],[1505,121,1550,157,1571,114]],[[147,375,176,397,190,369],[437,305,471,330,485,298],[759,229,796,258,812,222],[1142,160,1183,192,1200,154],[1514,122,1558,156,1580,116]],[[146,375,175,398,190,370],[437,304,471,330,486,298],[756,228,792,258,809,222],[1123,160,1162,192,1180,153],[1510,121,1554,156,1575,114]],[[147,374,176,398,191,369],[437,305,470,331,486,298],[758,229,792,258,810,223],[1124,160,1163,192,1181,154],[1511,123,1553,157,1575,115]],[[147,374,175,398,191,369],[437,305,470,330,486,298],[759,229,794,258,812,223],[1124,160,1163,192,1182,154],[1507,121,1551,155,1573,114]]],"nube":[[[142,371,171,393,183,364],[428,301,463,327,475,294],[746,229,784,258,799,221],[1105,166,1147,198,1163,157],[1482,125,1532,160,1551,114]],[[144,374,173,398,184,369],[429,305,463,332,476,300],[751,227,788,256,802,219],[1110,159,1151,192,1167,152],[1500,118,1549,154,1569,109]],[[146,372,176,396,189,367],[432,302,469,329,481,296],[755,226,792,257,808,221],[1116,159,1158,191,1173,152],[1499,120,1548,155,1566,113]],[[144,370,174,394,187,365],[430,301,465,328,480,295],[749,226,787,257,804,220],[1115,159,1156,191,1172,152],[1493,119,1539,155,1559,112]],[[145,373,173,396,186,368],[435,303,470,330,482,297],[759,228,795,258,811,222],[1123,160,1163,192,1179,153],[1508,119,1554,154,1573,111]],[[144,374,173,396,184,369],[430,304,465,331,479,299],[748,232,786,261,803,225],[1105,168,1145,198,1162,161],[1481,129,1527,161,1545,120]]],"duro":[[[147,375,175,398,191,369],[436,305,470,331,486,298],[759,229,795,257,812,223],[1124,161,1163,193,1182,154],[1507,122,1551,156,1573,115]],[[146,374,175,397,190,369],[435,305,469,330,484,298],[758,229,793,256,809,222],[1124,161,1163,192,1181,155],[1507,122,1551,155,1574,115]],[[146,375,175,397,190,370],[426,305,459,330,473,298],[759,228,794,256,811,222],[1124,160,1163,192,1181,156],[1509,122,1552,156,1574,115]],[[147,375,175,397,191,369],[436,305,470,331,486,298],[761,229,795,258,812,223],[1124,161,1163,192,1182,155],[1506,122,1551,156,1573,115]],[[146,375,175,397,190,369],[435,305,470,330,485,299],[759,229,795,257,812,223],[1124,161,1163,192,1182,155],[1506,122,1551,155,1573,115]],[[147,375,175,397,191,369],[436,305,470,331,486,299],[758,229,794,258,812,224],[1125,161,1163,192,1182,155],[1507,123,1551,156,1573,116]]],"largo":[[[143,373,172,396,186,367],[431,303,465,329,479,296],[750,226,786,257,803,220],[1109,158,1150,190,1168,151],[1487,118,1533,153,1552,110]],[[144,373,173,398,187,368],[429,303,464,330,478,296],[751,227,788,258,803,220],[1112,159,1153,192,1169,152],[1494,116,1541,153,1560,108]],[[146,373,175,397,187,367],[435,303,469,329,482,297],[757,227,792,257,807,221],[1120,159,1160,191,1175,153],[1501,118,1548,154,1563,111]],[[147,372,176,396,188,367],[436,303,470,330,484,297],[759,226,794,257,809,221],[1123,159,1162,192,1178,153],[1502,119,1548,156,1566,112]],[[148,373,177,397,189,368],[437,303,470,330,483,297],[759,226,795,257,810,220],[1120,158,1160,191,1175,151],[1493,116,1540,153,1557,108]],[[145,374,174,397,186,368],[433,304,468,331,482,297],[755,229,791,259,807,222],[1111,161,1153,192,1170,153],[1492,120,1539,155,1557,112]]],"chino":[[[146,375,175,398,192,369],[436,305,470,331,487,298],[758,229,794,258,813,223],[1122,161,1160,192,1180,154],[1505,122,1549,156,1572,114]],[[146,374,175,398,191,369],[436,304,470,331,486,298],[758,229,794,259,812,223],[1122,160,1160,192,1179,154],[1504,122,1548,157,1571,114]],[[144,375,174,397,188,369],[421,305,456,331,471,298],[755,229,791,258,809,223],[1122,161,1161,192,1179,154],[1505,123,1550,156,1572,115]],[[144,376,173,398,186,369],[429,305,464,331,479,297],[756,229,792,258,810,223],[1129,161,1167,193,1187,155],[1506,122,1550,157,1574,114]],[[146,374,175,398,190,369],[436,304,470,331,485,298],[759,228,794,259,812,223],[1122,160,1160,192,1180,154],[1506,121,1550,156,1573,114]],[[146,374,175,398,191,369],[436,304,470,331,486,298],[758,228,793,258,812,223],[1122,160,1160,192,1179,154],[1505,122,1549,156,1572,114]]],"ondas":[[[147,374,176,398,192,368],[436,304,471,331,487,298],[760,228,795,258,814,222],[1124,160,1163,193,1182,154],[1506,122,1551,156,1572,114]],[[146,374,175,398,191,368],[435,304,469,331,485,297],[758,228,794,259,812,222],[1123,160,1163,193,1181,154],[1506,121,1551,157,1573,114]],[[147,374,176,398,192,369],[435,302,469,329,485,295],[759,229,796,259,813,223],[1121,160,1163,193,1180,153],[1501,120,1549,156,1569,113]],[[146,374,176,396,190,369],[434,305,469,331,483,298],[761,229,798,257,814,223],[1146,161,1187,191,1202,154],[1507,123,1553,156,1574,114]],[[147,374,176,397,192,368],[436,304,470,331,486,298],[761,229,797,259,814,223],[1150,160,1190,193,1208,154],[1533,122,1578,156,1599,114]],[[147,374,176,396,192,368],[436,304,471,331,487,298],[759,229,795,258,813,223],[1124,161,1164,193,1182,154],[1506,122,1551,156,1573,114]]],"rizos":[[[143,373,172,397,184,368],[421,303,456,329,469,297],[750,227,787,258,802,222],[1114,161,1155,194,1170,156],[1498,123,1545,158,1563,116]],[[149,374,177,397,188,369],[434,304,470,331,482,299],[757,229,794,259,807,223],[1119,162,1161,195,1175,156],[1501,123,1549,158,1566,115]],[[147,375,177,398,188,369],[432,304,470,330,481,297],[754,228,795,258,806,221],[1118,161,1164,193,1176,153],[1492,122,1545,158,1561,111]],[[150,373,178,397,189,369],[436,303,471,330,483,298],[763,227,800,258,813,223],[1137,160,1178,194,1193,155],[1527,121,1575,158,1592,114]],[[145,373,173,396,185,368],[425,303,460,329,472,297],[759,227,796,257,810,222],[1126,160,1166,193,1182,155],[1509,122,1557,157,1575,115]],[[149,372,177,396,189,368],[436,303,470,329,484,297],[759,227,794,257,809,222],[1123,162,1163,194,1177,156],[1504,123,1550,158,1569,116]]]}
+const styles=['Sólido','Bicolor','Puntos fuego','Máscara oscura','Tricolor','Silla de montar','Merle','Atigrado','Dálmata','Moteado']
+let pattern=0,accent=['',tones[1][1],tones[4][1],tones[11][1],tones[1][1],tones[11][1],tones[11][1],tones[7][1],tones[11][1],tones[11][1]],third=tones[4][1]
+// Patrones complejos (6 a 9): semilla = reparto de manchas; tam y cant van de 0 a 2; extra: 0 nada, 1 pecho blanco, 2 pecho blanco y fuego
+let seed=7,tam=1,cant=1,extra=0
+styles.forEach((label,j)=>{
+ const b=document.createElement('button');b.textContent=label
+ b.onclick=()=>{
+  if(pattern===j)return
+
+  pattern=j
+
+
+  $('custom').value=custom
+  paint()
+ }
+ $('patterns').append(b)
+})
+tones.forEach(([name,hex])=>{
+ const b=document.createElement('button')
+ b.title=name;b.setAttribute('aria-label','Manchas · '+name);b.style.backgroundColor=hex
+ b.onclick=()=>{accent[pattern]=hex;paint()};$('spots').append(b)
+})
+const quick={6:[['Blue merle',8,11],['Red merle',3,5]],7:[['Café',4,7],['Dorado',0,6],['Gris',9,11]],8:[['Negro',1,11],['Chocolate',1,6]],9:[['Pecas negras',1,10],['Pecas chocolate',1,6],['Pecas rojas',1,5]]}
+for(const [k,v,set] of [['cant',['Poquitas','Normal','Muchas'],j=>cant=j],['tam',['Chicas','Medianas','Grandes'],j=>tam=j],['extra',['Nada','Pecho blanco','Pecho blanco y fuego'],j=>extra=j]])v.forEach((n,j)=>{
+ const b=document.createElement('button');b.textContent=n;b.onclick=()=>{set(j);paint()};$(k).append(b)
+})
+$('shuffle').onclick=()=>{seed=1+Math.floor(Math.random()*999999);paint()}
+// El perrito se guarda en este dispositivo para que siempre sea el mismo
+// Posición de la cadera en cada recorte. Alturas desde el piso en unidades de talla media.
+const tailLabels=['Original','Delgada y lisa','Con flecos','Esponjada','Rizada','Enroscada','De botón']
+const rects=[[[51,159],[61,219],[61,227],[73,320],[78,418]],[[91,199],[120,291],[122,312],[156,394],[211,548]],[[129,184],[182,278],[183,298],[222,380],[304,522]],[[79,143],[104,215],[103,225],[140,284],[196,393]],[[47,57],[66,76],[70,79],[83,98],[109,130]],[[25,28],[28,36],[27,37],[33,43],[48,56]]]
+const cuts={
+ corto:[72,82,83,77,77],chato:[72,78,79,76,75],fino:[72,80,80,77,76],
+ nube:[300,58,61,64,66,68,67,67,70,73,75,73,72,71],
+ bajito:[55,90,90,87,81],esbelto:[58,68,64,59,59],
+ fuerte:[92,86,85,82,80,79],robusto:[98,88,87,85,80,80],
+ compacto:[149,83,88,91,92,92,96,97,97],
+ sedoso:[117,77,77,76,75,74,73,72],
+ atleta:[84,84,80,75,73,73],
+ largo:[105,83,82,81,80,80,80],rizos:[107,84,84,83,82,81,81],
+ estandar:[107,84,84,82,80,79,79]
+}
+let tail=0,atlas,atlasReady=false,tailBuffer,tailSource,lastTail='',shiftX=0
+const makeCanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function loadTails(){
+ if(atlas)return
+ atlas=new Image()
+ atlas.onload=()=>{atlasReady=true;paint()}
+ atlas.onerror=()=>{atlas=null;tail=0;paint();$('tailNote').textContent='No se pudieron cargar las colas. Vuelve a elegir una para reintentar.'}
+ atlas.src='colas.webp'
+}
+tailLabels.forEach((label,n)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{tail=n;paint()};$('tails').append(b)})
+function fitTail(key,i,j){
+ const [cx,w]=bounds[key][i][j],left=Math.floor(cx-w/2),[start,...edge]=cuts[key]||cuts.estandar
+ const scale=[.69,.92,1,1.26,1.58][j],height=start*scale
+ function rim(y){
+   const t=(y-580+height)/height*(edge.length-1)
+   if(t<0)return w
+   const a=Math.min(edge.length-2,Math.floor(t)),f=Math.min(1,t-a)
+   return w*((1-f)*edge[a]+f*edge[a+1])/100
+ }
+ const kind=tail-1,[tw,th]=rects[kind][j],b=key==='bajito'||key==='compacto'||key==='sedoso'
+ const H=Math.round([151,202,192,144,65,36][kind]*scale*(b?.78:1))
+ const W=Math.round(H*tw/th)
+ const bottom=Math.round(580-scale*([53,52,49,50,48,55][kind]+(key==='compacto'?40:0)))
+ const offset=[.42,.29,.35,.32,.32,.20][kind]
+ let anchor=rim(bottom)
+ const Y=bottom-H
+ for(let y=bottom-5;y<=bottom;y++){let x=Math.floor(rim(y))-1;while(x>w*.45){let q=4*(y*1800+left+x);if(tailSource[q]-tailSource[q+2]>18)break;x--}anchor=Math.min(anchor,x)}
+ const X=Math.min(499-W,Math.round(anchor-W*offset-(kind===5?0:3)))
+ const dx=Math.round((510-Math.max(w,X+W))/2)
+ return {left,w,rim,tw,th,W,H,X,Y,dx,kind}
+}
+function composeTails(key,i){
+ const dest=$('tailRow').getContext('2d'),src=$('row').getContext('2d'),k=tail-1
+ if(!tailBuffer)tailBuffer=makeCanvas(510,600)
+ const buf=tailBuffer.getContext('2d')
+ const id=key+':'+i
+ if(lastTail!==id){lastTail=id;const raw=makeCanvas(1800,600).getContext('2d');raw.drawImage(imgs[key+'-integrado.webp'],0,i*600,1800,600,0,0,1800,600);tailSource=raw.getImageData(0,0,1800,600).data}
+ const zone=propias.find(v=>v.z==='cola')
+ const ink=zone?.c||(color<0?custom:tones[color][1]),lut=ramp(ink),tip=!zone&&(pattern===1||pattern===4)?ramp(accent[pattern]):null
+ for(let j=0;j<5;j++){
+  let {left,w,rim,tw,th,W,H,X,Y,dx}=fitTail(key,i,j)
+  if(j===s)shiftX=dx+w/2-255
+  buf.clearRect(0,0,510,600);buf.save()
+  if(k===4){buf.translate(W,0);buf.scale(-1,1)}
+  buf.drawImage(atlas,j*320,k*560,tw,th,0,0,W,H);buf.restore()
+  const part=buf.getImageData(0,0,W,H),p=part.data
+  if(ink!==tones[0][1]||tip)for(let n=0;n<p.length;n+=4){
+   if(!p[n+3])continue
+   const z=3*Math.min(255,Math.round(.33*p[n]+.55*p[n+1]+.12*p[n+2])),f=tip?clamp((.30-n/4/W/H)*24):0
+   for(let h=0;h<3;h++)p[n+h]=(ink===tones[0][1]?p[n+h]:lut[z+h])*(1-f)+(tip?tip[z+h]*f:0)
+  }
+  const patch=src.getImageData(left,0,w,600),d=patch.data
+  for(let y=0;y<600;y++){
+   const cut=rim(y)
+   for(let x=0;x<w;x++){
+    const q=4*(y*1800+left+x),n=4*(y*w+x)
+    const r=tailSource[q],g=tailSource[q+1],b=tailSource[q+2]
+    const alpha=g<192||r>b+2?1:clamp((225-g)/32)
+    d[n+3]=Math.round(255*alpha*clamp((cut-x)/2))
+   }
+  }
+  // Busca contacto en la base de la cola de botón, incluso en caderas inclinadas.
+  if(k===5){
+   let bestX=X,best=-1
+   for(let step=-Math.ceil(W*.7);step<=Math.ceil(W*.7);step++){
+    let overlap=0,visible=0
+    for(let y=0;y<H;y+=2)for(let u=0;u<W;u+=2){
+     if(p[4*(y*W+u)+3]<100)continue
+     let at=X+step+u
+     if(at<w&&d[4*((Y+y)*w+at)+3]>120){if(y>=H/2)overlap++}
+     else visible++
+    }
+    const score=overlap?visible*Math.min(1,overlap/(W*H*.018)):0
+    if(score>best){bestX=X+step;best=score}
+   }
+   X=bestX
+  }
+  buf.clearRect(0,0,510,600);buf.putImageData(part,0,0)
+  const pos=510*j+dx
+  dest.fillStyle='#f2e8ff';dest.fillRect(j*510,0,510,600)
+  dest.drawImage(tailBuffer,0,0,W,H,pos+X,Y,W,H)
+  buf.clearRect(0,0,510,600);buf.putImageData(patch,0,0);dest.drawImage(tailBuffer,pos,0)
+ }
+}
+
+const save=()=>{try{localStorage.setItem('kyn-colas-v1',JSON.stringify({tail,s,t,e,last,classicEar,color,custom,pattern,accent,third,seed,tam,cant,extra,propias,pincel,ojos,nariz}))}catch{}}
+function restore(){
+ let g;try{g=JSON.parse(localStorage.getItem('kyn-colas-v1')||localStorage.getItem('kyn-beta02'))}catch{}
+ if(!g)return
+ const ok=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b,hex=v=>/^#[0-9a-f]{6}$/i.test(v)
+ if(ok(g.tail,0,6))tail=g.tail;if(ok(g.classicEar,0,5))classicEar=g.classicEar;if(ok(g.s,0,4))s=g.s;if(ok(g.t,0,names.length-1))t=g.t;if(ok(g.e,0,5))e=g.e;if(ok(g.last,1,names.length-1))last=g.last
+ if(ok(g.color,-1,11))color=g.color;if(hex(g.custom))custom=g.custom;if(ok(g.pattern,0,9))pattern=g.pattern
+ if(Array.isArray(g.accent))accent=accent.map((v,j)=>hex(g.accent[j])?g.accent[j]:v);if(hex(g.third))third=g.third
+ if(ok(g.seed,1,999999))seed=g.seed;if(ok(g.tam,0,2))tam=g.tam;if(ok(g.cant,0,2))cant=g.cant;if(ok(g.extra,0,2))extra=g.extra
+ if(hex(g.pincel))pincel=g.pincel
+ const iri=v=>IRIS.some(z=>z[1]===v)
+ if(Array.isArray(g.ojos)&&g.ojos.length===2&&g.ojos.every(o=>o&&iri(o.c)&&ok(o.p,0,2)&&o.d&&iri(o.d)))ojos=g.ojos
+ if(NARIZ.some(z=>z[1]===g.nariz))nariz=g.nariz
+ const num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b
+ if(Array.isArray(g.propias))propias=g.propias.filter(o=>o&&hex(o.c)&&(o.z?ZONAS.some(z=>z[0]===o.z):ok(o.f,0,2)&&ok(o.r,0,2)&&num(o.k,0,7)&&num(o.x,-9,9)&&num(o.y,-9,9))).slice(0,40)
+ $('custom').value=custom
+}
+$('accent').oninput=()=>{accent[pattern]=$('accent').value;paint()}
+tones.forEach(([name,hex])=>{
+ const b=document.createElement('button')
+ b.title=name;b.setAttribute('aria-label','Tercer color · '+name);b.style.backgroundColor=hex
+ b.onclick=()=>{third=hex;paint()};$('thirds').append(b)
+})
+$('third').oninput=()=>{third=$('third').value;paint()}
+tones.forEach(([name,hex])=>{
+ const b=document.createElement('button')
+ b.title=name;b.setAttribute('aria-label','Mancha · '+name);b.style.backgroundColor=hex
+ b.onclick=()=>{pincel=hex;paint()};$('pinceles').append(b)
+})
+$('pincel').oninput=()=>{pincel=$('pincel').value;paint()}
+// misma zona y mismo color: se quita. Otro color: se repinta
+function zona(z){const o=propias.find(o=>o.z===z);if(!o){if(propias.length>=40)return;propias.push({z,c:pincel})}else if(o.c!==pincel)o.c=pincel;else propias=propias.filter(v=>v!==o);paint()}
+queueMicrotask(()=>ZONAS.forEach(([z,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.z=z;b.onclick=()=>zona(z);$('zonas').append(b)}))
+const unos=()=>cual===2?[0,1]:[cual]
+const boton=(k,n,f,c)=>{const b=document.createElement('button');if(c){const i=document.createElement('i');i.style.background=c;b.append(i)}b.append(n);b.onclick=()=>{f();paint()};$(k).append(b);return b}
+queueMicrotask(()=>{
+ ;['Izquierdo','Derecho','Los dos'].forEach((n,j)=>boton('cual',n,()=>cual=j))
+ IRIS.forEach(([n,c])=>boton('iris',n,()=>unos().forEach(e=>ojos[e].c=c),c||'#8a4a1c'))
+ ;['Sin pedacito','Un cuarto','La mitad'].forEach((n,j)=>boton('pedazo',n,()=>unos().forEach(e=>ojos[e].p=j)))
+ IRIS.slice(1).forEach(([n,c])=>{boton('iris2',n,()=>unos().forEach(e=>{ojos[e].d=c;ojos[e].p=ojos[e].p||1}),c)})
+ const H='#a9dcff',A='#e39a1f',par=(a,b)=>()=>{ojos=[a,b].map(([c,p=0,d=H])=>({c,p,d}))}
+ boton('miradas','Azul y cuartito',par([H],[A,1]));boton('miradas','Cuartito y azul',par([A,1],[H]));boton('miradas','Uno y uno',par([H],['']));boton('miradas','Los dos azules',par([H],[H]));boton('miradas','⇄ Cambiar de lado',()=>ojos.reverse());boton('miradas','Originales',par([''],['']))
+ NARIZ.forEach(([n,c])=>boton('nariz',n,()=>nariz=c,c==='m'?'linear-gradient(120deg,#e79a9a 50%,#26262b 50%)':c||'#26262b'))
+})
+for(const [k,v,set] of [['figura',['Irregular','Redonda','Corazón'],j=>figura=j],['grueso',['Chica','Mediana','Grande'],j=>grueso=j]])v.forEach((n,j)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{set(j);paint()};$(k).append(b)})
+$('poner').onclick=()=>{poner=!poner;paint()}
+$('deshacer').onclick=()=>{propias.pop();paint()}
+$('limpia').onclick=()=>{propias=[];paint()}
+$('sorpresa').onclick=()=>{ // de dos a cuatro zonas, nunca las dos del mismo par
+ const pares=[['orejaI','orejaD'],['ojoI','ojoD','caraI','caraD'],['hombroI','hombroD'],['caderaI','caderaD'],['pataI','pataD'],['cola'],['corazon']].sort(()=>Math.random()-.5).slice(0,2+Math.floor(Math.random()*3))
+ propias=pares.map(v=>({z:v[Math.floor(Math.random()*v.length)],c:pincel}));paint()}
+$('view').onclick=ev=>{
+ const key=names[t];if(!poner||!anchors[key]||!lastDraw||!lastDraw.startsWith(key+'-integrado.webp:'+e+':'))return
+ const b=$('view').getBoundingClientRect(),z=Math.min(b.width/510,b.height/630),[x0]=bounds[key][e][s]
+ const x=(ev.clientX-b.left-(b.width-510*z)/2)/z-255+x0-shiftX,y=(ev.clientY-b.top-(b.height-630*z)/2)/z-15
+ const [lx,ly,nx,ny,rx,ry]=anchors[key][e][s],[cx,w]=bounds[key][e][s],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
+ if(Math.abs(x-cx)>w/2||y<0||y>590)return
+ const px=(cache.id===key+'-integrado.webp:'+e?cache.clean.subarray((Math.round(y)*1800+Math.round(x))*4):$('row').getContext('2d').getImageData(Math.round(x),Math.round(y),1,1).data)
+ if(px[2]-px[0]>4&&px[2]>225)return // le picó al fondo
+ if(propias.length>=40)return
+ const h=y<ny+.55*D?1:0,n=v=>Math.round(v*1000)/1000
+ propias.push({f:figura,r:grueso,k:n(Math.random()*6.28),c:pincel,h,x:n(h?(x-mid)/D:(x-cx)/w),y:n(h?(y-eye+(x-mid)*tilt)/D:(y-ny)/(583-ny))});paint()
+}
+const hash=(x,y,k)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(k+seed*101,1274126177);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296}
+const noise=(x,y,k)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,p=u*u*(3-2*u),q=v*v*(3-2*v),l=hash(a,b,k),m=hash(a,b+1,k);const t=l+(hash(a+1,b,k)-l)*p;return t+(m+(hash(a+1,b+1,k)-m)*p-t)*q}
+// Lunares uno por uno, como en los dibujados a mano: óvalos sueltos a lo largo del pelo, unos grandes
+// y otros chicos, sin encimarse y dejando limpios ojos, hocico y patitas.
+function spots(map,key,i,j,freckles){
+ const [lx,ly,nx,ny,rx,ry]=anchors[key][i][j],[cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2
+ const {dx,dy}=cache.coat,W=1800,size=[.74,1,1.32][tam],list=[],top=Math.max(0,eye-2.2*D),tries=freckles?2600:1100
+ const gap=(freckles?[.17,.1,.055]:[.42,.28,.15])[cant]*D
+ for(let n=0;n<tries;n++){
+  const x=cx+(hash(n,j,1)-.5)*w,y=top+hash(n,j,2)*(590-top),p=(y|0)*W+(x|0)
+  if(cache.mask[p]<250||cache.coat.soft[p]<118)continue // ni afuera ni en los pliegues entre patas
+  const h=hash(n,j,3),part=n/tries
+  let R=D*size*(freckles?.028+.05*h*h:part<.05?.2+.05*h:part<.3?.125+.05*h:.065+.045*h)
+  const head=Math.hypot(x-mid,(y-eye)*.9)/D
+  if(head<1.15&&!freckles)R*=.72
+  if(Math.min(Math.hypot(x-lx,y-ly),Math.hypot(x-rx,y-ry))<.33*D+R)continue
+  if(!freckles&&Math.hypot((x-nx)/.75,(y-ny-.3*D)/.68)<D+R)continue // ni barbita
+  if(Math.hypot((x-nx)/.62,(y-ny-.12*D)/.46)<D+R&&(!freckles||hash(n,j,4)<.7))continue
+  if(!freckles&&y>583-.27*D)continue
+  const v=(y-ny)/(583-ny)
+  if(v>.12&&v<.72&&Math.abs(x-mid)<.42*D&&hash(n,j,5)<.62)continue
+  if(freckles&&noise(x/D*1.1,y/D*1.1,91)*.8+.28*Math.max(0,v*1.5-.7)+(head<1.2?.12:0)<[.5,.4,.27][cant]+.2*hash(n,j,6))continue
+  if(list.some(o=>Math.hypot(o[0]-x,o[1]-y)<o[2]+R+gap*(.6+.8*hash(n,j,7))))continue
+  list.push([x,y,R])
+  const edge=Math.min(D*(key==='nube'?.13:.08),R) // orilla degradada, proporcional al perro
+  const q=(y>>1)*900+(x>>1),c=dx[q],d=dy[q],long=1.12+.3*hash(n,j,8),a=hash(n,j,9)*6.28,B=R*1.7+5
+  for(let Y=Math.max(0,Math.floor(y-B));Y<Math.min(600,y+B);Y++)for(let X=Math.floor(x-B);X<x+B;X++){
+   const z=Y*W+X;if(!cache.mask[z])continue
+   const u=((X+.5-x)*c+(Y+.5-y)*d)/long,t=(Y+.5-y)*c-(X+.5-x)*d,g=Math.atan2(t,u)
+   const f=.5+(R*(1+.06*Math.sin(2*g+a)+.05*Math.sin(3*g-a))-Math.hypot(u,t))/edge,g2=Math.min(1,f)
+   if(f>0)map[z]=Math.max(map[z],255*g2*g2*(3-2*g2)*(freckles?.72+.24*hash(n,j,10):1))
+  }
+ }
+}
+// Dirección del pelo en cada punto (leída del dibujo) y mechones: con eso las manchas se peinan
+// y la orilla queda de pelitos, no de calcomanía.
+function coat(shade,mask){
+ const W=1800,H=600,w=900,h=300,N=w*h,half=new Float32Array(N)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=y*2*W+x*2;half[y*w+x]=(shade[p]+shade[p+1]+shade[p+W]+shade[p+W+1])/4}
+ const blur=(src,w,h,R)=>{const mid=new Float32Array(w*h),out=new Float32Array(w*h),n=2*R+1
+  for(let y=0;y<h;y++){let t=0;const o=y*w;for(let x=-R;x<=R;x++)t+=src[o+Math.max(0,x)];for(let x=0;x<w;x++){mid[o+x]=t/n;t+=src[o+Math.min(w-1,x+R+1)]-src[o+Math.max(0,x-R)]}}
+  for(let x=0;x<w;x++){let t=0;for(let y=-R;y<=R;y++)t+=mid[Math.max(0,y)*w+x];for(let y=0;y<h;y++){out[y*w+x]=t/n;t+=mid[Math.min(h-1,y+R+1)*w+x]-mid[Math.max(0,y-R)*w+x]}}
+  return out}
+ let a=new Float32Array(N),b=new Float32Array(N)
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const q=y*w+x;if(mask[y*2*W+x*2]<200)continue
+  const u=Math.max(-30,Math.min(30,half[q+1]-half[q-1])),v=Math.max(-30,Math.min(30,half[q+w]-half[q-w]));a[q]=u*u-v*v+5;b[q]=2*u*v}
+ a=blur(a,w,h,3);b=blur(b,w,h,3)
+ const dx=new Float32Array(N),dy=new Float32Array(N)
+ for(let q=0;q<N;q++){const t=.5*Math.atan2(b[q],a[q])+Math.PI/2;let x=Math.cos(t),y=Math.sin(t);if(y<0){x=-x;y=-y}dx[q]=x;dy[q]=y}
+ const at=(x,y)=>(y>>1)*w+(x>>1),rnd=new Uint8Array(W*H);let g=12345
+ for(let p=0;p<rnd.length;p++){g=Math.imul(g^g>>>15,2246822519)+p|0;rnd[p]=(g^g>>>13)&255}
+ const lock=new Float32Array(W*H)
+ for(let p=0;p<lock.length;p++){if(!mask[p])continue
+  let t=0,n=0
+  for(const way of[1,-1]){let x=p%W,y=p/W|0;for(let k=0;k<12;k++){
+   const X=Math.max(0,Math.min(W-2,x|0)),Y=Math.max(0,Math.min(H-2,y|0)),u=x-X,v=y-Y,z=Y*W+X
+   t+=(rnd[z]*(1-u)+rnd[z+1]*u)*(1-v)+(rnd[z+W]*(1-u)+rnd[z+W+1]*u)*v;n++
+   const q=at(X,Y);x+=dx[q]*way;y+=dy[q]*way;if(x<0||y<0||x>=W||y>=H)break}}
+  lock[p]=Math.max(-1,Math.min(1,(t/n-127.5)/34))
+ }
+ const soft=blur(shade,W,H,3)
+ return{dx,dy,lock,soft}
+}
+// El pelo cae en una sola dirección: cada punto toma el color de donde NACE su pelito, un poco más arriba.
+// Así los pelos claros entran por arriba de la mancha y los oscuros salen en punta por abajo.
+function comb(map,key,i,much,tuft){
+ const {dx,dy,lock}=cache.coat,W=1800,out=new Uint8Array(map.length)
+ const long={corto:7,medio:12,duro:13,largo:20,ondas:18,chino:8,rizos:14,nube:19}[baseCoat[key]||key]
+ anchors[key][i].forEach(([lx,,,,rx],j)=>{
+  if(only>=0&&j!==only)return
+  const [cx,w]=bounds[key][i][j],L=long*much*(rx-lx)/56
+  for(let y=0;y<600;y++)for(let X=Math.max(0,Math.floor(cx-w/2));X<Math.min(W,cx+w/2);X++){
+   const p=y*W+X;if(!cache.mask[p])continue
+   const end=L*Math.pow(.5+.5*lock[p],tuft);let x=X,Y=y,t=0,n=0
+   for(let k=0;;k++){
+    const a=x|0,b=Y|0,u=x-a,v=Y-b,z=b*W+a
+    if(k>=end-2){
+     const c=(cache.mask[z]?map[z]:map[p])*(1-u)*(1-v)+(cache.mask[z+1]?map[z+1]:map[p])*u*(1-v)+(cache.mask[z+W]?map[z+W]:map[p])*(1-u)*v+(cache.mask[z+W+1]?map[z+W+1]:map[p])*u*v
+     const g=k<=end?1:Math.max(0,1-k+end);t+=c*g;n+=g
+    }
+    if(k>=end)break
+    const q=(b>>1)*900+(a>>1),sx=x-dx[q],sy=Y-dy[q]
+    if(sx<0||sy<0||sx>=W-1||sy>=598||!cache.mask[(sy|0)*W+(sx|0)]){if(!n){t=map[z];n=1}break}
+    x=sx;Y=sy
+   }
+   out[p]=n?t/n:map[p]
+  }
+ })
+ return out
+}
+function complex(key,i,mode){
+ const map=new Uint8Array(1080000),spread=({corto:1,medio:1.1,nube:1.33,largo:1.22,ondas:1.16,chino:1.08,rizos:1.22,duro:1.09,bajito:1.15,esbelto:.94,fuerte:1.8,robusto:1.48,compacto:1.59,sedoso:1.39,atleta:1.52,chato:.91,barba:1.09,fino:1.1})[key]
+ const limit=v=>Math.min(1,Math.max(0,v)),size=[.72,1,1.4][tam]
+ anchors[key][i].forEach(([lx,ly,nx,ny,rx,ry],j)=>{
+  if(only>=0&&j!==only)return
+  if(mode>7)return spots(map,key,i,j,mode===9)
+  const [cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
+  // Merle: manchas rotas de varios tamaños. near = qué tan cargada está la zona; se descuenta para que no se junten todas
+  const merle=(X,Y)=>{
+   const q=2.1/[.72,1.1,1.6][tam],U=X+.34*(noise(X*3.2,Y*3.2,61)-.5),V=(Y+.34*(noise(X*3.2,Y*3.2,62)-.5))*.86
+   const wide=noise(U*q,V*q,63)
+   return[wide*.52+noise(U*q*2.1,V*q*2.1,64)*.31+noise(U*q*4.7,V*q*4.7,65)*.17,(wide+noise(U*q+.7,V*q,63)+noise(U*q-.7,V*q,63)+noise(U*q,V*q+.7,63)+noise(U*q,V*q-.7,63))/5]
+  }
+  let level=0
+  if(mode===6){ // el corte se calcula por perro: siempre la misma proporción de manchas, caiga como caiga el azar
+   const all=[];for(let y=Math.max(0,Math.floor(eye-2.2*D));y<600;y+=4)for(let x=Math.floor(cx-w/2);x<cx+w/2;x+=4)if(cache.mask[y*1800+x]>200){const [v,near]=merle((x-mid)/D,(y-eye)/D);all.push(v-.55*(near-.5))}
+   all.sort((a,b)=>b-a);level=all[Math.floor(all.length*[.17,.28,.4][cant])]||1
+  }
+  for(let y=Math.max(0,Math.floor(eye-2.2*D));y<600;y++)for(let x=Math.floor(cx-w/2);x<cx+w/2;x++){
+   const p=y*1800+x;if(!cache.mask[p])continue
+   const h=(y-eye+(x-mid)*tilt)/D,turn=limit(h/.62),fat=1+(spread-1)*turn // la cara gira con la nariz y el cuerpo crece con el pelaje
+   const X=(x-mid-(nx-mid)*turn)/D/fat,Y=h/fat
+   // orilla de pelitos: más despeinada mientras más largo el pelo
+   const hair=(noise(X*17,Y*6,50)-.5)*(spread-.8)*.34
+   const muzzle=limit(1.25-Math.hypot((x-nx)/D/.62,((y-ny)/D-.12)/.5)),head=limit(1.9-Math.hypot(X,Y)*1.25)
+   let f
+   if(mode===6){
+    const [v,near]=merle(X,Y),cutoff=level+.1*muzzle+.55*(near-.5)
+    const g=limit(.5+(v-cutoff)/(key==='nube'?.12:.075)),patch=g*g*(3-2*g)
+    // entre mancha y mancha el gris sube y baja, como en el pelo merle de verdad
+    const haze=limit((noise(X*3.4,Y*3.4,66)*.55+noise(X*8,Y*8,67)*.45-.47)*3)*.36*(1-.6*muzzle)
+    f=Math.max(patch*.96,haze)
+   }else if(mode===7){
+    // pinceladas cortas que bajan hacia los lados, como en un bóxer: ruido estirado a lo largo de la raya
+    const q=[1.4,1,.72][tam],a=Math.sqrt((X+.05)**2+.04)
+    const along=X*1.5*q,cross=(Y+a*(.62-.9*head)+.34*(noise(X*1.7,Y*1.7,71)-.5)+.07*(noise(X*6,Y*6,72)-.5))*q+hair*.16
+    const line=noise(cross*8.5,along*1.5,73)*.66+noise(cross*19+40,along*3.2,74)*.24+noise(X*26,Y*11,75)*.1
+    const zone=.1*(noise(X*1.5,Y*1.5,76)-.5)
+    f=limit((line-[.56,.5,.44][cant]+zone)/.17)*.86*(1-.85*muzzle)
+   }
+   map[p]=255*f
+  }
+ })
+ return map
+}
+function marks(key,i,mode){
+ const map=new Uint8Array(1080000),fluff=key==='nube',spread=({corto:1,medio:1.1,nube:1.33,largo:1.22,ondas:1.16,chino:1.08,rizos:1.22,duro:1.09,bajito:1.15,esbelto:.94,fuerte:1.8,robusto:1.48,compacto:1.59,sedoso:1.39,atleta:1.52,chato:.91,barba:1.09,fino:1.1})[key]
+ const ellipse=(x,y,a,b)=>1-Math.sqrt((x/a)**2+(y/b)**2)
+ const limit=v=>Math.min(1,Math.max(0,v))
+ anchors[key][i].forEach(([lx,ly,nx,ny,rx,ry],j)=>{
+  if(only>=0&&j!==only)return
+  const [cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
+  const bottom=583,body=bottom-ny,axis=patasEspeciales[key]?(patasEspeciales[key][j][0]+patasEspeciales[key][j][1])/2:mid-D*.06,scale=D*spread
+  for(let y=Math.max(0,Math.floor(eye-1.7*D));y<600;y++){
+   const v=(y-ny)/body
+   for(let x=Math.floor(cx-w/2);x<cx+w/2;x++){
+    const p=y*1800+x
+    if(cache.mask[p]===0)continue
+    const h=(y-eye+(x-mid)*tilt)/D
+    const wiggle=(Math.sin(x*1.27+y*.13)+.5*Math.sin(x*.43-y*.05)+.4*Math.sin(x*2+y*.31))*(spread-0.87)*.041
+    const X=(x-mid-(nx-mid)*limit(h/.62))/D+wiggle
+    const U=(x-axis)/scale+wiggle,A=Math.abs(U)
+    const M=(x-nx)/D+wiggle,H=(y-ny+(x-nx)*tilt)/D
+    let d
+    if(mode===1||mode===4){
+     const blaze=Math.min(.125+.065*limit(-h)+.22*limit(h*2)-Math.abs(X+.045*Math.sin(h*5)),1.18+h,.75-h)
+     const face=ellipse(M,H-.24,.68,.54)*.48
+     const bib=Math.min(.56+.23*Math.sin(v*8)-A,(H-.39-.23*A+.14*Math.sin(U*4))*.7,(.66-v-.3*A)*3+wiggle*2)
+     const socks=Math.min(.87-A,(v-(mode===4?(U<0?.746:.82):(U<0?.64:.82))-.024*Math.sin(9*U)+.008*Math.sin(21*U))*3+wiggle*1.6)
+     const R=cx+w/2-x-7
+     const tail=key==='sedoso'?Math.min(.21-R/w,v-.46)*3:fluff?Math.min((w*.19-R)/D+(.49-v)*.24,(.44-v)*3+.23*(U-1.7)+wiggle*3,(v-.018)*5):Math.min((w*.083-R)/D+(.92-v)*.89,(v-[.69,.705,.72,.74,.76][j])*6)
+     d=Math.max(blaze,face,bib,socks,tail)
+     if(mode===4){
+      const brow=ellipse(Math.abs(X)-.51,h+.40,.205,.119)*.18
+      const cheek=ellipse(Math.abs(X)-.715,h-.425,.436,.32)*.38
+      const leg=Math.min(.94-A,(v-.565-.036*Math.sin(8*U))*3+wiggle*1.6,A-.12)
+      const tan=limit(.5+Math.max(brow,cheek,leg)/(fluff?.125:.077))
+      cache.tri[p]=255*tan*tan*(3-2*tan)
+     }
+    }else if(mode===2){
+     const brow=ellipse(Math.abs(X)-.52,h+.40,.19,.104)*.16
+     const cheek=ellipse(Math.abs(M)-.44,H-.18,.33,.26)*.28
+     const muzzle=ellipse(M,H-.29,.54,.31)*.36
+     const chest=Math.min(.54-A, A-.065+.07*Math.sin(v*16),(.505-v-.18*A)*2,(v-.285-.12*Math.abs(A-.34))*2)+wiggle*1.3
+     const feet=Math.min((v-.72-.038*Math.sin(U*9))*3,.87-A,A-.025)
+     d=Math.max(brow,cheek,muzzle,chest,feet)
+    }else if(mode===5){
+
+     const saddles=cache.saddles||(cache.saddles=[])
+     if(!saddles[j]){
+      const scan=Math.round(ny+.44*body)*1800
+      let l=Math.round(axis),r=l
+      while(l>cx-w*.5&&cache.mask[scan+l]>45)l--
+      while(r<cx+w*.5&&cache.mask[scan+r]>45)r++
+      saddles[j]=fluff?[axis,axis-l]:[(l+r)*.5,Math.max(.72*D,(r-l)*.5)]
+     }
+     const [center,radius]=saddles[j],side=Math.abs((x-center)/radius)+wiggle*1.5
+     const shoulder=(i===3?.35:.22)+(j===0?.035:0)
+     const edge=.55+.24*Math.exp(-70*(v-.39)**2)+.3*limit((v-.52)*6)
+     const shoulderCut=(v-shoulder)*3+.32*(side-.86)
+     const flank=(.735-v)*3+.18*Math.sin((side-.96)*4)
+     let upper=1.55
+     if(fluff&&U>0){
+      if(!cache.ends)cache.ends=[]
+      const idx=j*600+y
+      if(!cache.ends[idx]){
+       let u=Math.round(center+radius*.52)
+       while(u<cx+w*.5&&cache.mask[1800*y+u]>50)u++
+       cache.ends[idx]=Math.min(1.01,(u-center)/radius+.03)
+      }
+      upper=cache.ends[idx]
+     }
+     d=Math.min(side-edge,shoulderCut,flank,upper-side)*.47
+
+    }else{
+     d=Math.max(ellipse(M,H-.14,.73,.59),ellipse(Math.abs(X)-.5,h-.015,.36,.44),ellipse(X,h-.28,.36,.59))
+    }
+    const f=limit(.5+d/(mode===3?.46:fluff?.145:.082))
+    map[p]=255*f*f*(3-2*f)
+   }
+  }
+ })
+ return map
+}
+
+function ramp(hex){const lut=new Uint8ClampedArray(768)
+ for(let j=0;j<3;j++){
+  const v=parseInt(hex.slice(1+j*2,3+j*2),16)
+  for(let lum=0;lum<256;lum++){
+   const delta=lum-198
+   lut[3*lum+j]=delta<0?v*Math.pow(lum/198,1.36):v+delta*(.31+.64*(1-v/255))
+  }
+ }
+ return lut}
+// ---------- Manchas una por una ----------
+// propias: lista de manchas. De zona {z,c} o puestas con el dedo {f:forma,r:tamaño,k:giro,c,h:1 cabeza|0 cuerpo,x,y}.
+// Se guardan en medidas del perro, no en pixeles: así siguen en su lugar al cambiar de cuerpo o pelaje.
+const ZONAS=[['orejaI','Oreja izquierda'],['orejaD','Oreja derecha'],['ojoI','Ojo izquierdo'],['ojoD','Ojo derecho'],['caraI','Media cara izquierda'],['caraD','Media cara derecha'],['hombroI','Hombro izquierdo'],['hombroD','Hombro derecho'],['caderaI','Cadera izquierda'],['caderaD','Cadera derecha'],['pataI','Patita izquierda'],['pataD','Patita derecha'],['cola','Cola'],['corazon','Corazón 🤍']]
+// dónde termina la cabeza y empieza cada oreja: [altura, distancia al centro], en distancias entre ojos
+const OREJA=[
+ [[[-9,.25],[-1.25,.3],[-.95,.72],[-.6,1.12],[-.42,1.5],[-.3,9]],[[-9,.02],[-1.25,.1],[-1,.5],[-.72,.9],[-.45,1.2],[-.3,9]]],
+ [[[-9,.3],[-1.25,.42],[-1,.78],[-.6,1.08],[.3,1.3],[.5,9]],[[-9,.1],[-1.25,.25],[-1,.55],[-.6,.95],[.3,1.15],[.5,9]]],
+ [[[-9,9],[-1.1,1.0],[-.6,1.12],[.2,1.2],[.7,1.22]],[[-9,9],[-1.1,.8],[-.6,.96],[.2,1.06],[.7,1.1]]],
+ [[[-9,9],[-1.1,.95],[-.6,1.1],[.3,1.15],[1,1.05]],[[-9,9],[-1.1,.85],[-.6,1],[.3,1.1],[1,1.02]]],
+ [[[-9,9],[-1.15,.72],[-.7,.98],[.2,1.12],[.5,1.2],[.6,9]],[[-9,9],[-1.15,.6],[-.7,.85],[.2,1.02],[.5,1.1],[.6,9]]],
+ [[[-9,.25],[-1.25,.3],[-.95,.72],[-.6,1.05],[-.25,1.3],[-.1,9]],[[-9,.02],[-1.25,.1],[-1,.5],[-.72,.85],[-.3,1.15],[-.1,9]]]]
+// qué tan abajo llegan las orejas caídas de cada tamaño
+const LARGO={2:[1.2, 1.2, 1.32, 1.2, 1.26],3:[2.01, 2.32, 2.45, 2.49, 2.54]}
+// patas de adelante: de dónde a dónde va cada una, y cuánto se recorre según pelaje y orejas
+const PATAS=[[[135,169],[171,201]],[[412,459],[470,515]],[[740,783],[792,837]],[[1085,1145],[1153,1212]],[[1446,1530],[1548,1633]]]
+const PASO={"corto":[[[0,0],[0,0],[0,0],[0,0],[0,0]],[[-1,-1],[-2,-3],[-2,-3],[-2,-1],[-2,0]],[[0,0],[-1,0],[-1,-1],[-4,-3],[-4,-4]],[[0,0],[1,0],[1,1],[2,2],[2,2]],[[0,0],[0,0],[1,2],[1,1],[3,4]],[[-2,-2],[-2,-3],[-4,-3],[-4,-4],[-1,-1]]],"duro":[[[0,1],[1,1],[1,1],[0,1],[1,3]],[[0,1],[0,0],[0,1],[0,1],[0,4]],[[0,1],[1,1],[1,1],[0,1],[1,3]],[[1,1],[1,1],[1,2],[1,1],[0,2]],[[0,1],[0,0],[1,1],[0,1],[0,3]],[[0,1],[0,0],[1,1],[0,1],[0,3]]],"medio":[[[1,1],[1,2],[1,1],[0,0],[-2,2]],[[1,0],[1,2],[1,1],[-1,0],[-2,1]],[[1,1],[1,2],[2,2],[2,2],[1,5]],[[2,2],[2,2],[2,1],[0,1],[0,4]],[[1,1],[1,2],[1,1],[0,0],[-2,3]],[[1,1],[1,1],[1,1],[-1,0],[-2,2]]],"chino":[[[0,1],[1,1],[1,1],[-2,-1],[-2,1]],[[1,1],[1,1],[1,1],[-1,-1],[-3,0]],[[0,1],[0,0],[0,1],[-1,0],[0,2]],[[1,1],[1,1],[1,1],[0,1],[0,3]],[[0,1],[0,0],[0,1],[-1,-1],[-2,1]],[[1,1],[0,1],[0,0],[-1,-1],[-2,0]]],"largo":[[[-3,-2],[-2,-1],[-4,-2],[-7,-6],[-7,-3]],[[-2,-1],[-3,-1],[-3,-1],[-3,-1],[-6,0]],[[-1,0],[-1,0],[-2,0],[-2,-1],[-3,2]],[[-1,0],[0,1],[0,2],[-1,1],[-1,4]],[[0,0],[0,1],[-1,0],[-4,-2],[-5,-1]],[[-2,-1],[0,1],[-1,0],[-3,-1],[-3,1]]],"ondas":[[[1,1],[1,0],[2,2],[-1,0],[-1,1]],[[0,0],[0,-1],[0,1],[-2,-1],[0,2]],[[0,1],[1,0],[2,2],[-1,0],[0,2]],[[1,1],[1,0],[2,3],[0,3],[2,3]],[[0,1],[0,0],[3,3],[25,27],[27,29]],[[0,1],[1,0],[1,1],[-1,0],[0,1]]],"rizos":[[[-3,-2],[-9,-6],[-6,-4],[-7,-2],[-6,3]],[[-1,0],[-3,1],[-1,0],[-1,2],[-3,4]],[[-2,-1],[-4,0],[0,1],[0,2],[-3,4]],[[-1,0],[-2,1],[3,4],[12,16],[21,30]],[[-2,-1],[-3,1],[1,3],[0,6],[5,11]],[[0,0],[-3,1],[0,2],[-1,3],[-1,7]]],"nube":[[[-6,-5],[-5,-8],[-10,-6],[-14,-11],[-12,-11]],[[-3,-2],[-4,-5],[-3,-1],[-11,-7],[-3,0]],[[-2,-1],[-3,-1],[-2,0],[-3,-1],[0,2]],[[-3,-2],[-4,-3],[-3,-1],[-5,-1],[-2,-1]],[[-2,-1],[-2,0],[0,1],[0,2],[4,6]],[[-5,-4],[-3,-4],[-8,-6],[-15,-14],[-16,-15]]]}
+Object.assign(anchors,{"chato":[[[140,373,166,381,186,367],[419,303,452,311,476,294],[747,230,782,241,808,221],[1107,168,1149,180,1180,157],[1493,123,1542,137,1583,111]],[[141,373,167,381,188,366],[420,302,452,311,478,294],[749,230,784,241,810,221],[1109,168,1150,180,1182,157],[1494,123,1543,136,1584,110]]],"barba":[[[137,365,169,389,183,354],[420,295,459,323,471,283],[748,227,790,258,805,214],[1111,161,1158,197,1175,148],[1499,115,1551,159,1572,102]],[[138,366,170,390,183,355],[424,296,461,324,475,284],[750,227,790,259,806,215],[1113,161,1158,197,1176,149],[1501,114,1551,160,1574,101]]],"fino":[[[151,366,201,410,187,358],[439,292,500,345,483,282],[762,217,832,280,812,206],[1123,152,1202,226,1179,142],[1511,106,1606,193,1575,93]]]})
+PASO.chato=PASO.corto
+PASO.barba=PASO.duro
+PASO.fino=[PASO.corto[4]]
+Object.assign(anchors,{"bajito":[[[73,420,114,451,115,412],[345,374,391,410,393,364],[658,328,713,371,715,317],[1022,273,1086,325,1089,261],[1446,233,1517,287,1520,218]]],"esbelto":[[[111,360,156,402,145,354],[389,281,445,333,430,274],[708,204,774,266,756,196],[1082,140,1156,211,1135,131],[1528,89,1615,170,1588,78]]],"fuerte":[[[91,371,120,393,141,367],[365,289,400,316,424,285],[681,213,719,244,748,209],[1056,155,1100,191,1132,151],[1499,105,1549,146,1589,100]]],"robusto":[[[101,365,127,386,144,362],[370,285,404,311,423,281],[695,210,735,239,758,206],[1076,149,1119,181,1143,145],[1504,85,1555,123,1582,82]]],"compacto":[[[100,441,129,454,152,440],[377,401,413,419,443,400],[695,370,734,392,772,368],[1069,337,1119,361,1160,334],[1502,297,1569,327,1611,293]]],"sedoso":[[[85,426,108,444,127,423],[358,388,386,409,409,384],[674,351,706,376,732,347],[1044,309,1081,338,1112,304],[1480,261,1523,294,1558,255]]],"atleta":[[[109,326,134,349,137,321],[385,263,416,290,419,257],[709,211,744,243,748,204],[1084,167,1122,201,1126,160],[1529,117,1572,156,1577,109]],[[107,327,133,349,135,322],[383,263,414,290,417,257],[707,211,742,242,746,204],[1084,167,1121,201,1125,160],[1527,117,1570,156,1574,110]]]})
+function medidas(key,i,j){
+ const [lx,ly,nx,ny,rx,ry]=anchors[key][i][j],[cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,body=583-ny
+ const scan=v=>{const o=Math.round(ny+v*body)*1800;let l=Math.round(mid),z=l;while(l>cx-w/2&&cache.mask[o+l]>45)l--;while(z<cx+w/2&&cache.mask[o+z]>45)z++;const a=mid-l;if(a<D*.2||z-mid<D*.2)return[w*.33,w*.33];return[a,Math.min(z-mid,a*1.3)]}
+ return{j,lx,ly,nx,ny,rx,ry,cx,w,D,mid,eye,body,tilt:(ly-ry)/D,torso:scan(key==='compacto'?.48:.3),cadera:scan(.74)}
+}
+// distancia (en D) hacia adentro de la mancha: positiva adentro, negativa afuera
+function forma(o,m,i,key){
+ const rowIndex=i;i=earType(key,i);const {D}=m,e=(x,y,a,b)=>(1-Math.sqrt((x/a)**2+(y/b)**2))*Math.min(a,b)
+ const heart=(x,y)=>{x=Math.abs(x);return Math.max((1-x-Math.abs(y))*.707,.707-Math.hypot(x-.5,y+.5))}
+ const roto=(x,y,R,k)=>{const a=Math.atan2(y,x);return R*(1+.17*Math.sin(2*a+k)+.12*Math.sin(3*a-k*2)+.06*Math.sin(5*a+k*3))-Math.hypot(x,y)}
+ if(!o.z){
+  const X=o.h?m.mid+o.x*D:m.cx+o.x*m.w,Y=o.h?m.eye+o.y*D-o.x*D*m.tilt:m.ny+o.y*m.body,R=[.24,.42,.7][o.r]
+  const f=o.f===2?(x,y)=>heart((x-X)/D/R/.95,(y-Y)/D/R/.95)*R:o.f===1?(x,y)=>R-Math.hypot((x-X)/D,(y-Y)/D):(x,y)=>roto((x-X)/D,(y-Y)/D,R,o.k)
+  const B=D*R*1.5+22;return[f,X-B,X+B,Y-B,Y+B]
+ }
+ const z=o.z,izq=z.endsWith('I'),sg=izq?-1:1,L=m.cx-m.w/2,Z=m.cx+m.w/2
+ // en los esponjados la cola sube junto al hombro: se queda de su color
+ if(key==='nube'&&!o.libre&&(z==='hombroD'||z==='orejaD'||z==='caderaD')){const g=forma({z:'cola'},m,i,key)[0],v=forma({...o,libre:1},m,i,key),f=v[0];v[0]=(x,y)=>Math.min(f(x,y),-g(x,y));return v}
+ const cara=(x,y)=>[(x-m.mid)/D,(y-m.eye+(x-m.mid)*m.tilt)/D]
+ if(z.startsWith('ojo'))return[(x,y)=>{const [X,Y]=cara(x,y);return roto((X-sg*.55)/.92,(Y+.06)/1.12,.5,izq?1:3.4)},L,Z,m.eye-1.5*D,m.eye+1.5*D]
+ if(z.startsWith('oreja')){let T=OREJA[i][izq?0:1];if(LARGO[i]){const l=LARGO[i][m.j]-(izq?.03:.12)-(key==='nube'&&i===3?izq?.16:.3:0),a=i===3?.9:1.18;T=[...T,[l-.4,a],[l-.1,a+.28],[l+.03,a+.6],[l+.08,9]]}return[(x,y)=>{const [X,Y]=cara(x,y);let n=1;while(n<T.length-1&&T[n][0]<Y)n++;const [a,b]=T[n-1],[c,d]=T[n],q=b+(d-b)*clamp((Y-a)/(c-a));return Math.min(1,sg*X-q)*.75},L,Z,0,m.eye+3*D]}
+ if(z.startsWith('cara'))return[(x,y)=>{const [X,Y]=cara(x,y),t=clamp(Y/.62),c=(m.nx-m.mid)/D*t;return Math.min(sg*(X-c)-.1-.05*Math.sin(Y*5),e(X,Y+.05,1.42,1.32),-e(X-c,Y-(m.ny-m.eye)/D-.12,.44,.42))},L,Z,m.eye-1.6*D,m.eye+1.6*D]
+ // las orejas caídas van encima del hombro: la mancha no las pisa
+ if(z.startsWith('hombro')&&LARGO[i]&&!o.solo){const g=forma({z:izq?'orejaI':'orejaD'},m,i,key)[0],v=forma({...o,solo:1},m,i,key),f=v[0];v[0]=(x,y)=>Math.min(f(x,y),-g(x,y));return v}
+ if(key==='bajito'&&z.startsWith('cadera'))return[(x,y)=>e((x-L)/m.w-.76,(y-m.ny)/m.body-.69,.145,.23)*4,L,Z,m.ny,600]
+ const [tl,tr]=m.torso,[cl,cr]=m.cadera,H=izq?cl:cr,TT=izq?tl:tr
+ if(key==='compacto'&&z.startsWith('hombro'))return[(x,y)=>e((x-m.mid)/D-sg*1.02,(y-m.ny)/m.body-.62,.64,.18)*3,L,Z,m.ny,600]
+ if(z.startsWith('hombro'))return[(x,y)=>roto((x-m.mid-sg*TT*.95)/(TT*1.02)*.5,(y-m.ny-.31*m.body)/(m.body*.2)*.5,.5,izq?.6:2.5)*Math.min(TT,m.body*.3)/D*1.6,L,Z,m.ny,583]
+ if(z.startsWith('cadera'))return[(x,y)=>roto((x-m.mid-sg*H*.9)/(H*.5)*.5,(y-m.ny-.73*m.body)/(m.body*.19)*.5,.5,izq?2:4.3)*Math.min(H,m.body*.3)/D*1.3,L,Z,m.ny,600]
+ if(z.startsWith('pata')){
+  const q=izq?0:1,[a,b]=PATAS[m.j][q],pies=patasEspeciales[key]?.[m.j],c=pies?pies[q]:(a+b)/2+PASO[key][rowIndex][m.j][q],h=pies?pies[2]:(b-a)/2+.5,top=581-h*(izq?1.75:1.6)
+  // tubo: el pie completo abajo y la pierna un poco más delgada arriba; así no toca la cadera ni la pata de atrás
+  return[(x,y)=>{const sube=clamp((565-y)/(h*.45)),lado=sg*(x-c),ancho=h*(1-sube*(lado>0?(izq?.2:.3):.08))+(lado>0&&izq?h*.05:0),punta=y>573?(y-573)*.25:0;return Math.min(ancho-punta-Math.abs(lado)+1,y-top-h*.07*Math.sin((x-c)/h*5))/D*1.6},c-h-3,c+h+4,top-h*.5,589]
+ }
+ if(z==='cola'&&key==='compacto')return[(x,y)=>Math.min((x-Z+m.w*.085)/D,(.12-Math.abs((y-m.ny)/m.body-.5))*3),Z-m.w*.12,Z,m.ny,600]
+ if(z==='cola'&&key==='sedoso')return[(x,y)=>Math.min((x-Z+m.w*.206)/D,((y-m.ny)/m.body-.55)*3),Z-m.w*.24,Z,m.ny,600]
+ if(z==='cola')return[(x,y)=>{const v=(y-m.ny)/m.body,R=Z-x-7,U=(x-m.mid)/D;return key==='nube'?Math.min((m.w*.19-R)/D+(.49-v)*.24,(.5-v)*3+.23*(U-1.7),(v-.018)*5):Math.min((m.w*.1-R)/D+(.92-v)*.89,(v-.64)*6)},m.mid+D,Z,m.ny,600]
+ const R=.5;return[(x,y)=>heart((x-m.mid-.02*D)/D/R,(y-m.ny-.3*m.body)/D/R)*R,m.mid-D,m.mid+D,m.ny+.05*m.body,m.ny+.6*m.body]
+}
+function manchas(d,key,i,j){
+ const m=medidas(key,i,j),{mask,shade,under,coat:c}=cache,W=1800,D=m.D,ancho=key==='nube'?.17:.1
+ const largo={corto:5,medio:9,duro:10,largo:15,ondas:13,chino:7,rizos:11,nube:15}[baseCoat[key]||key]*D/56
+ for(const o of propias){if(tail&&atlasReady&&o.z==='cola')continue;
+  const [f,x0,x1,y0,y1]=forma(o,m,i,key),lut=ramp(o.c),pie=o.z&&o.z.startsWith('pata')
+  for(let y=Math.max(0,y0|0);y<Math.min(600,y1);y++)for(let x=Math.max(0,x0|0,Math.floor(m.cx-m.w/2));x<Math.min(W,x1,m.cx+m.w/2);x++){
+   const p=y*W+x;if(!mask[p])continue
+   // como en los patrones: cada pelito toma el color de donde nace, un poco más arriba
+   const q=(y>>1)*900+(x>>1),n=largo*Math.pow(.5+.5*c.lock[p],1.3),a=f(x-(pie?0:c.dx[q]*n),y-c.dy[q]*n*(pie?y<560?.6:0:1))/ancho+.5
+   if(!(a>0))continue
+   const g=Math.min(1,a),t=g*g*(3-2*g),k=4*p,b=mask[p]/255
+   for(let h=0;h<3;h++){const nuevo=under[k+h]*(1-b)+lut[3*shade[p]+h]*b;d[k+h]+=(nuevo-d[k+h])*t}
+  }
+ }
+}
+// ---------- Ojos y nariz ----------
+// ojos[lado]: {c:color, p:pedacito (0 no, 1 un cuarto, 2 la mitad), d:color del pedacito}. Lado 0 = izquierdo como se ve.
+const IRIS=[['Café original',''],['Café oscuro','#5a2f1a'],['Ámbar','#e39a1f'],['Avellana','#a8813a'],['Verde','#7fae4e'],['Azul hielo','#a9dcff'],['Azul','#4f97e0'],['Gris','#a9b4c0']]
+const NARIZ=[['Negra',''],['Café','#7a4632'],['Rosita','#e79a9a'],['Gris','#737783'],['Mariposa','m']]
+const rgb=c=>[1,3,5].map(k=>parseInt(c.slice(k,k+2),16))
+const conOjos=()=>nariz||ojos.some(o=>o.c||o.p)
+// el iris es lo único muy naranja junto al ojo: se reconoce por su color, no por un círculo fijo
+// el borde de la nariz es mezcla de nariz y pelo: se separan para que el pelo de alrededor tome su color completo
+function contorno(key,i){if(key==='fino'||patasEspeciales[key])return
+ const {mask,original:o,under}=cache;if(cache.nariz)return;cache.nariz=true
+ for(const A of anchors[key][i]){
+  const nx=A[2],ny=A[3],D=A[4]-A[0],W=.6*D,H=.44*D
+  for(let y=Math.floor(ny-H);y<=ny+.235*D;y++)for(let x=Math.floor(nx-W);x<=nx+W;x++){
+   const q=Math.hypot((x-nx)/W,(y-ny)/H);if(q>1)continue
+   const p=y*1800+x,k=4*p,l=.3*o[k]+.59*o[k+1]+.11*o[k+2]
+   // adentro el brillo es gris y se respeta; el pelo siempre es cálido
+   const n=Math.hypot((x-nx)/D/.27,(y-ny)/D/.2),tibio=o[k]-o[k+2]
+   if(n<.86&&l<165||(y>ny-.27*D?l<150&&tibio<(n<1.1?24:14):tibio<14)||q>.7&&l<125)continue
+   const f=Math.round(255*clamp((l-55)/95)*clamp((1-q)/.12))
+   if(f&&mask[p]<250&&(f>mask[p]||n<1.15)){mask[p]=Math.max(f,mask[p]);under[k]=38;under[k+1]=33;under[k+2]=35}
+  }
+  // alrededor de cada ojo, el pelo llega parejo hasta la rayita del párpado
+  const mx=(A[0]+A[4])/2,my=(A[1]+A[5])/2
+  for(const [u,v] of [[-.485,.1],[.53,-.01]]){
+   const cx=mx+u*D,cy=my+v*D
+   for(let y=Math.floor(cy-.46*D);y<=cy+.42*D;y++)for(let x=Math.floor(cx-.48*D);x<=cx+.48*D;x++){
+    const q=Math.hypot((x-cx)/(.27*D),(y-cy)/(.26*D));if(q<1.02||q>1.7)continue
+    const p=y*1800+x,k=4*p,l=.3*o[k]+.59*o[k+1]+.11*o[k+2],tibio=o[k]-o[k+2]
+    if(tibio<20)continue
+    const f=Math.round(255*clamp((l-34)/60)*clamp((1.7-q)/.2)*clamp((q-1.02)/.06)*(o[k]-o[k+1]>.4*o[k]?clamp((q-1.02)/.1):1))
+    if(mask[p]<250){mask[p]=Math.max(f,mask[p]);under[k]=34;under[k+1]=26;under[k+2]=26}
+   }
+  }
+  // las cejas no dejan pelitos naranjas del dibujo de base
+  for(let y=Math.floor(my-.95*D);y<my-.3*D;y++)for(let x=Math.floor(mx-.95*D);x<=mx+.95*D;x++){
+   const p=y*1800+x,k=4*p,l=.3*o[k]+.59*o[k+1]+.11*o[k+2];if(y<0||!(mask[p]<250)||l>150||o[k]-o[k+2]<18)continue
+   const c=Math.min(l,58)*.75;under[k]=c*1.1;under[k+1]=c;under[k+2]=c
+  }
+ }
+}
+function iris(o,x,y){const k=4*(y*1800+x),r=o[k],g=o[k+1],b=o[k+2];return clamp(((r-g)/(r+1)-.3)/.1)*clamp((r-26)/22)*clamp((r-b-10)/18)}
+function mira(key,i,j){ // dónde cae cada iris: se parte de su lugar normal y se ajusta al dibujo
+ const A=anchors[key][i][j],D=A[4]-A[0],o=cache.original,mx=(A[0]+A[4])/2,my=(A[1]+A[5])/2
+ return (baseCoat[key]?[[-.49,(A[1]-my)/D,.19],[.49,(A[5]-my)/D,key==="fino"?.15:.185]]:[[-.44,.1,.215],[.495,-.005,.2]]).map(([u,v,w])=>{
+  const rx=w*D,ry=.235*D,X=mx+u*D,Y=my+v*D,pts=[]
+  for(let y=Math.round(Y-ry*1.7);y<=Y+ry*1.7;y++)for(let x=Math.round(X-rx*1.7);x<=X+rx*1.7;x++){const q=iris(o,x,y);if(q>.3)pts.push(x,y,q)}
+  let best=-1e9,m
+  for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){
+   const cx=X+a*.018*D,cy=Y+b*.018*D;let n=-(a*a+b*b)*.02*D/20
+   for(let k=0;k<pts.length;k+=3){const q=Math.hypot((pts[k]-cx)/rx,(pts[k+1]-cy)/ry);if(q<1)n+=pts[k+2];else if(q<1.22)n-=pts[k+2]}
+   if(n>best){best=n;m={x:cx,y:cy,rx,ry}}
+  }
+  return m
+ })
+}
+const pintados=()=>ojos.some(o=>o.c||o.p)
+// los ojos van dibujados con curvas, no pixel por pixel: quedan lisos a cualquier tamaño
+function dibujaOjos(g,key,i,j){
+ const A=anchors[key][i][j],D=A[4]-A[0];cache.mira=cache.mira||{}
+ const M=cache.mira[j]=cache.mira[j]||mira(key,i,j)
+ M.forEach((m,e)=>{
+  const v=ojos[e],tono=(c,f,l=0)=>'rgb('+c.map(h=>Math.round(Math.min(255,h*f+l)))+')',base=rgb(v.c||'#b0581c'),otro=rgb(v.d)
+  const disco=c=>{const q=g.createRadialGradient(0,.5,.05,0,.06,1.02);q.addColorStop(0,tono(c,1.12,26));q.addColorStop(.5,tono(c,1));q.addColorStop(.8,tono(c,.72));q.addColorStop(.93,tono(c,.42));q.addColorStop(1,tono(c,.18));return q}
+  const sg=e?1:-1,cx=m.x+sg*.042*D,cy=m.y,E=(x,y,a,b,t=0)=>{g.beginPath();g.ellipse(x,y,a*D,b*D,t,0,7)}
+  // párpado y pestañita de la orilla
+  g.fillStyle='#17100f';E(cx,cy-.024*D,.274,.268);g.fill()
+  g.beginPath();g.moveTo(cx+sg*.16*D,cy-.2*D);g.quadraticCurveTo(cx+sg*.29*D,cy-.1*D,cx+sg*.325*D,cy-.03*D);g.quadraticCurveTo(cx+sg*.3*D,cy+.03*D,cx+sg*.25*D,cy+.06*D);g.closePath();g.fill()
+  // blanco del ojo
+  g.save();E(cx,cy+.006*D,.24,.222);g.clip()
+  const w=g.createLinearGradient(0,cy-.22*D,0,cy+.2*D);w.addColorStop(0,'#a79a9c');w.addColorStop(.4,'#f1eae8');w.addColorStop(1,'#fffdfb');g.fillStyle=w;g.fillRect(cx-D*.3,cy-D*.3,D*.6,D*.6)
+  g.save();g.translate(m.x,m.y);g.scale(m.rx*.98,m.ry)
+  g.beginPath();g.arc(0,0,1,0,7);g.fillStyle=disco(base);g.fill();g.clip()
+  if(v.p){const a=(e?.58:.42)*Math.PI,t=v.p===2?Math.PI/2:Math.PI/3.4;g.fillStyle=disco(otro);for(const [z,f] of [[.16,.3],[.08,.45],[0,.6],[-.08,1]]){g.globalAlpha=f;g.beginPath();g.moveTo(0,0);g.arc(0,0,1.1,a-t-z,a+t+z);g.closePath();g.fill()}g.globalAlpha=1}
+  // rayitos del iris
+  g.lineWidth=.035;for(let h=0;h<26;h++){const a=h*.2417+.05,z=.84+.08*Math.sin(h*2.3);g.strokeStyle=h%2?'rgba(255,255,255,.16)':'rgba(0,0,0,.13)';g.beginPath();g.moveTo(Math.cos(a)*.58,Math.sin(a)*.58);g.lineTo(Math.cos(a)*z,Math.sin(a)*z);g.stroke()}
+  // sombra del párpado
+  const q=g.createLinearGradient(0,-1,0,.25);q.addColorStop(0,'rgba(18,10,10,.88)');q.addColorStop(.45,'rgba(18,10,10,.5)');q.addColorStop(1,'rgba(18,10,10,0)');g.fillStyle=q;g.fillRect(-1.1,-1.1,2.2,2.2)
+  g.beginPath();g.arc(0,-.04,.6,0,7);g.fillStyle='#0d0809';g.fill()
+  g.restore();g.restore()
+  g.beginPath();g.arc(m.x+(e?.0:.055)*D,m.y-.065*D,.052*D,0,7);g.fillStyle='#fff';g.fill()
+  g.beginPath();g.arc(m.x-(e?.07:.03)*D,m.y+.1*D,.018*D,0,7);g.fillStyle='rgba(255,255,255,.55)';g.fill()
+ })
+}
+function cara(d,key,i,j){
+ const o=cache.original,A=anchors[key][i][j],D=A[4]-A[0]
+ if(ojos.some(v=>v.c||v.p))mira(key,i,j).forEach((m,e)=>{
+  const v=ojos[e];if(!v.c&&!v.p)return
+  const uno=v.c?rgb(v.c):null,dos=v.p?rgb(v.d):null,giro=(e?.58:.42)*Math.PI // el cuartito va abajo: arriba lo taparía el párpado
+  for(let y=Math.floor(m.y-m.ry*1.2);y<=m.y+m.ry*1.2;y++)for(let x=Math.floor(m.x-m.rx*1.2);x<=m.x+m.rx*1.2;x++){
+   const dx=(x-m.x)/m.rx,dy=(y-m.y)/m.ry,q=Math.hypot(dx,dy);if(q>1.16)continue
+   const w=iris(o,x,y)*clamp((1.09-q)/.1);if(w<=0)continue
+   const k=4*(y*1800+x),luz=clamp(o[k]/185)
+   let c=uno,t=0
+   if(dos){let a=Math.atan2(dy,dx)-giro;a=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));t=clamp(((v.p===2?Math.PI/2:Math.PI/3.4)-a)*q*m.rx/1.4+.5)}
+   for(let h=0;h<3;h++){
+    const tono=c=>{const f=.2+.95*Math.pow(luz,.72);return Math.min(255,c[h]*f+(luz>.8?(luz-.8)*90:0))}
+    const a=c?tono(c):o[k+h],b=dos?tono(dos):a
+    d[k+h]+=(a+(b-a)*t-o[k+h])*w
+   }
+  }
+ })
+ if(nariz){
+  const nx=A[2],ny=A[3],W=.33*D,H=.25*D,rosa=rgb('#e79a9a'),c=nariz==='m'?rosa:rgb(nariz)
+  for(let y=Math.floor(ny-H);y<=ny+H;y++)for(let x=Math.floor(nx-W);x<=nx+W;x++){
+   const q=Math.hypot((x-nx)/W,(y-ny)/H);if(q>1)continue
+   const k=4*(y*1800+x),l=.3*o[k]+.59*o[k+1]+.11*o[k+2],sat=o[k]-o[k+2]
+   let w=clamp((170-l)/50)*clamp((62-sat)/25)*clamp((1-q)/.1);if(w<=0)continue
+   if(nariz==='m'){const X=(x-nx)/D,Y=(y-ny)/D,g=(a,b,R,k)=>{const t=Math.atan2(Y-b,X-a);return clamp((R*(1+.16*Math.sin(2*t+k)+.1*Math.sin(3*t))-Math.hypot(X-a,Y-b))*D/1.6+.5)};w*=Math.max(g(-.12,.05,.13,1),g(.13,-.06,.085,3),g(.06,.13,.05,2))}
+   // los hoyitos se quedan oscuros y el brillo sigue brillando
+   const f=.3+.75*clamp((l-14)/42),z=clamp((l-62)/60)*70
+   for(let h=0;h<3;h++)d[k+h]+=(Math.min(255,c[h]*f+z)-d[k+h])*w
+  }
+ }
+}
+function tint(row,hex,key,i,mode){
+ contorno(key,i)
+ const {pixels,mask,shade,original,under}=cache,d=pixels.data
+ const mixed=mode>5,copper=mode===4||mixed&&extra===2?ramp(third):null,white=mixed&&extra?ramp(tones[1][1]):null,lut=ramp(hex),other=mode?ramp(accent[mode]):null
+ if(mixed){
+  const d5=only,put=(k,part)=>{const all=cache[k]=cache[k]||new Uint8Array(mask.length),[cx,w]=bounds[key][i][d5];for(let y=0;y<600;y++)for(let x=Math.max(0,Math.floor(cx-w/2));x<Math.min(1800,cx+w/2);x++){const p=y*1800+x;all[p]=part[p]}}
+  cache.coat=cache.coat||coat(shade,mask);cache.mode='';cache.ready=cache.ready||{}
+  const main=[mode,seed,tam,cant].join()
+  // los lunares quedan redondos con una que otra puntita; merle y rayas caen en mechones largos
+  if(cache.ready['m'+d5]!==main){put('map',comb(complex(key,i,mode),key,i,mode===8?.34:mode===9?.16:1.25,mode===8?1.8:1.3));cache.ready['m'+d5]=main}
+  // pecho y fuego no dependen del dado: se calculan una sola vez
+  if(extra&&cache.ready['e'+d5]!==extra){
+   cache.tri=extra===2?new Uint8Array(mask.length):null
+   put('over2',comb(marks(key,i,extra===2?4:1),key,i,1,1.3));if(extra===2)put('tri2',comb(cache.tri,key,i,1,1.3));cache.ready['e'+d5]=extra
+  }
+ }else if(mode&&cache.mode!==mode){
+  cache.tri=mode===4?new Uint8Array(mask.length):null;cache.map=marks(key,i,mode);cache.mode=mode;cache.ready={}
+ }
+ const tri=mixed?cache.tri2:cache.tri,over=cache.over2,[cx,w]=mixed?bounds[key][i][only]:[0,0],from=mixed?Math.max(0,Math.floor(cx-w/2)):0,to=mixed?Math.min(1800,cx+w/2):1800
+ // Cada pasada parte de la fila intacta, incluso en las zonas protegidas de ojos y nariz.
+ if(!mixed)d.set(cache.clean)
+ else for(let y=0;y<600;y++){
+  const first=(1800*y+from)*4
+  d.set(cache.clean.subarray(first,(1800*y+to)*4),first)
+ }
+ for(let y=0;y<600;y++)for(let x=from;x<to;x++){
+  const p=y*1800+x
+  if(!mask[p])continue
+  const f=mask[p]/255,k=4*p,a=3*shade[p]
+  const m=mode?cache.map[p]/255:0
+  for(let j=0;j<3;j++){
+   let base=color===0?original[k+j]:lut[a+j]
+   if(mixed){
+    base+=(other[a+j]-base)*m
+    if(copper)base+=(copper[a+j]-base)*tri[p]/255
+    if(white)base+=(white[a+j]-base)*over[p]/255
+    d[k+j]=under[k+j]*(1-f)+base*f
+    continue
+   }
+   if(mode===4)base+=(copper[a+j]-base)*cache.tri[p]/255
+   d[k+j]=under[k+j]*(1-f)+(m?base*(1-m)+other[a+j]*m:base)*f
+  }
+ }
+ if(propias.length){cache.coat=cache.coat||coat(shade,mask);for(const j of mixed?[only]:[0,1,2,3,4])manchas(d,key,i,j)}
+ if(conOjos())for(const j of mixed?[only]:[0,1,2,3,4])cara(d,key,i,j)
+ row.putImageData(pixels,0,0)
+ if(pintados())for(let j=0;j<5;j++)dibujaOjos(row,key,i,j)
+}
+
+function paint(){
+ Array.from($('tails').children).forEach((b,n)=>b.setAttribute('aria-pressed',n===tail))
+ if(tail&&!atlas)loadTails()
+ $('tailNote').textContent=tail&&!atlasReady?'Cargando colas…':''
+ $('tailRow').hidden=true;$('row').hidden=false
+
+const family=t||last, count=tipos[names[family]]?.length??6
+if(e>=count)e=0
+if(family<9)classicEar=e
+Array.from($('ears').children).forEach((btn,j)=>{
+ btn.style.display=j<count?'':'none'
+ btn.textContent=ears[earType(names[family],j)]
+})
+const earLabel=ears[earType(names[family],e)]
+Array.from($('builds').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',t===12+j))
+Array.from($('faces').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',t===9+j))
+
+const ok=!!anchors[names[t]]
+// Pelón es una vista de comparación. Conserva el patrón para volver al pelaje.
+$('thirdBox').style.display=pattern===4||pattern>5&&extra===2?'block':'none'
+$('complejo').hidden=pattern<6
+if(pattern>5)for(const [k,v] of [['tam',tam],['cant',cant],['extra',extra]])Array.from($(k).children).forEach((b,j)=>b.setAttribute('aria-pressed',j===v))
+$('quick').replaceChildren(...(quick[pattern]||[]).map(([name,base,spot])=>{
+ const b=document.createElement('button');b.type='button';b.textContent=name
+ b.setAttribute('aria-pressed',color===base&&accent[pattern]===tones[spot][1]);b.onclick=()=>{color=base;accent[pattern]=tones[spot][1];paint()}
+ return b}))
+save()
+$('pincel').value=pincel
+$('pincelName').textContent=tones.find(v=>v[1]===pincel)?.[0]||pincel.toUpperCase()
+Array.from($('pinceles').children).forEach((b,j)=>b.setAttribute('aria-pressed',tones[j][1]===pincel))
+$('limite').hidden=propias.length<40;Array.from($('zonas').children).forEach(b=>{const o=propias.find(o=>o.z===b.dataset.z);b.disabled=!o&&propias.length>=40;b.setAttribute('aria-pressed',!!o);b.style.boxShadow=o?'inset 0 -5px 0 '+o.c:''})
+for(const [k,v] of [['figura',figura],['grueso',grueso]])Array.from($(k).children).forEach((b,j)=>b.setAttribute('aria-pressed',j===v))
+const marca=(k,f)=>Array.from($(k).children).forEach((b,j)=>b.setAttribute('aria-pressed',f(j)))
+marca('cual',j=>j===cual);marca('iris',j=>unos().every(e=>ojos[e].c===IRIS[j][1]));marca('pedazo',j=>unos().every(e=>ojos[e].p===j));marca('iris2',j=>unos().every(e=>ojos[e].d===IRIS[j+1][1]))
+$('iris2').style.display=unos().some(e=>ojos[e].p)?'':'none';marca('nariz',j=>NARIZ[j][1]===nariz)
+$('irisT').textContent='Color · '+['ojo izquierdo','ojo derecho','los dos'][cual]
+$('mirada').hidden=!ok
+$('poner').setAttribute('aria-pressed',poner);$('dedo').hidden=!poner;$('view').classList.toggle('poner',poner&&ok)
+$('deshacer').disabled=$('limpia').disabled=!propias.length
+$('third').value=third
+$('thirdName').textContent=tones.find(v=>v[1]===third)?.[0]||third.toUpperCase()
+Array.from($('thirds').children).forEach((b,j)=>b.setAttribute('aria-pressed',tones[j][1]===third))
+Array.from($('patterns').children).forEach((b,j)=>{b.disabled=!ok&&j>0;b.setAttribute('aria-pressed',pattern===j)})
+$('accentBox').style.display=pattern?'block':'none'
+if(pattern){
+ const ac=accent[pattern]
+ $('accent').value=ac
+ $('spotName').textContent=tones.find(v=>v[1]===ac)?.[0]||ac.toUpperCase()
+ Array.from($('spots').children).forEach((b,j)=>b.setAttribute('aria-pressed',tones[j][1]===ac))
+}
+const hex=color<0?custom:tones[color][1]
+$('pal').hidden=!t
+$('tone').textContent=color<0?hex.toUpperCase():tones[color][0]
+$('useCustom').setAttribute('aria-pressed',color<0)
+Array.from($('colors').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===color))
+const key=names[t],multi=!!bounds[key],i=multi?e:0,src=multi?key+'-integrado.webp':({chino:3,ondas:2}[baseCoat[key]||key]||0)+'.webp'
+$('variants').style.display=multi?'block':'none'
+$('name').textContent=sizes[s]+' · '+coats[t]
+$('all').textContent=coats[t]+(multi?' · '+earLabel:'')+(multi&&pattern?' · '+styles[pattern]+' · '+$('tone').textContent+' con '+$('spotName').textContent.toLowerCase()+(pattern===4||pattern>5&&extra===2?' y '+$('thirdName').textContent.toLowerCase():''):'')+' en los cinco cuerpos'
+$('next').textContent=t?'Ver sin pelo':'Probar pelo '+coats[last].toLowerCase()
+$('view').setAttribute('aria-label',$('name').textContent+(multi?' · '+earLabel:''))
+for(let [k,v] of [['size',s],['coat',t],['ears',e]])Array.from($(k).children).forEach((x,j)=>x.setAttribute('aria-pressed',j===v))
+const ctx=$('view').getContext('2d'),row=$('row').getContext('2d')
+
+let im=imgs[src]
+if(!im){if(Object.keys(imgs).length>=3)delete imgs[Object.keys(imgs)[0]];im=imgs[src]=new Image();im.onload=()=>{if(names[t]===key)paint()};im.onerror=()=>{delete imgs[src];if(key===names[t])$('all').textContent='No se pudo cargar la fila. Vuelve a elegir el pelaje.'};im.src="../bases/"+src}
+if(!im.naturalWidth){job++;lastDraw='';delete $('row').dataset.ready;ctx.save();ctx.resetTransform();ctx.clearRect(0,0,1020,1260);ctx.restore();row.clearRect(0,0,1800,600);$('all').textContent='Cargando…';return}
+const id=src+':'+i,draw=id+':'+(multi?color+hex+pattern+accent[pattern]+(pattern===4||pattern>5?third:'')+(pattern>5?[seed,tam,cant,extra]:'')+JSON.stringify([propias,ojos,nariz,tail&&atlasReady]):'')
+if(draw!==lastDraw){
+ job++;delete $('row').dataset.ready
+ if(!multi||(!color&&!pattern&&!propias.length&&!conOjos())||cache.id!==id)row.drawImage(im,0,i*600,1800,600,0,0,1800,600)
+ if(multi&&(color||pattern||propias.length||conOjos())){
+  if(cache.id!==id)cache=prepare(row,id)
+  if(pattern<6)tint(row,hex,key,i,pattern)
+  else{ // primero el perro elegido, para que responda luego luego; los otros cuatro van llegando
+   const queue=[s,...[0,1,2,3,4].filter(j=>j!==s)],mine=job
+   const step=()=>{only=queue.shift();try{tint(row,hex,key,i,pattern)}finally{only=-1}}
+   const rest=()=>{if(mine!==job)return;step();show();if(queue.length)setTimeout(rest);else $('row').dataset.ready=draw}
+   step();setTimeout(rest,30)
+  }
+ }
+ lastDraw=draw
+}
+show()
+}
+function show(){
+const key=names[t],b=bounds[key],[x,w]=b?b[e][s]:[[178,256],[474,302],[800,320],[1171,340],[1555,420]][s],ctx=$('view').getContext('2d')
+// se pinta al doble para que en pantallas finas no se vean cuadritos
+ctx.setTransform(2,0,0,2,0,0);ctx.imageSmoothingQuality='high'
+ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);shiftX=0
+if(tail&&atlasReady&&b){
+ $('row').hidden=true;$('tailRow').hidden=false
+ composeTails(key,e)
+ ctx.drawImage($('tailRow'),s*510,0,510,600,0,15,510,600)
+}else ctx.drawImage($('row'),x-w/2,0,w,600,255-w/2,15,w,600)
+if(b&&!baseCoat[key]&&pintados()&&cache.id===key+'-integrado.webp:'+e){ctx.translate(255-x+shiftX,15);dibujaOjos(ctx,key,e,s)}
+}
+for(const [k,v] of [['size',sizes],['coat',coats],['ears',ears]])v.forEach((n,j)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=j;else if(k==='ears')e=j;else{if(j&&j<9&&(t||last)>=9)e=classicEar;t=j;if(t)last=t}paint()};if(k==='coat'&&j>=12){$('builds').append(x)}else if(k==='coat'&&j>=9){x.textContent=n.split(' · ')[0];$('faces').append(x)}else $(k).append(x)})
+$('next').onclick=()=>{t=t?0:last;paint()};queueMicrotask(()=>{restore();paint()})
+</script></html>
