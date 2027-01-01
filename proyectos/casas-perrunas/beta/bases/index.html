@@ -151,7 +151,7 @@ queueMicrotask(()=>{
  ;['Sin pedacito','Un cuarto','La mitad'].forEach((n,j)=>boton('pedazo',n,()=>unos().forEach(e=>ojos[e].p=j)))
  IRIS.slice(1).forEach(([n,c])=>{boton('iris2',n,()=>unos().forEach(e=>{ojos[e].d=c;ojos[e].p=ojos[e].p||1}),c)})
  const H='#a9dcff',A='#e39a1f',par=(a,b)=>()=>{ojos=[a,b].map(([c,p=0,d=H])=>({c,p,d}))}
- boton('miradas','💙 Los de Cali',par([H],[A,1]));boton('miradas','Uno y uno',par([H],['']));boton('miradas','Husky',par([H],[H]));boton('miradas','⇄ Cambiar de lado',()=>ojos.reverse());boton('miradas','Originales',par([''],['']))
+ boton('miradas','Azul y cuartito',par([H],[A,1]));boton('miradas','Cuartito y azul',par([A,1],[H]));boton('miradas','Uno y uno',par([H],['']));boton('miradas','Los dos azules',par([H],[H]));boton('miradas','⇄ Cambiar de lado',()=>ojos.reverse());boton('miradas','Originales',par([''],['']))
  NARIZ.forEach(([n,c])=>boton('nariz',n,()=>nariz=c,c==='m'?'linear-gradient(120deg,#e79a9a 50%,#26262b 50%)':c||'#26262b'))
 })
 for(const [k,v,set] of [['figura',['Irregular','Redonda','Corazón'],j=>figura=j],['grueso',['Chica','Mediana','Grande'],j=>grueso=j]])v.forEach((n,j)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{set(j);paint()};$(k).append(b)})
@@ -471,6 +471,22 @@ const NARIZ=[['Negra',''],['Café','#7a4632'],['Rosita','#e79a9a'],['Gris','#737
 const rgb=c=>[1,3,5].map(k=>parseInt(c.slice(k,k+2),16))
 const conOjos=()=>nariz||ojos.some(o=>o.c||o.p)
 // el iris es lo único muy naranja junto al ojo: se reconoce por su color, no por un círculo fijo
+// el borde de la nariz es mezcla de nariz y pelo: se separan para que el pelo de alrededor tome su color completo
+function contorno(key,i){
+ const {mask,original:o,under}=cache;if(cache.nariz)return;cache.nariz=true
+ for(const A of anchors[key][i]){
+  const nx=A[2],ny=A[3],D=A[4]-A[0],W=.6*D,H=.44*D
+  for(let y=Math.floor(ny-H);y<=ny+.235*D;y++)for(let x=Math.floor(nx-W);x<=nx+W;x++){
+   const q=Math.hypot((x-nx)/W,(y-ny)/H);if(q>1)continue
+   const p=y*1800+x,k=4*p,l=.3*o[k]+.59*o[k+1]+.11*o[k+2]
+   // adentro el brillo es gris y se respeta; el pelo siempre es cálido
+   const n=Math.hypot((x-nx)/D/.27,(y-ny)/D/.2),tibio=o[k]-o[k+2]
+   if(n<.86&&l<165||(y>ny-.27*D?l<150&&tibio<(n<1.1?24:14):tibio<14)||q>.7&&l<125)continue
+   const f=Math.round(255*clamp((l-55)/95)*clamp((1-q)/.12))
+   if(f>mask[p]){mask[p]=f;under[k]=38;under[k+1]=33;under[k+2]=35}
+  }
+ }
+}
 function iris(o,x,y){const k=4*(y*1800+x),r=o[k],g=o[k+1],b=o[k+2];return clamp(((r-g)/(r+1)-.3)/.1)*clamp((r-26)/22)*clamp((r-b-10)/18)}
 function mira(key,i,j){ // dónde cae cada iris: se parte de su lugar normal y se ajusta al dibujo
  const A=anchors[key][i][j],D=A[4]-A[0],o=cache.original,mx=(A[0]+A[4])/2,my=(A[1]+A[5])/2
@@ -490,7 +506,7 @@ function cara(d,key,i,j){
  const o=cache.original,A=anchors[key][i][j],D=A[4]-A[0]
  if(ojos.some(v=>v.c||v.p))mira(key,i,j).forEach((m,e)=>{
   const v=ojos[e];if(!v.c&&!v.p)return
-  const uno=v.c?rgb(v.c):null,dos=v.p?rgb(v.d):null,giro=(e?.58:.42)*Math.PI // el cuartito va abajo, como el de Cali: arriba lo taparía el párpado
+  const uno=v.c?rgb(v.c):null,dos=v.p?rgb(v.d):null,giro=(e?.58:.42)*Math.PI // el cuartito va abajo: arriba lo taparía el párpado
   for(let y=Math.floor(m.y-m.ry*1.2);y<=m.y+m.ry*1.2;y++)for(let x=Math.floor(m.x-m.rx*1.2);x<=m.x+m.rx*1.2;x++){
    const dx=(x-m.x)/m.rx,dy=(y-m.y)/m.ry,q=Math.hypot(dx,dy);if(q>1.16)continue
    const w=iris(o,x,y)*clamp((1.09-q)/.1);if(w<=0)continue
@@ -518,6 +534,7 @@ function cara(d,key,i,j){
  }
 }
 function tint(row,hex,key,i,mode){
+ contorno(key,i)
  const {pixels,mask,shade,original,under}=cache,d=pixels.data
  const mixed=mode>5,copper=mode===4||mixed&&extra===2?ramp(third):null,white=mixed&&extra?ramp(tones[1][1]):null,lut=ramp(hex),other=mode?ramp(accent[mode]):null
  if(mixed){
