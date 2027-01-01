@@ -7,7 +7,7 @@ const names=["","corto","duro","medio","chino","largo","ondas","rizos","nube"],b
 let s=2,t=1,e=0,last=1
 const imgs={}
 const tones=[['Miel','#efbb79'],['Blanco','#f4f3f1'],['Crema','#f0d9b1'],['Arena','#cca578'],['Canela','#b86833'],['Cobrizo','#994627'],['Café chocolate','#633b2b'],['Café oscuro','#39241e'],['Gris plata','#acaeb4'],['Azul grisáceo','#606978'],['Carbón','#404044'],['Negro','#201f24']]
-let color=0,custom='#8877cc',cache={},lastDraw=''
+let job=0,only=-1,color=0,custom='#8877cc',cache={},lastDraw=''
 function pick(j){color=j;paint()}
 tones.forEach(([name,hex],j)=>{
  const b=document.createElement('button')
@@ -197,6 +197,7 @@ function comb(map,key,i,much,tuft){
  const {dx,dy,lock}=cache.coat,W=1800,out=new Uint8Array(map.length)
  const long={corto:7,medio:12,duro:13,largo:20,ondas:18,chino:8,rizos:14,nube:19}[key]
  anchors[key][i].forEach(([lx,,,,rx],j)=>{
+  if(only>=0&&j!==only)return
   const [cx,w]=bounds[key][i][j],L=long*much*(rx-lx)/56
   for(let y=0;y<600;y++)for(let X=Math.max(0,Math.floor(cx-w/2));X<Math.min(W,cx+w/2);X++){
    const p=y*W+X;if(!cache.mask[p])continue
@@ -221,8 +222,20 @@ function complex(key,i,mode){
  const map=new Uint8Array(1080000),spread=({corto:1,medio:1.1,nube:1.33,largo:1.22,ondas:1.16,chino:1.08,rizos:1.22,duro:1.09})[key]
  const limit=v=>Math.min(1,Math.max(0,v)),size=[.72,1,1.4][tam]
  anchors[key][i].forEach(([lx,ly,nx,ny,rx,ry],j)=>{
+  if(only>=0&&j!==only)return
   if(mode>7)return spots(map,key,i,j,mode===9)
   const [cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
+  // Merle: manchas rotas de varios tamaños. near = qué tan cargada está la zona; se descuenta para que no se junten todas
+  const merle=(X,Y)=>{
+   const q=2.1/[.72,1.1,1.6][tam],U=X+.34*(noise(X*3.2,Y*3.2,61)-.5),V=(Y+.34*(noise(X*3.2,Y*3.2,62)-.5))*.86
+   const wide=noise(U*q,V*q,63)
+   return[wide*.52+noise(U*q*2.1,V*q*2.1,64)*.31+noise(U*q*4.7,V*q*4.7,65)*.17,(wide+noise(U*q+.7,V*q,63)+noise(U*q-.7,V*q,63)+noise(U*q,V*q+.7,63)+noise(U*q,V*q-.7,63))/5]
+  }
+  let level=0
+  if(mode===6){ // el corte se calcula por perro: siempre la misma proporción de manchas, caiga como caiga el azar
+   const all=[];for(let y=Math.max(0,Math.floor(eye-2.2*D));y<600;y+=4)for(let x=Math.floor(cx-w/2);x<cx+w/2;x+=4)if(cache.mask[y*1800+x]>200){const [v,near]=merle((x-mid)/D,(y-eye)/D);all.push(v-.55*(near-.5))}
+   all.sort((a,b)=>b-a);level=all[Math.floor(all.length*[.17,.28,.4][cant])]||1
+  }
   for(let y=Math.max(0,Math.floor(eye-2.2*D));y<600;y++)for(let x=Math.floor(cx-w/2);x<cx+w/2;x++){
    const p=y*1800+x;if(!cache.mask[p])continue
    const h=(y-eye+(x-mid)*tilt)/D,turn=limit(h/.62),fat=1+(spread-1)*turn // la cara gira con la nariz y el cuerpo crece con el pelaje
@@ -232,10 +245,10 @@ function complex(key,i,mode){
    const muzzle=limit(1.25-Math.hypot((x-nx)/D/.62,((y-ny)/D-.12)/.5)),head=limit(1.9-Math.hypot(X,Y)*1.25)
    let f
    if(mode===6){
-    const q=1.45/size,U=X+.3*(noise(X*3,Y*3,61)-.5),V=Y+.3*(noise(X*3,Y*3,62)-.5)
-    const big=noise(U*q,V*q,63)*.62+noise(U*q*2.3,V*q*2.3,64)*.28+noise(U*q*6,V*q*6,65)*.1+hair*.35
-    const g=limit(.5+(big-[.605,.55,.49][cant]-.1*muzzle)/(key==='nube'?.13:.085)),patch=g*g*(3-2*g)
-    const haze=limit((noise(U*3.4,V*3.4,66)*.6+noise(U*9,V*9,67)*.4+hair*.4-.5)*3.2)*.34*(1-.6*muzzle)
+    const [v,near]=merle(X,Y),cutoff=level+.1*muzzle+.55*(near-.5)
+    const g=limit(.5+(v-cutoff)/(key==='nube'?.12:.075)),patch=g*g*(3-2*g)
+    // entre mancha y mancha el gris sube y baja, como en el pelo merle de verdad
+    const haze=limit((noise(X*3.4,Y*3.4,66)*.55+noise(X*8,Y*8,67)*.45-.47)*3)*.36*(1-.6*muzzle)
     f=Math.max(patch*.96,haze)
    }else if(mode===7){
     // pinceladas cortas que bajan hacia los lados, como en un bóxer: ruido estirado a lo largo de la raya
@@ -255,6 +268,7 @@ function marks(key,i,mode){
  const ellipse=(x,y,a,b)=>1-Math.sqrt((x/a)**2+(y/b)**2)
  const limit=v=>Math.min(1,Math.max(0,v))
  anchors[key][i].forEach(([lx,ly,nx,ny,rx,ry],j)=>{
+  if(only>=0&&j!==only)return
   const [cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
   const bottom=583,body=bottom-ny,axis=mid-D*.06,scale=D*spread
   for(let y=Math.max(0,Math.floor(eye-1.7*D));y<600;y++){
@@ -341,17 +355,23 @@ function tint(row,hex,key,i,mode){
  }
  return lut}
  const mixed=mode>5,copper=mode===4||mixed&&extra===2?ramp(third):null,white=mixed&&extra?ramp(tones[1][1]):null,lut=ramp(hex),other=mode?ramp(accent[mode]):null
- const wanted=mixed?[mode,seed,tam,cant,extra].join():mode
- if(mode&&cache.mode!==wanted){
-  cache.tri=copper?new Uint8Array(mask.length):null
-  cache.over=white?marks(key,i,extra===2?4:1):null
-  if(mixed)cache.coat=cache.coat||coat(shade,mask)
-  cache.map=mixed?complex(key,i,mode):marks(key,i,mode)
+ if(mixed){
+  const d5=only,put=(k,part)=>{const all=cache[k]=cache[k]||new Uint8Array(mask.length),[cx,w]=bounds[key][i][d5];for(let y=0;y<600;y++)for(let x=Math.max(0,Math.floor(cx-w/2));x<Math.min(1800,cx+w/2);x++){const p=y*1800+x;all[p]=part[p]}}
+  cache.coat=cache.coat||coat(shade,mask);cache.mode='';cache.ready=cache.ready||{}
+  const main=[mode,seed,tam,cant].join()
   // los lunares quedan redondos con una que otra puntita; merle y rayas caen en mechones largos
-  if(mixed)for(const k of ['map','over','tri'])if(cache[k])cache[k]=comb(cache[k],key,i,k!=='map'?1:mode===8?.34:mode===9?.16:1.25,k==='map'&&mode===8?1.8:1.3)
-  cache.mode=wanted
+  if(cache.ready['m'+d5]!==main){put('map',comb(complex(key,i,mode),key,i,mode===8?.34:mode===9?.16:1.25,mode===8?1.8:1.3));cache.ready['m'+d5]=main}
+  // pecho y fuego no dependen del dado: se calculan una sola vez
+  if(extra&&cache.ready['e'+d5]!==extra){
+   cache.tri=extra===2?new Uint8Array(mask.length):null
+   put('over2',comb(marks(key,i,extra===2?4:1),key,i,1,1.3));if(extra===2)put('tri2',comb(cache.tri,key,i,1,1.3));cache.ready['e'+d5]=extra
+  }
+ }else if(mode&&cache.mode!==mode){
+  cache.tri=mode===4?new Uint8Array(mask.length):null;cache.map=marks(key,i,mode);cache.mode=mode;cache.ready={}
  }
- for(let p=0;p<mask.length;p++){
+ const tri=mixed?cache.tri2:cache.tri,over=cache.over2,[cx,w]=mixed?bounds[key][i][only]:[0,0],from=mixed?Math.max(0,Math.floor(cx-w/2)):0,to=mixed?Math.min(1800,cx+w/2):1800
+ for(let y=0;y<600;y++)for(let x=from;x<to;x++){
+  const p=y*1800+x
   if(!mask[p])continue
   const f=mask[p]/255,k=4*p,a=3*shade[p]
   const m=mode?cache.map[p]/255:0
@@ -359,8 +379,8 @@ function tint(row,hex,key,i,mode){
    let base=color===0?original[k+j]:lut[a+j]
    if(mixed){
     base+=(other[a+j]-base)*m
-    if(copper)base+=(copper[a+j]-base)*cache.tri[p]/255
-    if(white)base+=(white[a+j]-base)*cache.over[p]/255
+    if(copper)base+=(copper[a+j]-base)*tri[p]/255
+    if(white)base+=(white[a+j]-base)*over[p]/255
     d[k+j]=under[k+j]*(1-f)+base*f
     continue
    }
@@ -409,17 +429,27 @@ const ctx=$('view').getContext('2d'),row=$('row').getContext('2d')
 ctx.clearRect(0,0,510,630);
 let im=imgs[src]
 if(!im){if(Object.keys(imgs).length>=3)delete imgs[Object.keys(imgs)[0]];im=imgs[src]=new Image();im.onload=()=>{if(names[t]===key)paint()};im.onerror=()=>{delete imgs[src];if(key===names[t])$('all').textContent='No se pudo cargar la fila. Vuelve a elegir el pelaje.'};im.src=src}
-if(!im.naturalWidth){lastDraw='';row.clearRect(0,0,1800,600);$('all').textContent='Cargando…';return}
-let [x,w]=multi?bounds[key][i][s]:[[178,256],[474,302],[800,320],[1171,340],[1555,420]][s]
+if(!im.naturalWidth){job++;lastDraw='';row.clearRect(0,0,1800,600);$('all').textContent='Cargando…';return}
 const id=src+':'+i,draw=id+':'+(multi?color+hex+pattern+accent[pattern]+(pattern===4||pattern>5?third:'')+(pattern>5?[seed,tam,cant,extra]:''):'')
 if(draw!==lastDraw){
+ job++;delete $('row').dataset.ready
  if(!multi||!color||cache.id!==id)row.drawImage(im,0,i*600,1800,600,0,0,1800,600)
  if(multi&&(color||pattern)){
   if(cache.id!==id)cache=prepare(row,id)
-  tint(row,hex,key,i,pattern)
+  if(pattern<6)tint(row,hex,key,i,pattern)
+  else{ // primero el perro elegido, para que responda luego luego; los otros cuatro van llegando
+   const queue=[s,...[0,1,2,3,4].filter(j=>j!==s)],mine=job
+   const step=()=>{only=queue.shift();try{tint(row,hex,key,i,pattern)}finally{only=-1}}
+   const rest=()=>{if(mine!==job)return;step();show();if(queue.length)setTimeout(rest);else $('row').dataset.ready=draw}
+   step();setTimeout(rest,30)
+  }
  }
  lastDraw=draw
 }
+show()
+}
+function show(){
+const key=names[t],b=bounds[key],[x,w]=b?b[e][s]:[[178,256],[474,302],[800,320],[1171,340],[1555,420]][s],ctx=$('view').getContext('2d')
 ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);ctx.drawImage($('row'),x-w/2,0,w,600,255-w/2,15,w,600)
 }
 for(const [k,v] of [['size',sizes],['coat',coats],['ears',ears]])v.forEach((n,j)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=j;else if(k==='ears')e=j;else{t=j;if(t)last=t}paint()};$(k).append(x)})
