@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿En qué casa queda tu perro?</title>
-<meta name="claude:search" content="Test de broma en español para saber en qué casa de Harry Potter quedaría tu perro. Armas a tu perro con pelaje y orejas, contestas dieciséis preguntas y un plato de croquetas parlante decide. Página de fan, ilustrada, de noche en verde petróleo y rosa. Quiz de personalidad para perros.">
+<meta name="claude:search" content="Test de broma en español para saber en qué casa de Harry Potter quedaría tu perro. Armas a tu perro con pelaje y orejas, contestas dieciséis preguntas y un plato de croquetas parlante decide. Página de fan, ilustrada, de noche en violeta, rosa y luz de velas. Quiz de personalidad para perros.">
 <meta name="description" content="Dieciséis preguntas, un plato parlante y una decisión que tu perro no piensa respetar.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Grenze+Gotisch:wght@600;800&display=swap">
 <style>
-:root{--noche:#0c3537;--hondo:#072628;--luna:#f3f8f7;--rosa:#ff8db4;--tinta:#0a2324;--bg:var(--noche);--fg:var(--luna)}
+:root{--noche:#1e1648;--hondo:#140d36;--luna:#fbf6ff;--rosa:#ff8db4;--tinta:#1c1140;--bg:var(--noche);--fg:var(--luna)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 Figtree,system-ui,sans-serif;color-scheme:dark;min-height:100vh;overflow-x:clip;transition:background .5s}
@@ -49,15 +49,15 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 .campo{border:0;padding:0;margin:16px 0 0}
 .campo legend,.campo label.t{font-weight:600;margin-bottom:7px;padding:0;display:block}
 #nombre{width:100%;height:52px;border-radius:14px;border:2px solid var(--luna);background:var(--hondo);padding:0 16px;font-size:18px}
-#nombre::placeholder{color:#a9c4c3}
+#nombre::placeholder{color:#c3b6ea}
 .ops{display:flex;flex-wrap:wrap;gap:8px}
-.ops button{min-height:44px;min-width:44px;border-radius:12px;border:2px solid #4b7776;background:none;padding:6px 14px}
+.ops button{min-height:44px;min-width:44px;border-radius:12px;border:2px solid #6b58ab;background:none;padding:6px 14px}
 .ops button[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa);color:var(--tinta);font-weight:600}
 .ops .c{border-radius:50%;padding:0;width:44px}
 .ops .c[aria-pressed=true]{background:var(--c);outline:3px solid var(--rosa);outline-offset:2px}
 .ops .c{background:var(--c)}
 .ops[data-k=p]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ops[data-k=p] button{padding:0;border-radius:14px;aspect-ratio:2/3;overflow:hidden;border:3px solid #2f5f5f;background:var(--hondo);transition:transform .2s}
+.ops[data-k=p] button{padding:0;border-radius:14px;aspect-ratio:2/3;overflow:hidden;border:3px solid #4d3b8c;background:var(--hondo);transition:transform .2s}
 .ops[data-k=p] img{width:100%;height:100%;object-fit:cover;display:block}
 .ops[data-k=p] button[aria-pressed=true]{border-color:var(--rosa);color:var(--luna);outline:3px solid var(--rosa);outline-offset:1px;transform:scale(1.04)}
 .zas{transform-box:fill-box;transform-origin:32% 90%;animation:z .45s ease-out}@keyframes z{35%{transform:scale(1.07)}65%{transform:scale(.995)}}
@@ -95,6 +95,7 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 <linearGradient id="gflama" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff8a1f"/><stop offset=".55" stop-color="#ffd35a"/><stop offset="1" stop-color="#fff6d0"/></linearGradient>
 <radialGradient id="ghalo"><stop stop-color="#ffc45c" stop-opacity=".75"/><stop offset=".4" stop-color="#ffae3d" stop-opacity=".25"/><stop offset="1" stop-color="#ffae3d" stop-opacity="0"/></radialGradient>
 </defs></svg>
+<div id="cielo" aria-hidden="true"></div>
 <div class="lados" id="lados" aria-hidden="true"></div>
 <main>
 <section id="ini">
@@ -127,17 +128,17 @@ footer{max-width:1080px;margin:auto;padding:0 18px 32px;font-size:14px;opacity:.
 @media(min-width:680px){#quiz .escena svg{max-height:none}}
 .prog{display:flex;gap:5px;margin-bottom:18px}
 .prog{align-items:flex-end;height:46px}.prog i{flex:1;max-width:30px}.prog svg{display:block;width:100%;height:44px;overflow:visible}.prog{justify-content:space-between}
-.prog .cera{fill:#3d6f6e}.prog .ya .cera{fill:#fbf6ea}.prog .va .cera{fill:var(--rosa)}
+.prog .cera{fill:#57459a}.prog .ya .cera{fill:#fbf6ea}.prog .va .cera{fill:var(--rosa)}
 .prog .luz{opacity:0}.prog .ya .luz{opacity:1}
 .prog .nueva .luz{transform-box:fill-box;transform-origin:50% 100%;animation:pr .5s cubic-bezier(.3,1.7,.5,1)}@keyframes pr{0%{transform:scale(0)}}
 .res{display:grid;gap:9px;margin-top:16px}
-.res button{text-align:left;min-height:54px;padding:11px 16px;border-radius:14px;border:2px solid #4b7776;background:var(--hondo);line-height:1.35}
+.res button{text-align:left;min-height:54px;padding:11px 16px;border-radius:14px;border:2px solid #6b58ab;background:var(--hondo);line-height:1.35}
 .res button[aria-pressed=true]{background:var(--luna);border-color:var(--luna);color:var(--tinta);font-weight:600}
 @media(hover:hover){.res button:hover{border-color:var(--rosa)}}
 .dice{min-height:84px;margin-top:14px;display:grid;align-content:center}
 .dice p{background:var(--rosa);color:var(--tinta);border-radius:16px;padding:12px 16px;font-weight:600}
 .pie{display:flex;gap:10px;margin-top:4px}.pie .go{flex:1}
-.go:disabled{background:#2a5a5a;color:#a9c4c3;cursor:default}
+.go:disabled{background:#43347e;color:#c3b6ea;cursor:default}
 </style>
 <section id="quiz" hidden>
   <div class="prog" id="prog" role="img"></div>
@@ -216,8 +217,8 @@ h3{font-size:20px;margin:36px 0 0}
 .chispas{position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none;overflow:hidden}
 .chispas i{position:absolute;border-radius:50%;animation:ch 3.4s ease-in-out infinite}
 @keyframes ch{0%,100%{opacity:.12;transform:none}50%{opacity:.95;transform:translateY(-12px)}}
-dialog{border:0;border-radius:22px;padding:22px;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#f3f8f7;color:#0a2324}
-dialog::backdrop{background:rgba(3,14,15,.78)}
+dialog{border:0;border-radius:22px;padding:22px;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 28px);background:#fbf6ff;color:#1c1140}
+dialog::backdrop{background:rgba(12,7,34,.8)}
 dialog h2{font-size:34px}
 dialog img{display:block;max-width:100%;max-height:52dvh;margin:14px auto;border-radius:14px}
 dialog .fila{display:grid;gap:9px;margin-top:14px}
@@ -226,20 +227,58 @@ dialog .pista{font-size:15px;margin-top:4px}
 dialog ol{margin:14px 0;padding:0;list-style:none;display:grid;gap:12px}
 dialog li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center}
 dialog li svg{width:44px;height:44px}
-dialog textarea{width:100%;height:132px;border:2px solid #b9cfcd;border-radius:12px;padding:11px;font:14px/1.45 Figtree,system-ui,sans-serif;color:inherit;background:#fff;resize:vertical}
+dialog textarea{width:100%;height:132px;border:2px solid #cfc2ec;border-radius:12px;padding:11px;font:14px/1.45 Figtree,system-ui,sans-serif;color:inherit;background:#fff;resize:vertical}
 dialog a.alt{display:grid;place-items:center;color:inherit;text-decoration:none}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 </style>
 <dialog id="dfoto" aria-labelledby="tfoto"><h2 id="tfoto">Para presumir</h2><p class="pista" id="pista"></p><img id="tarjeta" alt="Tarjeta con el resultado"><div class="fila"><button class="go" id="manda">Compartir</button><button class="go" id="cimg">Copiar imagen</button><button class="alt" id="baja">Descargar</button><div class="dos"><button class="alt" id="copia">Copiar texto</button><button class="alt" data-cierra>Cerrar</button></div></div></dialog>
 <dialog id="dia" aria-labelledby="tia"><h2 id="tia">Su retrato con IA</h2>
 <ol>
-<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="13" width="22" height="26" rx="4" fill="#ff8db4"/><rect x="6" y="6" width="22" height="26" rx="4" fill="#fff" stroke="#0a2324" stroke-width="2.500"/><path d="M11 14h12M11 20h12M11 26h7" stroke="#0a2324" stroke-width="2.500" stroke-linecap="round"/></svg><span>Copia el texto de abajo.</span></li>
-<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="28" rx="5" fill="#0c3537"/><circle cx="31" cy="17" r="3.500" fill="#ffd23e"/><path d="M8 33q3-13 10-13t10 13z" fill="#fff"/><path d="M11 23l-1-7 6 4M25 23l1-7-6 4" fill="#fff"/><circle cx="15" cy="26" r="1.500" fill="#0c3537"/><circle cx="21" cy="26" r="1.500" fill="#0c3537"/></svg><span>Abre ChatGPT o Gemini y sube una foto donde se le vea bien la cara.</span></li>
-<li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 6v30l8-7 5 11 6-3-5-10h11z" fill="#ff8db4" stroke="#0a2324" stroke-width="2.500" stroke-linejoin="round"/></svg><span>Pega el texto y mándalo.</span></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="13" width="22" height="26" rx="4" fill="#ff8db4"/><rect x="6" y="6" width="22" height="26" rx="4" fill="#fff" stroke="#1c1140" stroke-width="2.500"/><path d="M11 14h12M11 20h12M11 26h7" stroke="#1c1140" stroke-width="2.500" stroke-linecap="round"/></svg><span>Copia el texto de abajo.</span></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="28" rx="5" fill="#1e1648"/><circle cx="31" cy="17" r="3.500" fill="#ffd23e"/><path d="M8 33q3-13 10-13t10 13z" fill="#fff"/><path d="M11 23l-1-7 6 4M25 23l1-7-6 4" fill="#fff"/><circle cx="15" cy="26" r="1.500" fill="#1e1648"/><circle cx="21" cy="26" r="1.500" fill="#1e1648"/></svg><span>Abre ChatGPT o Gemini y sube una foto donde se le vea bien la cara.</span></li>
+<li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 6v30l8-7 5 11 6-3-5-10h11z" fill="#ff8db4" stroke="#1c1140" stroke-width="2.500" stroke-linejoin="round"/></svg><span>Pega el texto y mándalo.</span></li>
 </ol>
 <label class="pista" for="prompt" id="lprompt">El texto ya trae su casa</label><textarea id="prompt" readonly></textarea>
 <div class="fila"><button class="go" id="cprompt">Copiar texto</button><div class="dos"><a class="alt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a class="alt" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a></div><button class="alt" data-cierra>Cerrar</button></div></dialog>
 </main>
+<style>
+/* ---------- noche encantada: cielo, castillo, glicinas y estela ---------- */
+:root{--oro:#ffd27a;--lila:#b9a4ff}
+#cielo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(#150e3a,#251a5c 42%,#4a2f86 74%,#82499a)}
+#cielo>*{position:absolute}
+#cielo .est{border-radius:50%;background:#fff;animation:est 3.6s ease-in-out infinite}@keyframes est{50%{opacity:.15;transform:scale(.6)}}
+#cielo .luna{--d:clamp(70px,8vw,104px);left:42%;top:64px;width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 30% 34%,#e9dcc2 0 9%,transparent 10%),radial-gradient(circle at 64% 60%,#eadfc8 0 13%,transparent 14%),radial-gradient(circle at 58% 24%,#eee3cd 0 6%,transparent 7%),#fff6df;box-shadow:0 0 40px 12px #ffe9b066,0 0 130px 50px #c79cff44}
+#cielo .castillo{left:50%;bottom:0;width:max(1500px,100vw);transform:translateX(-50%);display:block}
+#cielo .ven{fill:#ffcf6b;animation:ven 5s ease-in-out infinite}@keyframes ven{50%{opacity:.55}}
+#cielo .gli{top:-6px;transform-origin:50% 0;animation:gli 7s ease-in-out infinite alternate}@keyframes gli{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+#cielo .fugaz{width:150px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff3c9 85%,#fff);animation:fug 1.1s ease-in both}@keyframes fug{0%{opacity:0;transform:rotate(28deg) translateX(0)}15%{opacity:1}100%{opacity:0;transform:rotate(28deg) translateX(62vw)}}
+/* en el resultado el cielo toma el color de la casa */
+#cielo.casa{background:radial-gradient(circle at 50% 0,#ffffff2b,transparent 60%),linear-gradient(transparent 50%,#0003)}#cielo.casa :is(.luna,.est,.gli){display:none}#cielo.casa .castillo{opacity:.2}
+#ini h1,#mmm{background:linear-gradient(100deg,#fff 20%,var(--oro) 42%,#ffb3dc 55%,#fff 75%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 9s ease-in-out infinite alternate;padding-bottom:.08em}@keyframes brilla{to{background-position:100% 0}}
+.go:not(:disabled){background:linear-gradient(100deg,#ff8db4,#ffb08f 55%,var(--oro));box-shadow:0 6px 26px #ff8db455;position:relative;overflow:hidden}
+.go:not(:disabled)::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,#ffffffa6 50%,transparent 58%);transform:translateX(-100%);animation:luz 4.5s ease-in-out infinite;pointer-events:none}@keyframes luz{55%,100%{transform:translateX(100%)}}
+.acc .go:not(:disabled){background:var(--fg);box-shadow:none}
+.escena{box-shadow:0 0 0 2px #ffd27a55,0 18px 60px #0a052688}
+.ops[data-k=p] button{border-color:#6b58ab}@media(hover:hover){.ops[data-k=p] button:hover{transform:translateY(-5px) rotate(-1.5deg);border-color:var(--oro)}}
+.ops[data-k=p] button[aria-pressed=true]{border-color:var(--oro);outline-color:var(--oro);box-shadow:0 0 26px #ffd27a88}
+.res button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:13px;align-items:center;background:#1a1145e6;transition:transform .2s,border-color .2s}
+.res svg{width:38px;height:38px;display:block}.res svg circle{fill:#35277a}.res svg path{fill:var(--oro)}
+.res button[aria-pressed=true]{background:#fff3d6;border-color:var(--oro);box-shadow:0 0 28px #ffd27a77}.res button[aria-pressed=true] svg{animation:sello .5s cubic-bezier(.3,1.7,.5,1)}@keyframes sello{0%{transform:scale(.4) rotate(-120deg)}}
+@media(hover:hover){.res button:hover{transform:translateX(5px);border-color:var(--oro)}}
+.res.entra button{animation:entra .45s calc(var(--n)*70ms) cubic-bezier(.2,1.2,.4,1) backwards}@keyframes entra{0%{opacity:0;transform:translateY(22px) scale(.96)}}
+#fin .exp{gap:12px}#fin .exp div{border:0;border-radius:18px;padding:14px 16px;background:color-mix(in srgb,var(--fg) 12%,transparent);display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px;align-items:center}
+#fin .exp i{font-style:normal;font-size:28px;line-height:1;grid-row:span 2;text-align:center}#fin .exp dt{align-self:end}#fin .exp dd{align-self:start}
+#fin .barras b{transform-origin:0 50%;animation:barra 1s .3s cubic-bezier(.2,1,.3,1) backwards}@keyframes barra{0%{transform:scaleX(0)}}
+#nombre{border-color:var(--lila)}footer{text-shadow:0 1px 6px #0008}#cielo.casa~footer{text-shadow:none}
+/* donde hay texto sobre el castillo, un fondo para que se lea */
+main .alt:not(.son){background:#1a1145d9}#fin .alt{background:none}
+.velas span{display:inline-block;background:#1a1145d9;border-radius:10px;padding:1px 8px}
+footer{width:fit-content;margin:0 auto 24px;padding:8px 16px;opacity:1;background:#1a1145d9;border-radius:14px}#cielo.casa~footer{background:none}
+.campo legend,.campo label.t{text-shadow:0 1px 8px #140d36,0 0 3px #140d36}
+#cielo.quiz .luna{left:24%;top:62px}
+@media(max-width:679px){footer{margin:0 18px 24px}.velas span{padding:1px 5px;font-size:13px}#cielo .luna,#cielo.quiz .luna{left:auto;right:16px;top:118px}#cielo .castillo{width:1050px}}
+@media(prefers-reduced-motion:reduce){#cielo .fugaz{display:none}}
+</style>
 <canvas id="magia" aria-hidden="true" hidden></canvas>
 <footer>Hecho por una fan, por pura diversión. No es oficial, no vende nada y no tiene relación con Warner Bros. ni con J. K. Rowling.</footer>
 
@@ -279,7 +318,7 @@ const CASAS={
 G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',fg2:'Primero suelta el zarpazo, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Vuelo, desde el respaldo del sillón',r:'Pociones. Se tomó la tarea',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
 H:{n:'Hufflepuff',bg:'#f3c52c',fg:'#241c02',f:'Ama a todo el mundo, incluido el veterinario. N saludó al Plato de beso.',v:'Herbología. Ya regó todas las macetas',r:'Defensa Contra las Artes Oscuras. Las quiso abrazar',a:'Quien sea. Literalmente quien sea',l:'Se quedó dormid{o|a} a media ceremonia'},
 R:{n:'Ravenclaw',bg:'#1f4aa3',fg:'#fff',f:'Entiende todo. Obedece lo que le parece razonable. N ya sabe cómo se abre esta página.',v:'Encantamientos. Abre el refri sin varita',r:'Adivinación. Ya sabía que iba a reprobar',a:'Slytherin, aunque jamás lo va a admitir',l:'Pidió ver las respuestas del test'},
-S:{n:'Slytherin',bg:'#14603f',fg:'#fff',f:'Te hizo creer que no había cenado. N ya cenó dos veces y viene por la tercera.',v:'Transformaciones. Se convierte en víctima',r:'Historia de la Magia. Contó otra versión',a:'Ravenclaw, porque alguien tiene que abrir la puerta',l:'Le vendió al Plato su propia croqueta'}};
+S:{n:'Slytherin',bg:'#2f2a4a',fg:'#fff',f:'Te hizo creer que no había cenado. N ya cenó dos veces y viene por la tercera.',v:'Transformaciones. Se convierte en víctima',r:'Historia de la Magia. Contó otra versión',a:'Ravenclaw, porque alguien tiene que abrir la puerta',l:'Le vendió al Plato su propia croqueta'}};
 // d: respuestas que sí cuentan [G,H,R,S]. k: relleno que llena el expediente.
 // Banco de preguntas. fija:1 sale siempre; las demás que deciden casa se sortean. La primera abre y la última cierra.
 const BANCO=[
@@ -367,13 +406,16 @@ for(const b of document.querySelectorAll('.son'))b.onclick=()=>{son=!son;try{loc
 pintaSon();
 
 // ---------- chispitas ----------
-const CHISPITAS={G:['#ffd76a','#fff','#ff9a3c','#ffb3cc'],H:['#fff','#7a4a00','#ff8a1f','#fffbe0'],R:['#fff','#e8b27a','#9cc4ff','#ffe7a8'],S:['#a6ffce','#fff','#dfe9ec','#ffe58a']};
+const CHISPITAS={N:['#ffd27a','#fff','#ffa6d0','#c9b6ff'],G:['#ffd76a','#fff','#ff9a3c','#ffb3cc'],H:['#fff','#7a4a00','#ff8a1f','#fffbe0'],R:['#fff','#e8b27a','#9cc4ff','#ffe7a8'],S:['#cfd6ff','#fff','#dfe9ec','#ffe58a']};
 const quieto=matchMedia('(prefers-reduced-motion:reduce)');let chis=[],corre=0;
 function lanza(h,x,y,n,ang,abre,fuerza){for(let i=0;i<n;i++){const a=ang+(Math.random()-.5)*abre,v=fuerza*(.25+Math.random()*.75);chis.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:3+Math.random()*9,g:Math.random()*6,vida:1.4+Math.random()*1.8,t:0,c:CHISPITAS[h][i%4]})}}
+function arranca(){if(!corre){const c=$('magia');c.hidden=false;corre=performance.now();requestAnimationFrame(cuadro)}}
+// destello chiquito de varita, para la estela y los toques
+function destello(x,y,n,fuerza=90,talla=.5){if(quieto.matches||chis.length>260)return;const k=chis.length;lanza('N',x,y,n,-Math.PI/2,Math.PI*2,fuerza);for(const p of chis.slice(k)){p.r*=talla;p.vida*=.45}arranca()}
 function fiesta(h,donde){if(quieto.matches)return;const W=innerWidth,H=innerHeight,f=Math.min(W,900)*.95;
  if(donde){const b=donde.getBoundingClientRect();lanza(h,b.left+b.width/2,b.top+b.height*.55,150,-Math.PI/2,Math.PI*2,f)}
  else{lanza(h,0,H*.85,90,-1.05,.9,f*1.5);lanza(h,W,H*.85,90,-Math.PI+1.05,.9,f*1.5)}
- if(!corre){const c=$('magia');c.hidden=false;corre=performance.now();requestAnimationFrame(cuadro)}}
+ arranca()}
 function cuadro(ahora){const c=$('magia'),k=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight,x=c.getContext('2d'),dt=Math.max(0,Math.min(.04,(ahora-corre)/1000));corre=ahora||1;
  if(c.width!=(W*k|0)||c.height!=(H*k|0)){c.width=W*k;c.height=H*k}x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);
  chis=chis.filter(p=>(p.t+=dt)<p.vida);
@@ -394,7 +436,7 @@ function ojos(mo){const e=x=>({
  maldad:`<path d="M${x-15} 130 h30 a15 15 0 0 1 -30 0z" fill="#fff"/><path d="M${x-3} 130 h13 a7 8 0 0 1 -13 0z" fill="#101418"/><path d="M${x-16} 129 h32" stroke="#101418" stroke-width="5" stroke-linecap="round"/>`,
  bravo:`<circle cx="${x}" cy="133" r="15" fill="#fff"/><circle cx="${x}" cy="134" r="10" fill="#101418"/><circle cx="${x+4}" cy="129" r="3.5" fill="#fff"/>`,
  normal:`<circle cx="${x}" cy="133" r="14" fill="#fff"/><circle cx="${x}" cy="134" r="11" fill="#101418"/><circle cx="${x+4}" cy="129" r="4" fill="#fff"/>`})[mo];return e(118)+e(182)}
-function perro(o,mo='normal',casa=''){const [c,cl]=COL[o.c],osc=o.c=='blanco'?'#cfd9da':c,w=o.c=='blanco'?'#ffffff':'#f3f6f6';
+function perro(o,mo='normal',casa=''){const [c,cl]=COL[o.c],osc=o.c=='blanco'?'#d9d3e6':c,w=o.c=='blanco'?'#ffffff':'#f3f6f6';
  const el=o.ear=='una'?'par':o.ear,er=o.ear=='una'?'cai':o.ear,gato=o.ear=='gato';
  const cola=gato?`<path d="M212 300 Q276 292 262 226 Q258 206 270 196" fill="none" stroke="${osc}" stroke-width="20" stroke-linecap="round"/>`:`<path d="M208 292 Q270 276 268 214 Q262 200 250 212 Q238 250 204 258Z" fill="${osc}"/>${o.m=='careta'?`<path d="M268 214 Q262 200 250 212 Q247 224 242 233 Q256 238 266 232Z" fill="${w}"/>`:''}`;
  const capa=casa=='G'?`<path d="M96 206 Q30 270 34 340 Q90 322 150 338 Q214 322 268 340 Q270 270 204 206Z" fill="#ff8db4"/><path d="M96 206 Q60 260 60 332 L34 340 Q30 270 96 206Z" fill="#e66b96"/>`:'';
@@ -418,7 +460,7 @@ function perro(o,mo='normal',casa=''){const [c,cl]=COL[o.c],osc=o.c=='blanco'?'#
 // La escena se vuelve a dibujar con cada tecla: el retraso sigue el reloj para que nada brinque.
 const fase=(dur,k)=>`animation-delay:-${((performance.now()/1000+k*.83)%dur).toFixed(2)}s`;
 // Velita flotante. La base queda en 0,0; a: alto de la cera, k: desfase.
-const flota=(a,k)=>`<g class="fv" style="${fase(5,k*1.7)}"><rect x="-22" y="${-a-36}" width="44" height="${a+40}" fill="transparent"/><path class="hum" d="M0 ${-a-8}q-7-8 0-16t0-14" fill="none" stroke="#cfe0df" stroke-width="2.500" stroke-linecap="round"/><circle class="halo" style="${fase(1.9,k)}" cy="${-a-14}" r="34" fill="url(#ghalo)"/><path d="M-7 -2V${-a}Q0 ${-a-4} 7 ${-a}V-2Q0 3-7-2Z" fill="url(#gcera)"/><path d="M-7 ${-a}Q-7 ${-a+17}-3.500 ${-a+12}V${-a}Z" fill="#fffdf6"/><path d="M0 ${-a-1}V${-a-7}" stroke="#3a2412" stroke-width="1.500"/><g class="lum" style="${fase(1.3,k)}"><path d="M0 ${-a-30}Q9 ${-a-14} 0 ${-a-4}Q-9 ${-a-14} 0 ${-a-30}Z" fill="url(#gflama)"/></g></g>`;
+const flota=(a,k)=>`<g class="fv" style="${fase(5,k*1.7)}"><rect x="-22" y="${-a-36}" width="44" height="${a+40}" fill="transparent"/><path class="hum" d="M0 ${-a-8}q-7-8 0-16t0-14" fill="none" stroke="#dcd2f5" stroke-width="2.500" stroke-linecap="round"/><circle class="halo" style="${fase(1.9,k)}" cy="${-a-14}" r="34" fill="url(#ghalo)"/><path d="M-7 -2V${-a}Q0 ${-a-4} 7 ${-a}V-2Q0 3-7-2Z" fill="url(#gcera)"/><path d="M-7 ${-a}Q-7 ${-a+17}-3.500 ${-a+12}V${-a}Z" fill="#fffdf6"/><path d="M0 ${-a-1}V${-a-7}" stroke="#3a2412" stroke-width="1.500"/><g class="lum" style="${fase(1.3,k)}"><path d="M0 ${-a-30}Q9 ${-a-14} 0 ${-a-4}Q-9 ${-a-14} 0 ${-a-30}Z" fill="url(#gflama)"/></g></g>`;
 const velita=([x,y,a,z],k)=>`<svg viewBox="-22 -84 44 88" style="left:${x};top:${y};transform:scale(${z})">${flota(a,k)}</svg>`;
 $('velero').innerHTML=[['0%','6px',30,.9],['17%','-8px',44,.75],['34%','14px',24,1],['52%','-4px',40,.8],['69%','12px',34,.95],['86%','-6px',26,.8]].map(velita).join('');
 $('lados').innerHTML=[['1.5%','12%',40,1.1],['4.5%','40%',28,.8],['1%','68%',46,1],['95%','18%',30,.85],['92.5%','47%',44,1.1],['95.5%','76%',26,.9]].map((v,i)=>velita(v,i+6)).join('');
@@ -426,9 +468,9 @@ $('lados').innerHTML=[['1.5%','12%',40,1.1],['4.5%','40%',28,.8],['1%','68%',46,
 const CROQ=[[48,14,-20,-34,0],[72,8,-9,-52,.06],[98,6,5,-44,.12],[122,8,-4,-60,.03],[146,11,14,-42,.09],[164,15,22,-30,.14]].map(([x,y,dx,dy,d])=>`<g transform="translate(${x} ${y})"><g class="croq" style="--x:${dx}px;--y:${dy}px;--d:${d}s"><ellipse rx="6" ry="5" fill="#8a4a1f"/><ellipse cx="-1.500" cy="-1.500" rx="3" ry="2" fill="#c17a3c"/></g></g>`).join('');
 // Ocupa 200 x 100. Cuando habla, se sacude y avienta croquetas; callado, respira.
 function plato(mo){const h=mo=='habla';return `${h?CROQ:''}<image class="${h?'habla':'resp'}"${h?'':` style="${fase(3.6,0)}"`} href="img/plato.webp" width="200" height="100"/>`}
-const estrellas=[[30,40],[86,22],[392,44],[438,92],[20,150],[446,190],[262,18],[340,26]].map(([x,y],i)=>`<path d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${i%3?'#f3f8f7':'#ff8db4'}"/>`).join('');
-const castillo=`<g fill="#17494b"><path d="M196 262V150h10v-12h9v12h9v-12h9v12h10v52h18v-84l17-34 17 34v84h22v-32l12-24 12 24v32h20v-70h8v-10h8v10h8v-10h8v10h8v132Z"/><path d="M269 84V62l16 6-16 6"/></g><g fill="#ffd98a"><path d="M212 172q5-8 10 0v14h-10zM263 142q6-9 12 0v18h-12zM263 184q6-9 12 0v18h-12zM313 190q4-7 8 0v12h-8zM356 168q5-8 10 0v14h-10z"/></g>`;
-function escena(id,mo,pm){const f=!!S.p;$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato, con el castillo al fondo">${f?`<image class="${pm?'zas':''}" href="img/${S.p}-1-escena.webp" width="460" height="360"/><circle class="farol" style="${fase(2.3,0)}" cx="17" cy="133" r="42" fill="url(#ghalo)"/><circle class="farol" style="${fase(2.3,1)}" cx="262" cy="145" r="60" fill="url(#ghalo)"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:`<circle cx="404" cy="62" r="34" fill="#f3f8f7"/><circle cx="393" cy="54" r="6" fill="#d3e1e0"/><circle cx="414" cy="73" r="9" fill="#d3e1e0"/>${estrellas}<g transform="translate(34 8)">${castillo}</g><path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#114a4b"/><path d="M0 322 H460 V360 H0Z" fill="#1a6162"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#072628" opacity=".5"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#04191a" opacity=".6"/><g transform="translate(8 2)">${perro(S,mo)}</g>`}
+const estrellas=[[30,40],[86,22],[392,44],[438,92],[20,150],[446,190],[262,18],[340,26]].map(([x,y],i)=>`<path d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${i%3?'#fbf6ff':'#ff8db4'}"/>`).join('');
+const castillo=`<g fill="#35246f"><path d="M196 262V150h10v-12h9v12h9v-12h9v12h10v52h18v-84l17-34 17 34v84h22v-32l12-24 12 24v32h20v-70h8v-10h8v10h8v-10h8v10h8v132Z"/><path d="M269 84V62l16 6-16 6"/></g><g fill="#ffd98a"><path d="M212 172q5-8 10 0v14h-10zM263 142q6-9 12 0v18h-12zM263 184q6-9 12 0v18h-12zM313 190q4-7 8 0v12h-8zM356 168q5-8 10 0v14h-10z"/></g>`;
+function escena(id,mo,pm){const f=!!S.p;$(id).innerHTML=`<svg viewBox="0 0 460 360" role="img" aria-label="${esc(N())} frente al Plato, con el castillo al fondo">${f?`<image class="${pm?'zas':''}" href="img/${S.p}-1-escena.webp" width="460" height="360"/><circle class="farol" style="${fase(2.3,0)}" cx="17" cy="133" r="42" fill="url(#ghalo)"/><circle class="farol" style="${fase(2.3,1)}" cx="262" cy="145" r="60" fill="url(#ghalo)"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#05060c" opacity=".6"/>`:`<circle cx="404" cy="62" r="34" fill="#fbf6ff"/><circle cx="393" cy="54" r="6" fill="#e2d9f5"/><circle cx="414" cy="73" r="9" fill="#e2d9f5"/>${estrellas}<g transform="translate(34 8)">${castillo}</g><path d="M0 270 Q90 226 190 256 T460 236 V360 H0Z" fill="#3d2a7d"/><path d="M0 322 H460 V360 H0Z" fill="#553a96"/><ellipse cx="160" cy="342" rx="112" ry="11" fill="#140d36" opacity=".5"/><ellipse cx="354" cy="341" rx="100" ry="9" fill="#0d0828" opacity=".6"/><g transform="translate(8 2)">${perro(S,mo)}</g>`}
  ${pm?emote(mo):''}${[[312,200,30,.8],[368,218,22,.7],[428,194,34,.85]].map(([x,y,a,z],k)=>`<g transform="translate(${x} ${y+(f?0:22)}) scale(${z})">${flota(a,k+2)}</g>`).join('')}${`<g class="letrero" style="${fase(5,0)}"><path d="M322 -20V${f?88:104}M418 -20V${f?88:104}" stroke="#2b1a0c" stroke-width="4"/><g transform="translate(0 ${f?14:30})"><rect x="292" y="72" width="156" height="50" rx="9" fill="#4a2a12"/><rect x="292" y="69" width="156" height="48" rx="9" fill="#8a5426"/><path d="M302 82H438M300 104H436" stroke="#6f411b" stroke-width="2"/><text x="376" y="101" text-anchor="middle" font-family="Grenze Gotisch,Georgia,serif" font-weight="800" font-size="${placa().length>9?17:25}" fill="#fff1d0">${esc(placa())}</text>${mono(300,74,.9)}</g></g>`}
  <g class="plato" transform="translate(254 244)">${plato(pm)}</g></svg><button class="toca" type="button" aria-label="Picarle al Plato"></button><div class="globo" role="status"></div>`}
 const retrato=(o,mo,casa,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1050" viewBox="0 0 300 350" role="img" aria-label="${esc(o.nombre||'Perro')}">${bg?`<rect width="300" height="350" fill="${bg}"/>`:''}${perro(o,mo,casa)}</svg>`;
@@ -459,11 +501,11 @@ R:['<rect x="-26" y="-12" width="52" height="12" rx="2" fill="#e06a4e"/><rect x=
 S:['<path d="M-13-54H13Q14-30 3-27V-8H12V0H-12V-8H-3V-27Q-14-30-13-54Z" fill="#e7c25a"/><path d="M4-54H13Q14-30 3-27V-8H12V0H3Q6-30 4-54Z" fill="#b98c2c"/><path d="M-11-48H11Q10-40 0-40T-11-48Z" fill="#7a1f33"/>',
  '<path d="M-6-58H6V-42Q21-34 19-16Q17 0 0 0T-19-16Q-21-34-6-42Z" fill="#dff5ea" opacity=".85"/><path d="M-18-22H18Q18 0 0 0T-18-22Z" fill="#58e39a"/><circle cx="-6" cy="-12" r="3" fill="#dfffee"/><circle cx="6" cy="-16" r="2" fill="#dfffee"/><rect x="-8" y="-66" width="16" height="10" rx="3" fill="#a5623a"/>',
  '<ellipse cy="-3" rx="32" ry="4" fill="#cfd8d6"/><path d="M-24-6Q-26-34 0-34Q24-34 25-6Z" fill="#c9793f"/><ellipse cx="4" cy="-18" rx="17" ry="13" fill="#f7a6b2"/><circle cx="4" cy="-18" r="4" fill="#fff"/>']};
-const MADERA={G:['#6b1a11','#8a2a1c'],H:['#8a5a14','#ad7620'],R:['#142f6b','#2a55a8'],S:['#0b3d28','#1d7a53']};
+const MADERA={G:['#6b1a11','#8a2a1c'],H:['#8a5a14','#ad7620'],R:['#142f6b','#2a55a8'],S:['#1d1932','#5d5683']};
 // sal cambia el acomodo para que las dos repisas no sean iguales
 function repisa(h,sal=0,extra=''){let o='';for(let i=0;i<26;i++){const x=800+(i-13)*62+31;o+=(i+sal)%2?cosa(x,COSAS[h][((i+sal)>>1)%3]):vela(x,[34,52,26,44,60][(i*2+sal)%5],i+sal)}
  return `<svg xmlns="http://www.w3.org/2000/svg" ${extra||'viewBox="0 0 1600 112"'}>${o}<rect y="96" width="1600" height="16" fill="${MADERA[h][0]}"/><rect y="96" width="1600" height="5" fill="${MADERA[h][1]}"/></svg>`}
-const CHISPA={G:'#ffc14d',H:'#fff',R:'#fff',S:'#a6ffce'};
+const CHISPA={G:'#ffc14d',H:'#fff',R:'#fff',S:'#d5dcff'};
 const chispas=h=>Array.from({length:34},(_,i)=>{const z=3+i*7%5;return `<i style="left:${(i*61.8)%100}%;top:${(i*37+9)%98}%;width:${z}px;height:${z}px;background:${CHISPA[h]};animation-delay:-${(i*.83%3.4).toFixed(2)}s"></i>`}).join('');
 // Texto para el retrato con IA: solo viaja la parte de la casa que le tocó. [apodo, pose, ropa y lugar]
 const LUGAR={
@@ -502,17 +544,20 @@ Sin texto, nombres escritos, marcas de agua, sombreros, humanos, extremidades ad
 Genera UNA SOLA IMAGEN. No hagas collage.`}
 // ---------- estado y pantallas ----------
 const MOOD={G:'bravo',H:'feliz',R:'lado',S:'maldad'};
-function ver(id){for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id;$('lados').hidden=id=='fin'}
+function ver(id){$('cielo').className=id=='fin'?'casa':id=='quiz'?'quiz':'';for(const s of['ini','quiz','duda','fin'])$(s).hidden=s!=id;$('lados').hidden=id=='fin'}
 function pinta(){document.querySelector('#ini h1').textContent=`¿En qué casa queda tu ${esGato()?'gato':'perro'}?`;document.querySelector('#ini .intro').textContent=`Dieciséis preguntas. Decide el Plato, que lleva siglos oliendo ${esGato()?'perros y no estaba listo para un gato':'perros y ya no le tiene paciencia a nadie'}.`;for(const a of document.querySelectorAll('.arma'))a.hidden=!!S.p;for(const d of document.querySelectorAll('[data-k]')){const k=d.dataset.k;d.innerHTML=OP[k].map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${S[k]==v}" ${k=='c'?`class="c" style="--c:${COL[v][0]}" aria-label="${n}" title="${n}"`:''}>${k=='c'?'':k=='p'&&v?`<img src="img/${v}-cuerpo.webp" alt="${n}">`:k=='p'?`<svg viewBox="62 20 176 200" aria-hidden="true">${perro(S)}</svg>${n}`:k=='g'?`<svg viewBox="-34 -22 68 54" aria-hidden="true">${mono(0,0,1,v)}</svg>${n}`:k=='ear'||k=='m'?`<svg viewBox="42 18 216 176" aria-hidden="true">${perro({...S,[k]:v})}</svg>${n}`:n}</button>`).join('')}escena('esc0','normal','')}
 for(const d of document.querySelectorAll('[data-k]'))d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=d.dataset.k,v=b.dataset.v;S[k]=v;pinta();if(k=='p'||k=='ear')ladra();d.querySelector(`[data-v="${v}"]`).focus()});
 $('nombre').addEventListener('input',e=>{S.nombre=e.target.value;escena('esc0','normal','')});
 $('nombre').addEventListener('keydown',e=>{if(e.key=='Enter')$('empieza').click()});
 $('empieza').onclick=()=>{S.i=0;S.r=[];S.fin=0;sortea();pregunta(1)};
 function saludo(){if(N().toLowerCase()=='kenna')return'Ah, Kenna. El Plato ya había oído de ti.';if(S.p)return t(PERROS[S.p].h);const n=N().toLowerCase();return !S.p&&S.ear=='gato'?'Esto es un gato. El Plato lo va a permitir, por miedo.':n=='firulais'||n=='michi'&&!S.nombre.trim()?'Sin nombre. Le pondremos Firulais y ya.':t('N. Acércate. No, con la lengua adentro.')}
+// adornos por posición, no por casa: no dan pistas
+const SELLO=['M19 7l3.400 8 8.600.700-6.500 5.700 2 8.400L19 25.300l-7.500 4.500 2-8.400L7 15.700l8.600-.700z','M24 8a12 12 0 1 0 6 18A11 11 0 0 1 24 8z','M14 9a6.500 6.500 0 0 1 2.500 12.500V30h-5v-3H9v-3h2.500v-2.500A6.500 6.500 0 0 1 14 9zm0 4a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM26 9l1.300 4.700L32 15l-4.700 1.300L26 21l-1.300-4.700L20 15l4.700-1.300z','M19 6q1.500 11.500 13 13-11.500 1.500-13 13-1.500-11.500-13-13 11.500-1.500 13-13z'].map(d=>`<svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18"/><path fill-rule="evenodd" d="${d}"/></svg>`);
 function pregunta(foco){ver('quiz');document.body.style.cssText='';const q=Q[S.i],r=S.r[S.i];
  $('prog').innerHTML=Q.map((_,i)=>`<i class="${S.r[i]!=null?'ya':''}${i==S.i?' va':''}"><svg viewBox="0 0 16 44" aria-hidden="true"><path class="cera" d="M3 ${20+i*5%9}q5-3 10 0V44H3Z"/><g transform="translate(0 ${i*5%9})"><g class="luz"><circle cx="8" cy="10" r="14" fill="url(#ghalo)"/><g class="lum" style="${fase(1.3,i)}"><path d="M8 0Q14 11 8 18Q2 11 8 0Z" fill="url(#gflama)"/></g></g></g></svg></i>`).join('');$('prog').setAttribute('aria-label',`Pregunta ${S.i+1} de ${Q.length}`);
  $('preg').textContent=t(q.q);
- const giro=S.i%4;$('res').innerHTML=[0,1,2,3].map(j=>(j*3+giro)%4).map(j=>`<button type="button" data-j="${j}" aria-pressed="${r===j}">${esc(t(q.d[j][0]))}</button>`).join('');
+ const giro=S.i%4;$('res').innerHTML=[0,1,2,3].map(j=>(j*3+giro)%4).map((j,k)=>`<button type="button" data-j="${j}" aria-pressed="${r===j}" style="--n:${k}">${SELLO[k]}<span>${esc(t(q.d[j][0]))}</span></button>`).join('');
+ $('res').classList.remove('entra');if(foco){void $('res').offsetWidth;$('res').classList.add('entra')}
  dice();$('sig').textContent=S.i==Q.length-1?'Escuchar al Plato':'Siguiente';
  if(foco){$('preg').focus({preventScroll:true});scrollTo(0,0)}}
 function dice(){const q=Q[S.i],r=S.r[S.i],hay=r!=null;$('dice').innerHTML=hay||S.i==0?`<p>${esc(hay?t(q.d[r][1]):saludo())}</p>`:'';$('sig').disabled=!hay;
@@ -523,7 +568,7 @@ $('sig').onclick=()=>{if(S.r[S.i]==null)return;if(S.i<Q.length-1){S.i++;pregunta
 function cuenta(r=S.r){const p={G:0,H:0,R:0,S:0},u={G:-1,H:-1,R:-1,S:-1};Q.forEach((q,i)=>{if(!q.k&&r[i]!=null){p[K[r[i]]]++;u[K[r[i]]]=i}});
  const orden=[...K].sort((a,b)=>p[b]-p[a]||u[b]-u[a]);return{p,orden,tot:Q.filter(q=>!q.k).length}}
 function delibera(){ver('duda');scrollTo(0,0);const{p,orden}=cuenta(),[a,b,c,d]=orden;
- $('velas').innerHTML=[...K].map(k=>`<div id="v${k}"><svg viewBox="0 0 80 120" aria-hidden="true"><path class="hu" d="M40 46q-10-12 0-22t0-20" fill="none" stroke="#cfe0df" stroke-width="3" stroke-linecap="round"/><g class="fl"><path d="M40 10Q58 34 40 50Q22 34 40 10Z" fill="${{G:'#ff6a4d',H:'#ffd23e',R:'#6fa0ff',S:'#4fd08c'}[k]}"/><path d="M40 28Q48 40 40 48Q32 40 40 28Z" fill="#fff"/></g><path d="M40 48v8" stroke="#0a2324" stroke-width="3"/><path d="M26 58q14-8 28 0v46H26Z" fill="#f3f8f7"/><path d="M44 54q8 0 10 4v46H44Z" fill="#c3d5d4"/><path d="M26 60q3 18 7 4v-6z" fill="#fff"/><path d="M12 104h56l-8 12H20z" fill="#a9bec5"/></svg><span>${CASAS[k].n}</span></div>`).join('');
+ $('velas').innerHTML=[...K].map(k=>`<div id="v${k}"><svg viewBox="0 0 80 120" aria-hidden="true"><path class="hu" d="M40 46q-10-12 0-22t0-20" fill="none" stroke="#dcd2f5" stroke-width="3" stroke-linecap="round"/><g class="fl"><path d="M40 10Q58 34 40 50Q22 34 40 10Z" fill="${{G:'#ff6a4d',H:'#ffd23e',R:'#6fa0ff',S:'#4fd08c'}[k]}"/><path d="M40 28Q48 40 40 48Q32 40 40 28Z" fill="#fff"/></g><path d="M40 48v8" stroke="#1c1140" stroke-width="3"/><path d="M26 58q14-8 28 0v46H26Z" fill="#fbf6ff"/><path d="M44 54q8 0 10 4v46H44Z" fill="#d8cdea"/><path d="M26 60q3 18 7 4v-6z" fill="#fff"/><path d="M12 104h56l-8 12H20z" fill="#b7a8d8"/></svg><span>${CASAS[k].n}</span></div>`).join('');
  const apaga=k=>$('v'+k).className='no',di=x=>{$('mmm').textContent=x;const q=E.querySelector('.pl');q.className='pl';void q.offsetWidth;q.className='pl habla'},E=$('esc2');E.className='escena';
  E.innerHTML=`<div class="den">${S.p?`<img src="${img(S.p,a)}" alt="">`:retrato({...S,nombre:N()},MOOD[a],a)}</div><img class="hj hi" src="img/puerta-izq.webp" alt=""><img class="hj hd" src="img/puerta-der.webp" alt=""><img class="mar" src="img/puerta-marco.webp" alt="Las puertas del castillo"><img class="pl" src="img/plato.webp" alt="El Plato">`;
  guarda(a);let grito=0;const T=[],P=son?4300:1900,anuncia=()=>{if(!grito++)voz(a)},fin=()=>{T.forEach(clearTimeout);S.fin=1;final(1);if(!grito)calla();anuncia();fiesta(a);FX.magia()};$('salta').onclick=fin;
@@ -538,12 +583,13 @@ const leer=()=>{try{const x=JSON.parse(localStorage.getItem('casas-perrunas')||'
 let manada=leer();
 function guarda(casa){manada=manada.filter(o=>o.nombre.toLowerCase()!=N().toLowerCase());manada.unshift({p:S.p,nombre:N(),casa,ear:S.ear,c:S.c,m:S.m});manada=manada.slice(0,24);try{localStorage.setItem('casas-perrunas',JSON.stringify(manada))}catch{}}
 function ficha(){const{orden}=cuenta(),H=CASAS[orden[0]];return[['Mejor materia',H.v],['Reprueba en',H.r],...Q.map((q,i)=>q.k?[q.k,q.e[S.r[i]]]:0).filter(Boolean),['Se lleva con',H.a],['Notas del Plato',H.l]].map(([a,b])=>[a,t(b)])}
+const DIBUJO={'Mejor materia':'🏆','Reprueba en':'💥','Se lleva con':'🤝','Notas del Plato':'📝','Domicilio nocturno':'🌙','Archienemigo':'⚔️','Su mayor deseo':'🔮','Su poción de amor huele a':'💘','Apodos registrados':'📜','Lo que ve a las tres de la mañana':'👻'};
 function final(foco){const{p,orden,tot}=cuenta(),h=orden[0],H=CASAS[h];ver('fin');
  document.body.style.setProperty('--bg',H.bg);document.body.style.setProperty('--fg',H.fg);document.body.style.colorScheme=h=='H'?'light':'dark';
  $('esc3').innerHTML=S.p?`<img src="${img(S.p,h)}" alt="${esc(N())} con la ropa de ${H.n}">`:retrato({...S,nombre:N()},MOOD[h],h);
  $('quien').textContent=t('N queda en');$('casa').textContent=H.n+'';$('fallo').textContent=dicho(H)+(p[h]==tot?' Fue unánime. El Plato está asustado.':p[h]==p[orden[1]]?` Estuvo a una croqueta de quedar en ${CASAS[orden[1]].n}.`:'');
  $('rep1').innerHTML=repisa(h);$('rep2').innerHTML=repisa(h,3);$('chispas').innerHTML=chispas(h);
- $('exp').innerHTML=ficha().map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
+ $('exp').innerHTML=ficha().map(([a,b])=>`<div><i aria-hidden="true">${DIBUJO[a]||'✨'}</i><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
  $('barras').innerHTML=orden.map(k=>`<div><span>${CASAS[k].n}</span><b style="width:${p[k]/tot*100}%"></b><span>${Math.round(p[k]/tot*100)}%</span></div>`).join('');
  $('cajaM').hidden=manada.length<2;$('manada').innerHTML=manada.map(o=>`<div>${PERROS[o.p]?`<img src="${img(o.p,o.casa)}" alt="">`:retrato(o,MOOD[o.casa],o.casa,CASAS[o.casa].bg)}<strong>${esc(o.nombre)}</strong><br>${CASAS[o.casa].n}</div>`).join('');
  if(foco){scrollTo(0,0);$('casa').focus({preventScroll:true})}}
@@ -585,6 +631,33 @@ let pica=0;
 function reclama(E,k,x){const g=E.querySelector('.globo'),p=E.querySelector('.plato');if(!g)return;g.textContent='';void g.offsetWidth;g.textContent=x;p.innerHTML=plato('habla');FX.croquetas();if(k)voz(k);else{turno++;calla();FX.grr()}
  clearTimeout(E.reloj);E.reloj=setTimeout(()=>{g.textContent='';p.innerHTML=plato('')},3600)}
 for(const i of['esc0','esc1'])$(i).addEventListener('click',e=>{if(e.target.closest('.toca'))reclama($(i),...PICA[pica++%PICA.length])});
+// ---------- cielo ----------
+function pintaCielo(){let o='';const az=i=>{const v=Math.sin(i*127.1+7)*43758.5453;return v-Math.floor(v)};
+ for(let i=0;i<64;i++){const z=1+az(i)*2.6;o+=`<i class="est" style="left:${(az(i+99)*100).toFixed(1)}%;top:${(az(i+200)*68).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;animation-delay:-${(az(i+300)*3.6).toFixed(2)}s"></i>`}
+ o+='<div class="luna"></div>';
+ const torre=(x,w,h,pico,c)=>`<path fill="${c}" d="M${x-w/2} 420V${420-h}H${x+w/2}V420ZM${x-w/2-7} ${420-h+2}L${x} ${420-h-pico}L${x+w/2+7} ${420-h+2}ZM${x-1} ${420-h-pico-20}h2v24h-2zM${x} ${420-h-pico-20}l17 6-17 6z"/>`;
+ const ven=(x,y,i)=>`<path class="ven" style="animation-delay:-${(i*1.3%5).toFixed(1)}s" d="M${x-4} ${y+15}V${y+4}Q${x} ${y-4} ${x+4} ${y+4}V${y+15}Z"/>`;
+ const T=[[430,46,150,70],[505,60,215,92],[590,38,170,62],[668,74,275,110],[760,44,205,74],[842,62,240,96],[925,40,160,60],[1010,54,190,84],[1085,38,120,54]];
+ let c='<path fill="#5d3a92" d="M0 420V330Q140 262 300 318T620 300T980 306T1260 290T1500 322V420Z"/>';
+ c+=T.map(([x,w,h,p])=>torre(x,w,h,p,'#2a1a63')).join('')+'<path fill="#2a1a63" d="M400 420V318h14v-12h14v12h18v-12h14v12h24v-34h130v-20h16v12h16v-12h16v12h16v-12h130v40h22v-12h14v12h20v-12h14v12h26v-12h14v12h24v12h40v-12h14v12h34v90z"/>';
+ c+=T.flatMap(([x,w,h],i)=>[ven(x,420-h+20,i),h>180?ven(x-9,420-h+58,i+3)+ven(x+9,420-h+58,i+5):'']).join('')+[560,620,700,735,800,890,960].map((x,i)=>ven(x,352-(i%3)*12,i+2)).join('');
+ c+='<path fill="#170e3e" d="M0 420V372Q180 330 390 366T800 372T1180 360T1500 374V420Z"/>';
+ o+=`<svg class="castillo" viewBox="0 0 1500 420">${c}</svg>`;
+ // glicinas: racimos de pétalos que se adelgazan hacia la punta
+ const PET=['#8f6be0','#a583ee','#bfa0f7','#d7bffb','#7a55cc'],chico=innerWidth<680;
+ const racimo=(x,l,k,lado)=>{let g='';for(let i=0;i<l/3.4;i++){const y=8+i*3.4,a=(1-i/(l/3.4))*15+3;for(let m=0;m<2;m++){const q=az(k*77+i*3+m);g+=`<ellipse cx="${(22+(az(k*31+i*5+m*9)-.5)*2*a).toFixed(1)}" cy="${y.toFixed(1)}" rx="${(3+q*2.6).toFixed(1)}" ry="${(2.4+q*1.8).toFixed(1)}" fill="${PET[(q*50|0)%5]}"/>`}}
+  return`<svg class="gli" style="${lado}:${x}px;animation-delay:-${(k*1.7%7).toFixed(1)}s" width="44" height="${l+14}" viewBox="0 0 44 ${l+14}">${g}</svg>`};
+ const L=chico?[[-16,92],[10,58],[36,34]]:[[-10,210],[18,262],[48,176],[78,128],[108,86],[138,52]];
+ L.forEach(([x,l],i)=>{o+=racimo(x,l,i+1,'left')+racimo(x,l*(.82+.3*az(i+5)),i+11,'right')});
+ $('cielo').innerHTML=o}
+pintaCielo();let angosto=innerWidth<680;addEventListener('resize',()=>{if(angosto!=(angosto=innerWidth<680))pintaCielo()});
+function fugaz(n=1){if(quieto.matches||document.hidden)return;for(let i=0;i<n;i++)setTimeout(()=>{const f=document.createElement('i');f.className='fugaz';f.style.left=Math.random()*55+'%';f.style.top=Math.random()*38+'%';$('cielo').append(f);f.onanimationend=()=>f.remove()},i*160)}
+setInterval(()=>{if($('cielo').className!='casa')fugaz()},9000);
+// estela de varita con el mouse; con el dedo, destello al tocar
+let rastro=0;addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.timeStamp-rastro<38)return;rastro=e.timeStamp;destello(e.clientX,e.clientY,1,26,.42)},{passive:true});
+addEventListener('pointerdown',e=>destello(e.clientX,e.clientY,e.target.closest?.('button,a')?16:7,150),{passive:true});
+// picarle a la luna suelta una lluvia de estrellas
+addEventListener('click',e=>{if($('cielo').className=='casa'||e.target.closest?.('button,a,input,label,svg,dialog'))return;const l=document.querySelector('#cielo .luna').getBoundingClientRect(),x=l.left+l.width/2,y=l.top+l.height/2;if(Math.hypot(e.clientX-x,e.clientY-y)<l.width/2){fugaz(9);destello(x,y,40,260,.8);FX.magia()}});
 document.addEventListener('click',e=>{const c=e.target.closest?.('.velero svg,.lados svg,.fv'),v=c&&(c.matches('.fv')?c:c.querySelector('.fv'));if(!v||v.matches('.off'))return;
  v.classList.add('off');FX.sopla();setTimeout(()=>{if(v.isConnected){v.classList.remove('off');if(v.getClientRects().length)FX.prende()}},4500);
  if(v.closest('.velero')&&!$('velero').querySelector('.fv:not(.off)'))setTimeout(()=>reclama($('esc0'),'luz','¿Quién apagó la luz?'),500)});
