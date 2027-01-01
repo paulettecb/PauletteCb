@@ -320,7 +320,7 @@ const CASAS={
 G:{n:'Gryffindor',bg:'#a92a1c',fg:'#fff',f:'Primero ladra, luego averigua. N entró corriendo a esta casa y tiró una silla.',fg2:'Primero suelta el zarpazo, luego averigua. N entró corriendo a esta casa y tiró una silla.',v:'Vuelo, desde el respaldo del sillón',r:'Pociones. Se tomó la tarea',a:'Hufflepuff, que le cuida la espalda',l:'Se le olvidó por qué estaba enojad{o|a}'},
 H:{n:'Hufflepuff',bg:'#f3c52c',fg:'#241c02',f:'Ama a todo el mundo, incluido el veterinario. N saludó al Plato de beso.',v:'Herbología. Ya regó todas las macetas',r:'Defensa Contra las Artes Oscuras. Las quiso abrazar',a:'Quien sea. Literalmente quien sea',l:'Se quedó dormid{o|a} a media ceremonia'},
 R:{n:'Ravenclaw',bg:'#1f4aa3',fg:'#fff',f:'Entiende todo. Obedece lo que le parece razonable. N ya sabe cómo se abre esta página.',v:'Encantamientos. Abre el refri sin varita',r:'Adivinación. Ya sabía que iba a reprobar',a:'Slytherin, aunque jamás lo va a admitir',l:'Pidió ver las respuestas del test'},
-S:{n:'Slytherin',bg:'#2f2a4a',fg:'#fff',f:'Te hizo creer que no había cenado. N ya cenó dos veces y viene por la tercera.',v:'Transformaciones. Se convierte en víctima',r:'Historia de la Magia. Contó otra versión',a:'Ravenclaw, porque alguien tiene que abrir la puerta',l:'Le vendió al Plato su propia croqueta'}};
+S:{n:'Slytherin',bg:'#14603f',fg:'#fff',f:'Te hizo creer que no había cenado. N ya cenó dos veces y viene por la tercera.',v:'Transformaciones. Se convierte en víctima',r:'Historia de la Magia. Contó otra versión',a:'Ravenclaw, porque alguien tiene que abrir la puerta',l:'Le vendió al Plato su propia croqueta'}};
 // d: respuestas que sí cuentan [G,H,R,S]. k: relleno que llena el expediente.
 // Banco de preguntas. fija:1 sale siempre; las demás que deciden casa se sortean. La primera abre y la última cierra.
 const BANCO=[
@@ -408,7 +408,7 @@ for(const b of document.querySelectorAll('.son'))b.onclick=()=>{son=!son;try{loc
 pintaSon();
 
 // ---------- chispitas ----------
-const CHISPITAS={G:['#ffd76a','#fff','#ff9a3c','#ffb3cc'],H:['#fff','#7a4a00','#ff8a1f','#fffbe0'],R:['#fff','#e8b27a','#9cc4ff','#ffe7a8'],S:['#cfd6ff','#fff','#dfe9ec','#ffe58a']};
+const CHISPITAS={G:['#ffd76a','#fff','#ff9a3c','#ffb3cc'],H:['#fff','#7a4a00','#ff8a1f','#fffbe0'],R:['#fff','#e8b27a','#9cc4ff','#ffe7a8'],S:['#a6ffce','#fff','#dfe9ec','#ffe58a']};
 const quieto=matchMedia('(prefers-reduced-motion:reduce)');let chis=[],corre=0;
 function lanza(h,x,y,n,ang,abre,fuerza){for(let i=0;i<n;i++){const a=ang+(Math.random()-.5)*abre,v=fuerza*(.25+Math.random()*.75);chis.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:3+Math.random()*9,g:Math.random()*6,vida:1.4+Math.random()*1.8,t:0,c:CHISPITAS[h][i%4]})}}
 function fiesta(h,donde){if(quieto.matches)return;const W=innerWidth,H=innerHeight,f=Math.min(W,900)*.95;
@@ -500,11 +500,11 @@ R:['<rect x="-26" y="-12" width="52" height="12" rx="2" fill="#e06a4e"/><rect x=
 S:['<path d="M-13-54H13Q14-30 3-27V-8H12V0H-12V-8H-3V-27Q-14-30-13-54Z" fill="#e7c25a"/><path d="M4-54H13Q14-30 3-27V-8H12V0H3Q6-30 4-54Z" fill="#b98c2c"/><path d="M-11-48H11Q10-40 0-40T-11-48Z" fill="#7a1f33"/>',
  '<path d="M-6-58H6V-42Q21-34 19-16Q17 0 0 0T-19-16Q-21-34-6-42Z" fill="#dff5ea" opacity=".85"/><path d="M-18-22H18Q18 0 0 0T-18-22Z" fill="#58e39a"/><circle cx="-6" cy="-12" r="3" fill="#dfffee"/><circle cx="6" cy="-16" r="2" fill="#dfffee"/><rect x="-8" y="-66" width="16" height="10" rx="3" fill="#a5623a"/>',
  '<ellipse cy="-3" rx="32" ry="4" fill="#cfd8d6"/><path d="M-24-6Q-26-34 0-34Q24-34 25-6Z" fill="#c9793f"/><ellipse cx="4" cy="-18" rx="17" ry="13" fill="#f7a6b2"/><circle cx="4" cy="-18" r="4" fill="#fff"/>']};
-const MADERA={G:['#6b1a11','#8a2a1c'],H:['#8a5a14','#ad7620'],R:['#142f6b','#2a55a8'],S:['#1d1932','#5d5683']};
+const MADERA={G:['#6b1a11','#8a2a1c'],H:['#8a5a14','#ad7620'],R:['#142f6b','#2a55a8'],S:['#0b3d28','#1d7a53']};
 // sal cambia el acomodo para que las dos repisas no sean iguales
 function repisa(h,sal=0,extra=''){let o='';for(let i=0;i<26;i++){const x=800+(i-13)*62+31;o+=(i+sal)%2?cosa(x,COSAS[h][((i+sal)>>1)%3]):vela(x,[34,52,26,44,60][(i*2+sal)%5],i+sal)}
  return `<svg xmlns="http://www.w3.org/2000/svg" ${extra||'viewBox="0 0 1600 112"'}>${o}<rect y="96" width="1600" height="16" fill="${MADERA[h][0]}"/><rect y="96" width="1600" height="5" fill="${MADERA[h][1]}"/></svg>`}
-const CHISPA={G:'#ffc14d',H:'#fff',R:'#fff',S:'#d5dcff'};
+const CHISPA={G:'#ffc14d',H:'#fff',R:'#fff',S:'#a6ffce'};
 const chispas=h=>Array.from({length:34},(_,i)=>{const z=3+i*7%5;return `<i style="left:${(i*61.8)%100}%;top:${(i*37+9)%98}%;width:${z}px;height:${z}px;background:${CHISPA[h]};animation-delay:-${(i*.83%3.4).toFixed(2)}s"></i>`}).join('');
 // Texto para el retrato con IA: solo viaja la parte de la casa que le tocó. [apodo, pose, ropa y lugar]
 const LUGAR={

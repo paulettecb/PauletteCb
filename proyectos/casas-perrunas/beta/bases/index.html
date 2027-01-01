@@ -1,13 +1,13 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Mi manada · KYN</title><style>
 *{box-sizing:border-box}body{margin:0;background:#171b37;color:#fff;font:16px system-ui}main{margin:auto;max-width:860px;padding:18px}header,nav{display:flex;justify-content:space-between;align-items:center;gap:6px}a{color:#fbbcd9}small{letter-spacing:2px;font-weight:bold}h1{font-size:28px;margin:20px 0 8px;letter-spacing:-1px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:18px 0}canvas{border-radius:24px;background:#f2e8ff;width:100%;height:clamp(260px,43svh,460px);object-fit:contain}button{border:1px solid #8185a4;border-radius:15px;min-height:44px;padding:8px 12px;font:inherit;color:inherit;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#ffbada;color:#171b37;font-weight:700}div{display:flex;flex-wrap:wrap;gap:6px}h3{margin:10px 0;font-size:16px}p{color:#d6dafa;line-height:1.4;font-size:14px}img{width:100%;border-radius:16px}#next{margin-top:18px;background:#aeb9ff;color:#171b37;width:100%}@media(max-width:650px){section{display:block;margin:10px 0}button{font-size:14px;padding:7px 9px}h1{font-size:23px;margin-top:12px}canvas{height:34svh}#next{margin-top:12px}}
-:is(#colors,#spots,#thirds){gap:5px}:is(#colors,#spots,#thirds) button{border-radius:50%;width:36px;min-height:36px;padding:0;border:2px solid #ffffff55}:is(#colors,#spots,#thirds) button[aria-pressed=true]{outline:2px solid #ffbada;outline-offset:1px}:is(#colors,#spots,#thirds) button:focus-visible{outline:3px solid white}#personal{align-items:center;margin-top:9px}#custom{width:44px;height:40px;background:none;border:0;padding:1px;cursor:pointer}#tone{color:#ffbfdf}#pal{margin-top:16px}#pal[hidden]{display:none}@media(max-width:650px){:is(#colors,#spots,#thirds){display:grid;grid-template-columns:repeat(6,1fr)}:is(#colors,#spots,#thirds) button{width:40px;min-height:40px}}#accentBox{align-items:center;gap:9px;margin-top:8px}#accent,#third{width:44px;height:40px;padding:1px;background:none;border:0}#patterns button:disabled{opacity:.55;cursor:default}@media(min-width:651px){#view{position:sticky;top:20px;align-self:start}}@media(max-width:650px){#view{position:sticky;top:0;z-index:2;height:30svh}}@media(max-height:460px){#view{position:static}}#shuffle{width:100%;margin-top:12px;background:#aeb9ff;color:#171b37;font-weight:700}</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><section id="variants" style="display:block;margin:0"><h3>3. Elige las orejas</h3><div id="ears"></div></section><article id="pal"><h3>4. Color base · <span id="tone"></span></h3><div id="colors"></div><div id="personal"><input id="custom" type="color" value="#8877cc" aria-label="Elige otro color"><button id="useCustom">Personalizado</button></div><h3>5. Patrón</h3><div id="patterns"></div><article id="complejo" hidden><h3>Ideas rápidas</h3><div id="quick"></div><button id="shuffle">🎲 Redistribuir manchas</button><h3>Cantidad</h3><div id="cant"></div><h3>Tamaño</h3><div id="tam"></div><h3>Combínalo con</h3><div id="extra"></div></article><article id="accentBox"><h3>6. Color de las manchas · <span id="spotName" style="color:#ffbfdf"></span></h3><div id="spots"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="accent">Personalizar manchas</label></article><article id="thirdBox"><h3>7. Cejas, mejillas y patas · <span id="thirdName" style="color:#ffbfdf"></span></h3><div id="thirds"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="third">Personalizar tercer color</label></article></article><button id="next">Comparar con el cuerpo base</button></aside></section><h3 id="all"></h3><canvas id="row" width="1800" height="600" style="height:auto" aria-label="Comparación de los cinco tamaños"></canvas></main>
+:is(#colors,#spots,#thirds,#pinceles){gap:5px}:is(#colors,#spots,#thirds,#pinceles) button{border-radius:50%;width:36px;min-height:36px;padding:0;border:2px solid #ffffff55}:is(#colors,#spots,#thirds,#pinceles) button[aria-pressed=true]{outline:2px solid #ffbada;outline-offset:1px}:is(#colors,#spots,#thirds,#pinceles) button:focus-visible{outline:3px solid white}#personal{align-items:center;margin-top:9px}#custom{width:44px;height:40px;background:none;border:0;padding:1px;cursor:pointer}#tone{color:#ffbfdf}#pal{margin-top:16px}#pal[hidden]{display:none}@media(max-width:650px){:is(#colors,#spots,#thirds,#pinceles){display:grid;grid-template-columns:repeat(6,1fr)}:is(#colors,#spots,#thirds,#pinceles) button{width:40px;min-height:40px}}#accentBox{align-items:center;gap:9px;margin-top:8px}#accent,#third{width:44px;height:40px;padding:1px;background:none;border:0}#patterns button:disabled{opacity:.55;cursor:default}@media(min-width:651px){#view{position:sticky;top:20px;align-self:start}}@media(max-width:650px){#view{position:sticky;top:0;z-index:2;height:30svh}}@media(max-height:460px){#view{position:static}}#mirada{margin-top:22px;border-top:1px solid #8185a455;padding-top:6px}:is(#iris,#iris2,#nariz) button{display:flex;align-items:center;gap:7px}:is(#iris,#iris2,#nariz) i{width:18px;height:18px;border-radius:50%;border:1px solid #ffffff88}#unoauno{margin-top:22px;border-top:1px solid #8185a455;padding-top:6px}#pincel{width:44px;height:40px;padding:1px;background:none;border:0}#poner{width:100%;margin-top:12px;font-weight:700}#view.poner{cursor:crosshair;outline:3px dashed #ffbada;outline-offset:-3px}button:disabled{opacity:.5;cursor:default}#shuffle{width:100%;margin-top:12px;background:#aeb9ff;color:#171b37;font-weight:700}</style><main><header><small>KYN · BETA 02</small><a href="../">Volver al test</a></header><h1 id="name"></h1><section><canvas width="510" height="630" id="view"></canvas><aside><h3>1. Elige el cuerpo</h3><div id="size"></div><h3>2. Prueba el pelaje</h3><div id="coat"></div><section id="variants" style="display:block;margin:0"><h3>3. Elige las orejas</h3><div id="ears"></div></section><article id="pal"><h3>4. Color base · <span id="tone"></span></h3><div id="colors"></div><div id="personal"><input id="custom" type="color" value="#8877cc" aria-label="Elige otro color"><button id="useCustom">Personalizado</button></div><h3>5. Patrón</h3><div id="patterns"></div><article id="complejo" hidden><h3>Ideas rápidas</h3><div id="quick"></div><button id="shuffle">🎲 Redistribuir manchas</button><h3>Cantidad</h3><div id="cant"></div><h3>Tamaño</h3><div id="tam"></div><h3>Combínalo con</h3><div id="extra"></div></article><article id="accentBox"><h3>6. Color de las manchas · <span id="spotName" style="color:#ffbfdf"></span></h3><div id="spots"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="accent">Personalizar manchas</label></article><article id="thirdBox"><h3>7. Cejas, mejillas y patas · <span id="thirdName" style="color:#ffbfdf"></span></h3><div id="thirds"></div><label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="color" id="third">Personalizar tercer color</label></article><article id="mirada"><h3>👀 Ojos</h3><div id="cual"></div><h3 id="irisT">Color</h3><div id="iris"></div><h3>Pedacito de otro color</h3><div id="pedazo"></div><div id="iris2" style="margin-top:8px"></div><h3>Ideas rápidas</h3><div id="miradas"></div><h3>Nariz</h3><div id="nariz"></div></article><article id="unoauno"><h3>✨ Manchas una por una · <span id="pincelName" style="color:#ffbfdf"></span></h3><p style="margin:0 0 8px">Elige un color y luego la zona. Izquierda y derecha son como tú lo ves.</p><div id="pinceles"></div><label style="display:flex;align-items:center;gap:8px;margin:8px 0 12px"><input type="color" id="pincel">Otro color</label><div id="zonas"></div><button id="poner" aria-pressed="false">👆 Poner manchas picándole al perrito</button><article id="dedo" hidden><h3>Forma</h3><div id="figura"></div><h3>Tamaño de la mancha</h3><div id="grueso"></div></article><div style="margin-top:10px"><button id="sorpresa">🎲 Sorpréndeme</button><button id="deshacer">↩️ Quitar la última</button><button id="limpia">🧹 Borrar todas</button></div></article></article><button id="next">Comparar con el cuerpo base</button></aside></section><h3 id="all"></h3><canvas id="row" width="1800" height="600" style="height:auto" aria-label="Comparación de los cinco tamaños"></canvas></main>
 <script>
 const $=k=>document.getElementById(k),sizes=['Mini','Pequeño','Mediano','Grande','Gigante'],coats=["Pelón","Corto liso","Duro","Medio lacio","Medio chino","Largo lacio","Largo ondulado","Largo chino","Esponjado"],ears=['Erguidas en punta','Punta doblada','Caídas cortas','Caídas largas','Hacia atrás (en rosa)','Erguidas redondeadas']
 const names=["","corto","duro","medio","chino","largo","ondas","rizos","nube"],bounds={"corto":[[[175,169],[472,222],[799,225],[1162,270],[1553,354]],[[175,179],[466,231],[793,237],[1163,274],[1554,355]],[[173,175],[471,228],[794,244],[1160,281],[1551,360]],[[173,177],[470,225],[794,245],[1162,275],[1556,361]],[[174,171],[473,220],[800,232],[1165,274],[1558,358]],[[172,175],[470,220],[794,232],[1160,272],[1552,356]]],"duro":[[[179,196],[481,249],[808,254],[1175,303],[1564,394]],[[175,205],[477,254],[801,265],[1175,301],[1564,391]],[[176,201],[473,260],[805,257],[1175,301],[1564,393]],[[173,208],[474,261],[800,270],[1170,310],[1564,393]],[[182,194],[481,249],[809,252],[1174,301],[1564,393]],[[181,192],[480,248],[808,252],[1174,302],[1564,393]]],"medio":[[[179,188],[481,241],[807,248],[1173,298],[1563,385]],[[177,193],[481,242],[803,257],[1173,298],[1562,384]],[[177,194],[479,244],[805,252],[1175,297],[1565,385]],[[174,198],[473,252],[797,266],[1171,297],[1563,386]],[[180,187],[480,240],[809,245],[1173,296],[1563,386]],[[179,188],[481,241],[809,245],[1173,297],[1563,385]]],"chino":[[[178,193],[479,246],[806,252],[1172,304],[1560,392]],[[174,200],[478,247],[800,265],[1172,302],[1560,393]],[[175,197],[473,255],[800,264],[1173,301],[1562,393]],[[170,206],[472,260],[795,274],[1173,303],[1562,395]],[[181,185],[479,245],[807,251],[1172,303],[1560,392]],[[175,197],[479,244],[805,253],[1171,301],[1560,393]]],"largo":[[[180,198],[474,267],[802,286],[1162,335],[1555,419]],[[178,204],[471,266],[802,286],[1165,334],[1557,421]],[[177,192],[474,262],[799,278],[1165,327],[1558,411]],[[174,207],[475,266],[799,284],[1167,328],[1559,412]],[[182,193],[474,263],[803,280],[1164,327],[1556,411]],[[180,194],[472,260],[804,282],[1166,333],[1558,417]]],"ondas":[[[177,199],[476,249],[809,265],[1170,313],[1562,407]],[[174,202],[472,254],[802,276],[1169,314],[1562,407]],[[174,202],[473,255],[800,283],[1169,317],[1562,406]],[[172,207],[470,259],[801,277],[1172,321],[1564,405]],[[181,188],[476,249],[809,262],[1193,320],[1588,407]],[[181,188],[476,249],[808,264],[1170,314],[1561,406]]],"rizos":[[[176,186],[463,249],[793,268],[1156,309],[1548,398]],[[180,187],[472,252],[798,262],[1165,309],[1555,395]],[[173,189],[466,243],[793,267],[1160,304],[1551,392]],[[172,190],[468,246],[795,262],[1166,300],[1568,383]],[[177,177],[467,245],[798,257],[1164,301],[1557,384]],[[178,183],[469,247],[797,259],[1160,301],[1551,386]]],"nube":[[[183,210],[478,268],[804,302],[1167,350],[1563,424]],[[188,212],[479,274],[813,312],[1170,346],[1569,430]],[[186,215],[480,274],[815,306],[1181,351],[1570,427]],[[182,233],[476,289],[805,325],[1176,349],[1560,415]],[[188,208],[482,272],[816,297],[1184,352],[1577,429]],[[188,211],[481,269],[808,301],[1168,348],[1559,415]]]}
 let s=2,t=1,e=0,last=1
 const imgs={}
 const tones=[['Miel','#efbb79'],['Blanco','#f4f3f1'],['Crema','#f0d9b1'],['Arena','#cca578'],['Canela','#b86833'],['Cobrizo','#994627'],['Café chocolate','#633b2b'],['Café oscuro','#39241e'],['Gris plata','#acaeb4'],['Azul grisáceo','#606978'],['Carbón','#404044'],['Negro','#201f24']]
-let job=0,only=-1,color=0,custom='#8877cc',cache={},lastDraw=''
+let ojos=[{c:'',p:0,d:'#a9dcff'},{c:'',p:0,d:'#a9dcff'}],cual=2,nariz='',propias=[],pincel='#201f24',figura=0,grueso=1,poner=false,job=0,only=-1,color=0,custom='#8877cc',cache={},lastDraw=''
 function pick(j){color=j;paint()}
 tones.forEach(([name,hex],j)=>{
  const b=document.createElement('button')
@@ -110,7 +110,7 @@ for(const [k,v,set] of [['cant',['Poquitas','Normal','Muchas'],j=>cant=j],['tam'
 })
 $('shuffle').onclick=()=>{seed=1+Math.floor(Math.random()*999999);paint()}
 // El perrito se guarda en este dispositivo para que siempre sea el mismo
-const save=()=>{try{localStorage.setItem('kyn-beta02',JSON.stringify({s,t,e,last,color,custom,pattern,accent,third,seed,tam,cant,extra}))}catch{}}
+const save=()=>{try{localStorage.setItem('kyn-beta02',JSON.stringify({s,t,e,last,color,custom,pattern,accent,third,seed,tam,cant,extra,propias,pincel,ojos,nariz}))}catch{}}
 function restore(){
  let g;try{g=JSON.parse(localStorage.getItem('kyn-beta02'))}catch{}
  if(!g)return
@@ -119,6 +119,12 @@ function restore(){
  if(ok(g.color,-1,11))color=g.color;if(hex(g.custom))custom=g.custom;if(ok(g.pattern,0,9))pattern=g.pattern
  if(Array.isArray(g.accent))accent=accent.map((v,j)=>hex(g.accent[j])?g.accent[j]:v);if(hex(g.third))third=g.third
  if(ok(g.seed,1,999999))seed=g.seed;if(ok(g.tam,0,2))tam=g.tam;if(ok(g.cant,0,2))cant=g.cant;if(ok(g.extra,0,2))extra=g.extra
+ if(hex(g.pincel))pincel=g.pincel
+ const iri=v=>IRIS.some(z=>z[1]===v)
+ if(Array.isArray(g.ojos)&&g.ojos.length===2&&g.ojos.every(o=>o&&iri(o.c)&&ok(o.p,0,2)&&o.d&&iri(o.d)))ojos=g.ojos
+ if(NARIZ.some(z=>z[1]===g.nariz))nariz=g.nariz
+ const num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b
+ if(Array.isArray(g.propias))propias=g.propias.filter(o=>o&&hex(o.c)&&(o.z?ZONAS.some(z=>z[0]===o.z):ok(o.f,0,2)&&ok(o.r,0,2)&&num(o.k,0,7)&&num(o.x,-9,9)&&num(o.y,-9,9))).slice(0,40)
  $('custom').value=custom
 }
 $('accent').oninput=()=>{accent[pattern]=$('accent').value;paint()}
@@ -128,6 +134,45 @@ tones.forEach(([name,hex])=>{
  b.onclick=()=>{third=hex;paint()};$('thirds').append(b)
 })
 $('third').oninput=()=>{third=$('third').value;paint()}
+tones.forEach(([name,hex])=>{
+ const b=document.createElement('button')
+ b.title=name;b.setAttribute('aria-label','Mancha · '+name);b.style.backgroundColor=hex
+ b.onclick=()=>{pincel=hex;paint()};$('pinceles').append(b)
+})
+$('pincel').oninput=()=>{pincel=$('pincel').value;paint()}
+// misma zona y mismo color: se quita. Otro color: se repinta
+function zona(z){const o=propias.find(o=>o.z===z);if(!o)propias.push({z,c:pincel});else if(o.c!==pincel)o.c=pincel;else propias=propias.filter(v=>v!==o);paint()}
+queueMicrotask(()=>ZONAS.forEach(([z,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.z=z;b.onclick=()=>zona(z);$('zonas').append(b)}))
+const unos=()=>cual===2?[0,1]:[cual]
+const boton=(k,n,f,c)=>{const b=document.createElement('button');if(c){const i=document.createElement('i');i.style.background=c;b.append(i)}b.append(n);b.onclick=()=>{f();paint()};$(k).append(b);return b}
+queueMicrotask(()=>{
+ ;['Izquierdo','Derecho','Los dos'].forEach((n,j)=>boton('cual',n,()=>cual=j))
+ IRIS.forEach(([n,c])=>boton('iris',n,()=>unos().forEach(e=>ojos[e].c=c),c||'#8a4a1c'))
+ ;['Sin pedacito','Un cuarto','La mitad'].forEach((n,j)=>boton('pedazo',n,()=>unos().forEach(e=>ojos[e].p=j)))
+ IRIS.slice(1).forEach(([n,c])=>{boton('iris2',n,()=>unos().forEach(e=>{ojos[e].d=c;ojos[e].p=ojos[e].p||1}),c)})
+ const H='#a9dcff',A='#e39a1f',par=(a,b)=>()=>{ojos=[a,b].map(([c,p=0,d=H])=>({c,p,d}))}
+ boton('miradas','Azul y cuartito',par([H],[A,1]));boton('miradas','Cuartito y azul',par([A,1],[H]));boton('miradas','Uno y uno',par([H],['']));boton('miradas','Los dos azules',par([H],[H]));boton('miradas','⇄ Cambiar de lado',()=>ojos.reverse());boton('miradas','Originales',par([''],['']))
+ NARIZ.forEach(([n,c])=>boton('nariz',n,()=>nariz=c,c==='m'?'linear-gradient(120deg,#e79a9a 50%,#26262b 50%)':c||'#26262b'))
+})
+for(const [k,v,set] of [['figura',['Irregular','Redonda','Corazón'],j=>figura=j],['grueso',['Chica','Mediana','Grande'],j=>grueso=j]])v.forEach((n,j)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{set(j);paint()};$(k).append(b)})
+$('poner').onclick=()=>{poner=!poner;paint()}
+$('deshacer').onclick=()=>{propias.pop();paint()}
+$('limpia').onclick=()=>{propias=[];paint()}
+$('sorpresa').onclick=()=>{ // de dos a cuatro zonas, nunca las dos del mismo par
+ const pares=[['orejaI','orejaD'],['ojoI','ojoD','caraI','caraD'],['hombroI','hombroD'],['caderaI','caderaD'],['pataI','pataD'],['cola'],['corazon']].sort(()=>Math.random()-.5).slice(0,2+Math.floor(Math.random()*3))
+ propias=pares.map(v=>({z:v[Math.floor(Math.random()*v.length)],c:pincel}));paint()}
+$('view').onclick=ev=>{
+ const key=names[t];if(!poner||!anchors[key]||cache.id===undefined&&!imgs[key+'-integrado.webp'])return
+ const b=$('view').getBoundingClientRect(),z=Math.min(b.width/510,b.height/630),[x0]=bounds[key][e][s]
+ const x=(ev.clientX-b.left-(b.width-510*z)/2)/z-255+x0,y=(ev.clientY-b.top-(b.height-630*z)/2)/z-15
+ const [lx,ly,nx,ny,rx,ry]=anchors[key][e][s],[cx,w]=bounds[key][e][s],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,tilt=(ly-ry)/D
+ if(Math.abs(x-cx)>w/2||y<0||y>590)return
+ const px=$('row').getContext('2d').getImageData(Math.round(x),Math.round(y),1,1).data
+ if(px[2]-px[0]>4&&px[2]>225)return // le picó al fondo
+ if(propias.length>=40)propias.splice(propias.findIndex(o=>!o.z),1)
+ const h=y<ny+.55*D?1:0,n=v=>Math.round(v*1000)/1000
+ propias.push({f:figura,r:grueso,k:n(Math.random()*6.28),c:pincel,h,x:n(h?(x-mid)/D:(x-cx)/w),y:n(h?(y-eye+(x-mid)*tilt)/D:(y-ny)/(583-ny))});paint()
+}
 const hash=(x,y,k)=>{let h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(k+seed*101,1274126177);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296}
 const noise=(x,y,k)=>{const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,p=u*u*(3-2*u),q=v*v*(3-2*v),l=hash(a,b,k),m=hash(a,b+1,k);const t=l+(hash(a+1,b,k)-l)*p;return t+(m+(hash(a+1,b+1,k)-m)*p-t)*q}
 // Lunares uno por uno, como en los dibujados a mano: óvalos sueltos a lo largo del pelo, unos grandes
@@ -343,9 +388,7 @@ function marks(key,i,mode){
  return map
 }
 
-function tint(row,hex,key,i,mode){
- const {pixels,mask,shade,original,under}=cache,d=pixels.data
- function ramp(hex){const lut=new Uint8ClampedArray(768)
+function ramp(hex){const lut=new Uint8ClampedArray(768)
  for(let j=0;j<3;j++){
   const v=parseInt(hex.slice(1+j*2,3+j*2),16)
   for(let lum=0;lum<256;lum++){
@@ -354,6 +397,145 @@ function tint(row,hex,key,i,mode){
   }
  }
  return lut}
+// ---------- Manchas una por una ----------
+// propias: lista de manchas. De zona {z,c} o puestas con el dedo {f:forma,r:tamaño,k:giro,c,h:1 cabeza|0 cuerpo,x,y}.
+// Se guardan en medidas del perro, no en pixeles: así siguen en su lugar al cambiar de cuerpo o pelaje.
+const ZONAS=[['orejaI','Oreja izquierda'],['orejaD','Oreja derecha'],['ojoI','Ojo izquierdo'],['ojoD','Ojo derecho'],['caraI','Media cara izquierda'],['caraD','Media cara derecha'],['hombroI','Hombro izquierdo'],['hombroD','Hombro derecho'],['caderaI','Cadera izquierda'],['caderaD','Cadera derecha'],['pataI','Patita izquierda'],['pataD','Patita derecha'],['cola','Cola'],['corazon','Corazón 🤍']]
+// dónde termina la cabeza y empieza cada oreja: [altura, distancia al centro], en distancias entre ojos
+const OREJA=[
+ [[[-9,.25],[-1.25,.3],[-.95,.72],[-.6,1.12],[-.42,1.5],[-.3,9]],[[-9,.02],[-1.25,.1],[-1,.5],[-.72,.9],[-.45,1.2],[-.3,9]]],
+ [[[-9,.3],[-1.25,.42],[-1,.78],[-.6,1.08],[.3,1.3],[.5,9]],[[-9,.1],[-1.25,.25],[-1,.55],[-.6,.95],[.3,1.15],[.5,9]]],
+ [[[-9,9],[-1.1,1.0],[-.6,1.12],[.2,1.2],[.7,1.22]],[[-9,9],[-1.1,.8],[-.6,.96],[.2,1.06],[.7,1.1]]],
+ [[[-9,9],[-1.1,.95],[-.6,1.1],[.3,1.15],[1,1.05]],[[-9,9],[-1.1,.85],[-.6,1],[.3,1.1],[1,1.02]]],
+ [[[-9,9],[-1.15,.72],[-.7,.98],[.2,1.12],[.5,1.2],[.6,9]],[[-9,9],[-1.15,.6],[-.7,.85],[.2,1.02],[.5,1.1],[.6,9]]],
+ [[[-9,.25],[-1.25,.3],[-.95,.72],[-.6,1.05],[-.25,1.3],[-.1,9]],[[-9,.02],[-1.25,.1],[-1,.5],[-.72,.85],[-.3,1.15],[-.1,9]]]]
+// qué tan abajo llegan las orejas caídas de cada tamaño
+const LARGO={2:[1.2, 1.2, 1.32, 1.2, 1.26],3:[2.01, 2.32, 2.45, 2.49, 2.54]}
+// patas de adelante: de dónde a dónde va cada una, y cuánto se recorre según pelaje y orejas
+const PATAS=[[[135,169],[171,201]],[[412,459],[470,515]],[[740,783],[792,837]],[[1085,1145],[1153,1212]],[[1446,1530],[1548,1633]]]
+const PASO={"corto":[[[0,0],[0,0],[0,0],[0,0],[0,0]],[[-1,-1],[-2,-3],[-2,-3],[-2,-1],[-2,0]],[[0,0],[-1,0],[-1,-1],[-4,-3],[-4,-4]],[[0,0],[1,0],[1,1],[2,2],[2,2]],[[0,0],[0,0],[1,2],[1,1],[3,4]],[[-2,-2],[-2,-3],[-4,-3],[-4,-4],[-1,-1]]],"duro":[[[0,1],[1,1],[1,1],[0,1],[1,3]],[[0,1],[0,0],[0,1],[0,1],[0,4]],[[0,1],[1,1],[1,1],[0,1],[1,3]],[[1,1],[1,1],[1,2],[1,1],[0,2]],[[0,1],[0,0],[1,1],[0,1],[0,3]],[[0,1],[0,0],[1,1],[0,1],[0,3]]],"medio":[[[1,1],[1,2],[1,1],[0,0],[-2,2]],[[1,0],[1,2],[1,1],[-1,0],[-2,1]],[[1,1],[1,2],[2,2],[2,2],[1,5]],[[2,2],[2,2],[2,1],[0,1],[0,4]],[[1,1],[1,2],[1,1],[0,0],[-2,3]],[[1,1],[1,1],[1,1],[-1,0],[-2,2]]],"chino":[[[0,1],[1,1],[1,1],[-2,-1],[-2,1]],[[1,1],[1,1],[1,1],[-1,-1],[-3,0]],[[0,1],[0,0],[0,1],[-1,0],[0,2]],[[1,1],[1,1],[1,1],[0,1],[0,3]],[[0,1],[0,0],[0,1],[-1,-1],[-2,1]],[[1,1],[0,1],[0,0],[-1,-1],[-2,0]]],"largo":[[[-3,-2],[-2,-1],[-4,-2],[-7,-6],[-7,-3]],[[-2,-1],[-3,-1],[-3,-1],[-3,-1],[-6,0]],[[-1,0],[-1,0],[-2,0],[-2,-1],[-3,2]],[[-1,0],[0,1],[0,2],[-1,1],[-1,4]],[[0,0],[0,1],[-1,0],[-4,-2],[-5,-1]],[[-2,-1],[0,1],[-1,0],[-3,-1],[-3,1]]],"ondas":[[[1,1],[1,0],[2,2],[-1,0],[-1,1]],[[0,0],[0,-1],[0,1],[-2,-1],[0,2]],[[0,1],[1,0],[2,2],[-1,0],[0,2]],[[1,1],[1,0],[2,3],[0,3],[2,3]],[[0,1],[0,0],[3,3],[25,27],[27,29]],[[0,1],[1,0],[1,1],[-1,0],[0,1]]],"rizos":[[[-3,-2],[-9,-6],[-6,-4],[-7,-2],[-6,3]],[[-1,0],[-3,1],[-1,0],[-1,2],[-3,4]],[[-2,-1],[-4,0],[0,1],[0,2],[-3,4]],[[-1,0],[-2,1],[3,4],[12,16],[21,30]],[[-2,-1],[-3,1],[1,3],[0,6],[5,11]],[[0,0],[-3,1],[0,2],[-1,3],[-1,7]]],"nube":[[[-6,-5],[-5,-8],[-10,-6],[-14,-11],[-12,-11]],[[-3,-2],[-4,-5],[-3,-1],[-11,-7],[-3,0]],[[-2,-1],[-3,-1],[-2,0],[-3,-1],[0,2]],[[-3,-2],[-4,-3],[-3,-1],[-5,-1],[-2,-1]],[[-2,-1],[-2,0],[0,1],[0,2],[4,6]],[[-5,-4],[-3,-4],[-8,-6],[-15,-14],[-16,-15]]]}
+function medidas(key,i,j){
+ const [lx,ly,nx,ny,rx,ry]=anchors[key][i][j],[cx,w]=bounds[key][i][j],D=rx-lx,mid=(rx+lx)/2,eye=(ry+ly)/2,body=583-ny
+ const scan=v=>{const o=Math.round(ny+v*body)*1800;let l=Math.round(mid),z=l;while(l>cx-w/2&&cache.mask[o+l]>45)l--;while(z<cx+w/2&&cache.mask[o+z]>45)z++;const a=mid-l;return[a,Math.min(z-mid,a*1.3)]}
+ return{j,lx,ly,nx,ny,rx,ry,cx,w,D,mid,eye,body,tilt:(ly-ry)/D,torso:scan(.3),cadera:scan(.74)}
+}
+// distancia (en D) hacia adentro de la mancha: positiva adentro, negativa afuera
+function forma(o,m,i,key){
+ const {D}=m,e=(x,y,a,b)=>(1-Math.sqrt((x/a)**2+(y/b)**2))*Math.min(a,b)
+ const heart=(x,y)=>{x=Math.abs(x);return Math.max((1-x-Math.abs(y))*.707,.707-Math.hypot(x-.5,y+.5))}
+ const roto=(x,y,R,k)=>{const a=Math.atan2(y,x);return R*(1+.17*Math.sin(2*a+k)+.12*Math.sin(3*a-k*2)+.06*Math.sin(5*a+k*3))-Math.hypot(x,y)}
+ if(!o.z){
+  const X=o.h?m.mid+o.x*D:m.cx+o.x*m.w,Y=o.h?m.eye+o.y*D-o.x*D*m.tilt:m.ny+o.y*m.body,R=[.24,.42,.7][o.r]
+  const f=o.f===2?(x,y)=>heart((x-X)/D/R/.95,(y-Y)/D/R/.95)*R:o.f===1?(x,y)=>R-Math.hypot((x-X)/D,(y-Y)/D):(x,y)=>roto((x-X)/D,(y-Y)/D,R,o.k)
+  const B=D*R*1.5+22;return[f,X-B,X+B,Y-B,Y+B]
+ }
+ const z=o.z,izq=z.endsWith('I'),sg=izq?-1:1,L=m.cx-m.w/2,Z=m.cx+m.w/2
+ // en los esponjados la cola sube junto al hombro: se queda de su color
+ if(key==='nube'&&!o.libre&&(z==='hombroD'||z==='orejaD'||z==='caderaD')){const g=forma({z:'cola'},m,i,key)[0],v=forma({...o,libre:1},m,i,key),f=v[0];v[0]=(x,y)=>Math.min(f(x,y),-g(x,y));return v}
+ const cara=(x,y)=>[(x-m.mid)/D,(y-m.eye+(x-m.mid)*m.tilt)/D]
+ if(z.startsWith('ojo'))return[(x,y)=>{const [X,Y]=cara(x,y);return roto((X-sg*.55)/.92,(Y+.06)/1.12,.5,izq?1:3.4)},L,Z,m.eye-1.5*D,m.eye+1.5*D]
+ if(z.startsWith('oreja')){let T=OREJA[i][izq?0:1];if(LARGO[i]){const l=LARGO[i][m.j]-(izq?.03:.12)-(key==='nube'&&i===3?izq?.16:.3:0),a=i===3?.9:1.18;T=[...T,[l-.4,a],[l-.1,a+.28],[l+.03,a+.6],[l+.08,9]]}return[(x,y)=>{const [X,Y]=cara(x,y);let n=1;while(n<T.length-1&&T[n][0]<Y)n++;const [a,b]=T[n-1],[c,d]=T[n],q=b+(d-b)*clamp((Y-a)/(c-a));return Math.min(1,sg*X-q)*.75},L,Z,0,m.eye+3*D]}
+ if(z.startsWith('cara'))return[(x,y)=>{const [X,Y]=cara(x,y),t=clamp(Y/.62),c=(m.nx-m.mid)/D*t;return Math.min(sg*(X-c)-.1-.05*Math.sin(Y*5),e(X,Y+.05,1.42,1.32),-e(X-c,Y-(m.ny-m.eye)/D-.12,.44,.42))},L,Z,m.eye-1.6*D,m.eye+1.6*D]
+ // las orejas caídas van encima del hombro: la mancha no las pisa
+ if(z.startsWith('hombro')&&LARGO[i]&&!o.solo){const g=forma({z:izq?'orejaI':'orejaD'},m,i,key)[0],v=forma({...o,solo:1},m,i,key),f=v[0];v[0]=(x,y)=>Math.min(f(x,y),-g(x,y));return v}
+ const [tl,tr]=m.torso,[cl,cr]=m.cadera,H=izq?cl:cr,TT=izq?tl:tr
+ if(z.startsWith('hombro'))return[(x,y)=>roto((x-m.mid-sg*TT*.95)/(TT*1.02)*.5,(y-m.ny-.31*m.body)/(m.body*.2)*.5,.5,izq?.6:2.5)*Math.min(TT,m.body*.3)/D*1.6,L,Z,m.ny,583]
+ if(z.startsWith('cadera'))return[(x,y)=>roto((x-m.mid-sg*H*.9)/(H*.5)*.5,(y-m.ny-.73*m.body)/(m.body*.19)*.5,.5,izq?2:4.3)*Math.min(H,m.body*.3)/D*1.3,L,Z,m.ny,600]
+ if(z.startsWith('pata')){
+  const q=izq?0:1,[a,b]=PATAS[m.j][q],c=(a+b)/2+PASO[key][i][m.j][q],h=(b-a)/2+.5,top=581-h*(izq?1.75:1.6)
+  // tubo: el pie completo abajo y la pierna un poco más delgada arriba; así no toca la cadera ni la pata de atrás
+  return[(x,y)=>{const sube=clamp((565-y)/(h*.45)),lado=sg*(x-c),ancho=h*(1-sube*(lado>0?(izq?.2:.3):.08))+(lado>0&&izq?h*.05:0),punta=y>573?(y-573)*.25:0;return Math.min(ancho-punta-Math.abs(lado)+1,y-top-h*.07*Math.sin((x-c)/h*5))/D*1.6},c-h-3,c+h+4,top-h*.5,589]
+ }
+ if(z==='cola')return[(x,y)=>{const v=(y-m.ny)/m.body,R=Z-x-7,U=(x-m.mid)/D;return key==='nube'?Math.min((m.w*.19-R)/D+(.49-v)*.24,(.5-v)*3+.23*(U-1.7),(v-.018)*5):Math.min((m.w*.1-R)/D+(.92-v)*.89,(v-.64)*6)},m.mid+D,Z,m.ny,600]
+ const R=.5;return[(x,y)=>heart((x-m.mid-.02*D)/D/R,(y-m.ny-.3*m.body)/D/R)*R,m.mid-D,m.mid+D,m.ny+.05*m.body,m.ny+.6*m.body]
+}
+function manchas(d,key,i,j){
+ const m=medidas(key,i,j),{mask,shade,under,coat:c}=cache,W=1800,D=m.D,ancho=key==='nube'?.17:.1
+ const largo={corto:5,medio:9,duro:10,largo:15,ondas:13,chino:7,rizos:11,nube:15}[key]*D/56
+ for(const o of propias){
+  const [f,x0,x1,y0,y1]=forma(o,m,i,key),lut=ramp(o.c),pie=o.z&&o.z.startsWith('pata')
+  for(let y=Math.max(0,y0|0);y<Math.min(600,y1);y++)for(let x=Math.max(0,x0|0,Math.floor(m.cx-m.w/2));x<Math.min(W,x1,m.cx+m.w/2);x++){
+   const p=y*W+x;if(!mask[p])continue
+   // como en los patrones: cada pelito toma el color de donde nace, un poco más arriba
+   const q=(y>>1)*900+(x>>1),n=largo*Math.pow(.5+.5*c.lock[p],1.3),a=f(x-(pie?0:c.dx[q]*n),y-c.dy[q]*n*(pie?y<560?.6:0:1))/ancho+.5
+   if(a<=0)continue
+   const g=Math.min(1,a),t=g*g*(3-2*g),k=4*p,b=mask[p]/255
+   for(let h=0;h<3;h++){const nuevo=under[k+h]*(1-b)+lut[3*shade[p]+h]*b;d[k+h]+=(nuevo-d[k+h])*t}
+  }
+ }
+}
+// ---------- Ojos y nariz ----------
+// ojos[lado]: {c:color, p:pedacito (0 no, 1 un cuarto, 2 la mitad), d:color del pedacito}. Lado 0 = izquierdo como se ve.
+const IRIS=[['Café original',''],['Café oscuro','#5a2f1a'],['Ámbar','#e39a1f'],['Avellana','#a8813a'],['Verde','#7fae4e'],['Azul hielo','#a9dcff'],['Azul','#4f97e0'],['Gris','#a9b4c0']]
+const NARIZ=[['Negra',''],['Café','#7a4632'],['Rosita','#e79a9a'],['Gris','#737783'],['Mariposa','m']]
+const rgb=c=>[1,3,5].map(k=>parseInt(c.slice(k,k+2),16))
+const conOjos=()=>nariz||ojos.some(o=>o.c||o.p)
+// el iris es lo único muy naranja junto al ojo: se reconoce por su color, no por un círculo fijo
+// el borde de la nariz es mezcla de nariz y pelo: se separan para que el pelo de alrededor tome su color completo
+function contorno(key,i){
+ const {mask,original:o,under}=cache;if(cache.nariz)return;cache.nariz=true
+ for(const A of anchors[key][i]){
+  const nx=A[2],ny=A[3],D=A[4]-A[0],W=.6*D,H=.44*D
+  for(let y=Math.floor(ny-H);y<=ny+.235*D;y++)for(let x=Math.floor(nx-W);x<=nx+W;x++){
+   const q=Math.hypot((x-nx)/W,(y-ny)/H);if(q>1)continue
+   const p=y*1800+x,k=4*p,l=.3*o[k]+.59*o[k+1]+.11*o[k+2]
+   // adentro el brillo es gris y se respeta; el pelo siempre es cálido
+   const n=Math.hypot((x-nx)/D/.27,(y-ny)/D/.2),tibio=o[k]-o[k+2]
+   if(n<.86&&l<165||(y>ny-.27*D?l<150&&tibio<(n<1.1?24:14):tibio<14)||q>.7&&l<125)continue
+   const f=Math.round(255*clamp((l-55)/95)*clamp((1-q)/.12))
+   if(f>mask[p]){mask[p]=f;under[k]=38;under[k+1]=33;under[k+2]=35}
+  }
+ }
+}
+function iris(o,x,y){const k=4*(y*1800+x),r=o[k],g=o[k+1],b=o[k+2];return clamp(((r-g)/(r+1)-.3)/.1)*clamp((r-26)/22)*clamp((r-b-10)/18)}
+function mira(key,i,j){ // dónde cae cada iris: se parte de su lugar normal y se ajusta al dibujo
+ const A=anchors[key][i][j],D=A[4]-A[0],o=cache.original,mx=(A[0]+A[4])/2,my=(A[1]+A[5])/2
+ return[[-.44,.1,.215],[.495,-.005,.2]].map(([u,v,w])=>{
+  const rx=w*D,ry=.235*D,X=mx+u*D,Y=my+v*D,pts=[]
+  for(let y=Math.round(Y-ry*1.7);y<=Y+ry*1.7;y++)for(let x=Math.round(X-rx*1.7);x<=X+rx*1.7;x++){const q=iris(o,x,y);if(q>.3)pts.push(x,y,q)}
+  let best=-1e9,m
+  for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){
+   const cx=X+a*.018*D,cy=Y+b*.018*D;let n=-(a*a+b*b)*.02*D/20
+   for(let k=0;k<pts.length;k+=3){const q=Math.hypot((pts[k]-cx)/rx,(pts[k+1]-cy)/ry);if(q<1)n+=pts[k+2];else if(q<1.22)n-=pts[k+2]}
+   if(n>best){best=n;m={x:cx,y:cy,rx,ry}}
+  }
+  return m
+ })
+}
+function cara(d,key,i,j){
+ const o=cache.original,A=anchors[key][i][j],D=A[4]-A[0]
+ if(ojos.some(v=>v.c||v.p))mira(key,i,j).forEach((m,e)=>{
+  const v=ojos[e];if(!v.c&&!v.p)return
+  const uno=v.c?rgb(v.c):null,dos=v.p?rgb(v.d):null,giro=(e?.58:.42)*Math.PI // el cuartito va abajo: arriba lo taparía el párpado
+  for(let y=Math.floor(m.y-m.ry*1.2);y<=m.y+m.ry*1.2;y++)for(let x=Math.floor(m.x-m.rx*1.2);x<=m.x+m.rx*1.2;x++){
+   const dx=(x-m.x)/m.rx,dy=(y-m.y)/m.ry,q=Math.hypot(dx,dy);if(q>1.16)continue
+   const w=iris(o,x,y)*clamp((1.09-q)/.1);if(w<=0)continue
+   const k=4*(y*1800+x),luz=clamp(o[k]/185)
+   let c=uno,t=0
+   if(dos){let a=Math.atan2(dy,dx)-giro;a=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));t=clamp(((v.p===2?Math.PI/2:Math.PI/3.4)-a)*q*m.rx/1.4+.5)}
+   for(let h=0;h<3;h++){
+    const tono=c=>{const f=.2+.95*Math.pow(luz,.72);return Math.min(255,c[h]*f+(luz>.8?(luz-.8)*90:0))}
+    const a=c?tono(c):o[k+h],b=dos?tono(dos):a
+    d[k+h]+=(a+(b-a)*t-o[k+h])*w
+   }
+  }
+ })
+ if(nariz){
+  const nx=A[2],ny=A[3],W=.33*D,H=.25*D,rosa=rgb('#e79a9a'),c=nariz==='m'?rosa:rgb(nariz)
+  for(let y=Math.floor(ny-H);y<=ny+H;y++)for(let x=Math.floor(nx-W);x<=nx+W;x++){
+   const q=Math.hypot((x-nx)/W,(y-ny)/H);if(q>1)continue
+   const k=4*(y*1800+x),l=.3*o[k]+.59*o[k+1]+.11*o[k+2],sat=o[k]-o[k+2]
+   let w=clamp((170-l)/50)*clamp((62-sat)/25)*clamp((1-q)/.1);if(w<=0)continue
+   if(nariz==='m'){const X=(x-nx)/D,Y=(y-ny)/D,g=(a,b,R,k)=>{const t=Math.atan2(Y-b,X-a);return clamp((R*(1+.16*Math.sin(2*t+k)+.1*Math.sin(3*t))-Math.hypot(X-a,Y-b))*D/1.6+.5)};w*=Math.max(g(-.12,.05,.13,1),g(.13,-.06,.085,3),g(.06,.13,.05,2))}
+   // los hoyitos se quedan oscuros y el brillo sigue brillando
+   const f=.3+.75*clamp((l-14)/42),z=clamp((l-62)/60)*70
+   for(let h=0;h<3;h++)d[k+h]+=(Math.min(255,c[h]*f+z)-d[k+h])*w
+  }
+ }
+}
+function tint(row,hex,key,i,mode){
+ contorno(key,i)
+ const {pixels,mask,shade,original,under}=cache,d=pixels.data
  const mixed=mode>5,copper=mode===4||mixed&&extra===2?ramp(third):null,white=mixed&&extra?ramp(tones[1][1]):null,lut=ramp(hex),other=mode?ramp(accent[mode]):null
  if(mixed){
   const d5=only,put=(k,part)=>{const all=cache[k]=cache[k]||new Uint8Array(mask.length),[cx,w]=bounds[key][i][d5];for(let y=0;y<600;y++)for(let x=Math.max(0,Math.floor(cx-w/2));x<Math.min(1800,cx+w/2);x++){const p=y*1800+x;all[p]=part[p]}}
@@ -388,6 +570,8 @@ function tint(row,hex,key,i,mode){
    d[k+j]=under[k+j]*(1-f)+(m?base*(1-m)+other[a+j]*m:base)*f
   }
  }
+ if(propias.length){cache.coat=cache.coat||coat(shade,mask);for(const j of mixed?[only]:[0,1,2,3,4])manchas(d,key,i,j)}
+ if(conOjos())for(const j of mixed?[only]:[0,1,2,3,4])cara(d,key,i,j)
  row.putImageData(pixels,0,0)
 }
 
@@ -402,6 +586,18 @@ $('quick').replaceChildren(...(quick[pattern]||[]).map(([name,base,spot])=>{
  b.setAttribute('aria-pressed',color===base&&accent[pattern]===tones[spot][1]);b.onclick=()=>{color=base;accent[pattern]=tones[spot][1];paint()}
  return b}))
 save()
+$('pincel').value=pincel
+$('pincelName').textContent=tones.find(v=>v[1]===pincel)?.[0]||pincel.toUpperCase()
+Array.from($('pinceles').children).forEach((b,j)=>b.setAttribute('aria-pressed',tones[j][1]===pincel))
+Array.from($('zonas').children).forEach(b=>{const o=propias.find(o=>o.z===b.dataset.z);b.setAttribute('aria-pressed',!!o);b.style.boxShadow=o?'inset 0 -5px 0 '+o.c:''})
+for(const [k,v] of [['figura',figura],['grueso',grueso]])Array.from($(k).children).forEach((b,j)=>b.setAttribute('aria-pressed',j===v))
+const marca=(k,f)=>Array.from($(k).children).forEach((b,j)=>b.setAttribute('aria-pressed',f(j)))
+marca('cual',j=>j===cual);marca('iris',j=>unos().every(e=>ojos[e].c===IRIS[j][1]));marca('pedazo',j=>unos().every(e=>ojos[e].p===j));marca('iris2',j=>unos().every(e=>ojos[e].d===IRIS[j+1][1]))
+$('iris2').style.display=unos().some(e=>ojos[e].p)?'':'none';marca('nariz',j=>NARIZ[j][1]===nariz)
+$('irisT').textContent='Color · '+['ojo izquierdo','ojo derecho','los dos'][cual]
+$('mirada').hidden=!ok
+$('poner').setAttribute('aria-pressed',poner);$('dedo').hidden=!poner;$('view').classList.toggle('poner',poner&&ok)
+$('deshacer').disabled=$('limpia').disabled=!propias.length
 $('third').value=third
 $('thirdName').textContent=tones.find(v=>v[1]===third)?.[0]||third.toUpperCase()
 Array.from($('thirds').children).forEach((b,j)=>b.setAttribute('aria-pressed',tones[j][1]===third))
@@ -430,11 +626,11 @@ ctx.clearRect(0,0,510,630);
 let im=imgs[src]
 if(!im){if(Object.keys(imgs).length>=3)delete imgs[Object.keys(imgs)[0]];im=imgs[src]=new Image();im.onload=()=>{if(names[t]===key)paint()};im.onerror=()=>{delete imgs[src];if(key===names[t])$('all').textContent='No se pudo cargar la fila. Vuelve a elegir el pelaje.'};im.src=src}
 if(!im.naturalWidth){job++;lastDraw='';row.clearRect(0,0,1800,600);$('all').textContent='Cargando…';return}
-const id=src+':'+i,draw=id+':'+(multi?color+hex+pattern+accent[pattern]+(pattern===4||pattern>5?third:'')+(pattern>5?[seed,tam,cant,extra]:''):'')
+const id=src+':'+i,draw=id+':'+(multi?color+hex+pattern+accent[pattern]+(pattern===4||pattern>5?third:'')+(pattern>5?[seed,tam,cant,extra]:'')+JSON.stringify([propias,ojos,nariz]):'')
 if(draw!==lastDraw){
  job++;delete $('row').dataset.ready
  if(!multi||!color||cache.id!==id)row.drawImage(im,0,i*600,1800,600,0,0,1800,600)
- if(multi&&(color||pattern)){
+ if(multi&&(color||pattern||propias.length||conOjos())){
   if(cache.id!==id)cache=prepare(row,id)
   if(pattern<6)tint(row,hex,key,i,pattern)
   else{ // primero el perro elegido, para que responda luego luego; los otros cuatro van llegando
@@ -453,5 +649,5 @@ const key=names[t],b=bounds[key],[x,w]=b?b[e][s]:[[178,256],[474,302],[800,320],
 ctx.fillStyle='#f2e8ff';ctx.fillRect(0,0,510,630);ctx.drawImage($('row'),x-w/2,0,w,600,255-w/2,15,w,600)
 }
 for(const [k,v] of [['size',sizes],['coat',coats],['ears',ears]])v.forEach((n,j)=>{let x=document.createElement('button');x.textContent=n;x.onclick=()=>{if(k==='size')s=j;else if(k==='ears')e=j;else{t=j;if(t)last=t}paint()};$(k).append(x)})
-$('next').onclick=()=>{t=t?0:last;paint()};restore();paint()
+$('next').onclick=()=>{t=t?0:last;paint()};queueMicrotask(()=>{restore();paint()})
 </script></html>
