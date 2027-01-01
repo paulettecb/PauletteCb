@@ -141,6 +141,54 @@ function dots(x,y,k,fill,small,big){
  }
  return best
 }
+// Dirección del pelo en cada punto (leída del dibujo) y mechones: con eso las manchas se peinan
+// y la orilla queda de pelitos, no de calcomanía.
+function coat(shade,mask){
+ const W=1800,H=600,w=900,h=300,N=w*h,half=new Float32Array(N)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=y*2*W+x*2;half[y*w+x]=(shade[p]+shade[p+1]+shade[p+W]+shade[p+W+1])/4}
+ const blur=(src,w,h,R)=>{const mid=new Float32Array(w*h),out=new Float32Array(w*h),n=2*R+1
+  for(let y=0;y<h;y++){let t=0;const o=y*w;for(let x=-R;x<=R;x++)t+=src[o+Math.max(0,x)];for(let x=0;x<w;x++){mid[o+x]=t/n;t+=src[o+Math.min(w-1,x+R+1)]-src[o+Math.max(0,x-R)]}}
+  for(let x=0;x<w;x++){let t=0;for(let y=-R;y<=R;y++)t+=mid[Math.max(0,y)*w+x];for(let y=0;y<h;y++){out[y*w+x]=t/n;t+=mid[Math.min(h-1,y+R+1)*w+x]-mid[Math.max(0,y-R)*w+x]}}
+  return out}
+ let a=new Float32Array(N),b=new Float32Array(N)
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const q=y*w+x;if(mask[y*2*W+x*2]<200)continue
+  const u=Math.max(-30,Math.min(30,half[q+1]-half[q-1])),v=Math.max(-30,Math.min(30,half[q+w]-half[q-w]));a[q]=u*u-v*v+5;b[q]=2*u*v}
+ a=blur(a,w,h,3);b=blur(b,w,h,3)
+ const dx=new Float32Array(N),dy=new Float32Array(N)
+ for(let q=0;q<N;q++){const t=.5*Math.atan2(b[q],a[q])+Math.PI/2;let x=Math.cos(t),y=Math.sin(t);if(y<0){x=-x;y=-y}dx[q]=x;dy[q]=y}
+ const at=(x,y)=>(y>>1)*w+(x>>1),rnd=new Uint8Array(W*H);let g=12345
+ for(let p=0;p<rnd.length;p++){g=Math.imul(g^g>>>15,2246822519)+p|0;rnd[p]=(g^g>>>13)&255}
+ let lock=new Float32Array(W*H)
+ for(let p=0;p<lock.length;p++){if(!mask[p])continue
+  let t=rnd[p],n=1
+  for(const way of[1,-1]){let x=p%W+.5,y=(p/W|0)+.5;for(let k=0;k<9;k++){const q=at(x|0,y|0);x+=dx[q]*way;y+=dy[q]*way;if(x<0||y<0||x>=W||y>=H)break;t+=rnd[(y|0)*W+(x|0)];n++}}
+  lock[p]=t/n-127.5
+ }
+ lock=Int8Array.from(blur(lock,W,H,1),v=>Math.max(-127,Math.min(127,v*4.6))) // mechones de unos 3 px, no grano
+ const soft=blur(shade,W,H,4),fine=new Int8Array(W*H)
+ for(let p=0;p<fine.length;p++)fine[p]=Math.max(-60,Math.min(60,shade[p]-soft[p]))
+ return{dx,dy,lock,fine}
+}
+function comb(map,key,i,much){
+ const {dx,dy,lock}=cache.coat,W=1800,out=new Uint8Array(map.length)
+ const long={corto:7,medio:12,duro:13,largo:19,ondas:17,chino:9,rizos:15,nube:19}[key]
+ anchors[key][i].forEach(([lx,,,,rx],j)=>{
+  const [cx,w]=bounds[key][i][j],L=long*much*(rx-lx)/56
+  for(let y=0;y<600;y++)for(let X=Math.max(0,Math.floor(cx-w/2));X<Math.min(W,cx+w/2);X++){
+   const p=y*W+X;if(!cache.mask[p])continue
+   const go=lock[p]/127*L,way=go<0?-1:1,end=Math.abs(go);let x=X+.5,yy=y+.5,last=p,t=0,n=0
+   for(let k=0;k<end+(much<.2?1:3);k++){
+    if(k>=end*.35-2&&cache.mask[last]){t+=map[last];n++}
+    const q=(yy>>1)*900+(x>>1);x+=dx[q]*way;yy+=dy[q]*way
+    if(x<0||yy<0||x>=W||yy>=600)break
+    const z=(yy|0)*W+(x|0);if(!cache.mask[z])break
+    last=z
+   }
+   out[p]=n?t/n:map[last]
+  }
+ })
+ return out
+}
 function complex(key,i,mode){
  const map=new Uint8Array(1080000),spread=({corto:1,medio:1.1,nube:1.33,largo:1.22,ondas:1.16,chino:1.08,rizos:1.22,duro:1.09})[key]
  const limit=v=>Math.min(1,Math.max(0,v)),size=[.72,1,1.4][tam]
@@ -167,7 +215,7 @@ function complex(key,i,mode){
     const zone=.1*(noise(X*1.5,Y*1.5,76)-.5)
     f=limit((line-[.56,.5,.44][cant]+zone)/.13)*.86*(1-.85*muzzle)
    }else if(mode===8){
-    const q=2.5/size,d=dots(X*q+hair*.7,Y*q+hair*.3,81,[.5,.76,.97][cant],.15,.43)/q
+    const q=2.2/size/Math.sqrt(spread),d=dots(X*q,Y*q*.88,81,[.38,.6,.86][cant],.19,.46)/q
     f=limit(.5+(d-(.07*muzzle+.025*head)*size)/soft)
    }else{
     const zone=noise(X*1.2,Y*1.2,91)*.75+.3*muzzle+.22*limit((y-ny)/(583-ny)*2-1.05)
@@ -275,16 +323,21 @@ function tint(row,hex,key,i,mode){
   cache.tri=copper?new Uint8Array(mask.length):null
   cache.over=white?marks(key,i,extra===2?4:1):null
   cache.map=mixed?complex(key,i,mode):marks(key,i,mode)
+  if(mixed){
+   cache.coat=cache.coat||coat(shade,mask)
+   for(const k of ['map','over','tri'])if(cache[k])cache[k]=comb(cache[k],key,i,k!=='map'?.8:mode===8?(key==='corto'?.1:key==='medio'?.2:.34):mode===9?.16:1) // los lunares se peinan poquito para que sigan redondos
+  }
   cache.mode=wanted
  }
  for(let p=0;p<mask.length;p++){
   if(!mask[p])continue
   const f=mask[p]/255,k=4*p,a=3*shade[p]
   const m=mode?cache.map[p]/255:0
+  const hairs=mixed?cache.coat.fine[p]*(1-.0039*other[597])*.75+Math.max(0,cache.coat.lock[p]-30)*.16*(1-.0039*other[597]):0 // pelitos visibles dentro de lo oscuro
   for(let j=0;j<3;j++){
    let base=color===0?original[k+j]:lut[a+j]
    if(mixed){
-    base+=(other[a+j]-base)*m
+    base+=(other[a+j]+hairs-base)*m*(1-Math.max(0,cache.coat.lock[p])/127*.22)
     if(copper)base+=(copper[a+j]-base)*cache.tri[p]/255
     if(white)base+=(white[a+j]-base)*cache.over[p]/255
     d[k+j]=under[k+j]*(1-f)+base*f
