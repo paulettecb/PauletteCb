@@ -131,6 +131,10 @@ copy(path.join(root, 'proyectos/mi-cielo'), path.join(dist, 'proyectos/mi-cielo'
 for (const f of ['index.html', 'app.js', 'datos.js']) {
   copy(path.join(root, 'proyectos/recibo-musical', f), path.join(dist, 'proyectos/recibo-musical', f));
 }
+// Mapa de ideas: herramienta personal (sus datos viven en el navegador, no aquí).
+for (const f of ['index.html', 'app.js', 'modelo.js']) {
+  copy(path.join(root, 'proyectos/mapa-ideas', f), path.join(dist, 'proyectos/mapa-ideas', f));
+}
 copy(path.join(root, 'proyectos/projects.json'), path.join(dist, 'proyectos/projects.json'));
 
 console.log('✅ dist/ unificado listo (Netlify y GitHub Pages sirven el mismo contenido).');

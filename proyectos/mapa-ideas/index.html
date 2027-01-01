@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de ideas · ¿por qué se apagan?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/otf" href="../KYN%20Design%20System/assets/fonts/Friendship-Medium.otf" crossorigin>
+<link rel="preload" as="font" type="font/otf" href="../KYN%20Design%20System/assets/fonts/Farmhouse.otf" crossorigin>
+<style>
+@font-face { font-family: 'Friendship'; src: url('../KYN%20Design%20System/assets/fonts/Friendship-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Farmhouse'; src: url('../KYN%20Design%20System/assets/fonts/Farmhouse.otf') format('opentype'); font-weight: 400; font-display: swap; }
+:root {
+  --periwinkle-50: #F0F2FB; --periwinkle-200: #C9D0ED; --periwinkle-700: #5562A4; --periwinkle-900: #2F3658;
+  --white: #FFFFFF; --paper: #FBFAF7; --ink-900: #2A2933; --ink-700: #4A4955; --pop-magenta: #E85DA0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink-900); font: 16px/1.5 'Hanken Grotesk', system-ui, sans-serif; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+header { text-align: center; margin-bottom: 32px; }
+h1 { font: 500 clamp(44px, 10vw, 72px)/1.1 'Friendship', cursive; color: var(--periwinkle-700); margin: 0; }
+header p { font: 400 22px 'Farmhouse', serif; color: var(--ink-700); margin: 4px 0 0; }
+h2 { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: start; }
+.tarjeta { background: var(--white); border: 1px solid var(--periwinkle-200); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+input, select, textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--periwinkle-200); border-radius: 10px; background: var(--white); color: var(--ink-900); }
+fieldset { border: 0; padding: 0; margin: 0; }
+fieldset:disabled { opacity: .45; }
+details summary { cursor: pointer; font-weight: 600; margin-top: 10px; }
+button { width: 100%; font: inherit; font-weight: 900; text-transform: uppercase; padding: 14px; border: 0; border-radius: 999px; background: var(--periwinkle-700); color: var(--white); cursor: pointer; }
+:focus-visible { outline: 3px solid var(--pop-magenta); outline-offset: 2px; }
+#aviso { font-weight: 600; color: var(--periwinkle-900); margin: 8px 0 0; }
+.cuadros { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; min-height: 34px; }
+.cuadro, .muestra { width: 100%; aspect-ratio: 1; padding: 0; border-radius: 8px; border: 2px solid transparent; color: var(--ink-900); font-weight: 900; }
+.cuadro.toca { border: 2px dashed var(--ink-900); }
+.cuadro[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pop-magenta); }
+.muestra { display: inline-flex; width: 26px; align-items: center; justify-content: center; margin-right: 6px; }
+ul.leyenda { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.marcador { display: flex; gap: 12px; text-align: center; }
+.marcador div { flex: 1; border-radius: 12px; padding: 8px; }
+.marcador b { display: block; font-size: 40px; font-weight: 900; }
+form button { margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mapa de ideas</h1>
+    <p>¿por qué se apagan?</p>
+  </header>
+  <p id="aviso" role="status"></p>
+  <section class="tarjeta">
+    <h2 id="cuenta">0 de 365 cuadritos</h2>
+    <div class="cuadros" id="cuadros"></div>
+    <ul class="leyenda" id="leyenda"></ul>
+    <p>Borde punteado: toca revisarla (pasó una semana). Sin rachas: los días vacíos no existen.</p>
+  </section>
+  <section class="tarjeta" id="detalle" hidden>
+    <h2 id="titulo"></h2>
+    <p id="problema"></p>
+    <ul id="historia"></ul>
+    <form id="revision">
+      <label for="estado">¿Cómo está hoy?</label>
+      <select id="estado" name="estado" required><option value="">Elige una</option></select>
+      <label for="energia2">Tu energía hoy</label>
+      <select id="energia2" name="energia" required><option value="">Elige una</option><option value="1">1 · cansada</option><option value="2">2 · normal</option><option value="3">3 · con pila</option></select>
+      <label for="nota">Dónde me quedé (opcional)</label>
+      <input id="nota" name="nota" maxlength="200">
+      <button>Guardar revisión</button>
+    </form>
+  </section>
+  <div class="columnas">
+    <section class="tarjeta">
+      <h2>Nueva idea</h2>
+      <form id="nueva">
+        <label for="t">La idea</label>
+        <input id="t" name="titulo" required maxlength="80">
+        <label for="p">¿Qué problema resuelve y para quién?</label>
+        <input id="p" name="problema" maxlength="200">
+        <label for="en">Tu energía ahorita</label>
+        <select id="en" name="energia"><option value="1">1 · cansada</option><option value="2" selected>2 · normal</option><option value="3">3 · con pila</option></select>
+        <label for="em">Emoción (1 a 5)</label>
+        <select id="em" name="emocion"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+        <button>Pintar cuadrito</button>
+      </form>
+    </section>
+    <section class="tarjeta">
+      <h2>El marcador</h2>
+      <div class="marcador">
+        <div style="background:#F7C9DE"><b id="paulette">0</b>Paulette: se apaga la emoción</div>
+        <div style="background:#F8DCC9"><b id="claude">0</b>Claude: cuesta regresar</div>
+      </div>
+      <p id="otras"></p>
+      <p><strong>Reglas, puestas antes de empezar:</strong> solo cuentan revisiones con energía 2 o 3, y de cada idea manda la más reciente. Es un estudio de una sola persona: sirve para conocerte, no para generalizar.</p>
+      <h2>Respaldo</h2>
+      <p>Tus ideas viven solo en este navegador. Descarga un respaldo de vez en cuando.</p>
+      <button type="button" id="exportar">Descargar respaldo</button>
+      <label for="importar">Cargar un respaldo</label>
+      <input type="file" id="importar" accept=".json,application/json">
+    </section>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
